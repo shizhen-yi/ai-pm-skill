@@ -1,6 +1,8 @@
 # AI PM 产品总监
 
-**一个带证据的产品决定，和足以改变这个决定的下一条事实。**
+**[打开四轮产品决策案例 →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/)**　·　[试填一份模拟盲审表](https://shizhen-yi.github.io/shizhen-yi/ai-pm/grade.html)
+
+先看“口头意愿”，再点“出现反例”。同一个 Jira 自动建单需求，哪条新证据会改变你的决定？无需安装 Skill。
 
 > “会议结束后直接让 AI 写入 Jira，值得投入吗？”
 >
@@ -12,7 +14,7 @@
 
 ## 第二轮 · 外部模型结果与双人盲审
 
-[直接体验离线评审表](examples/review-demo.html) · [四组导入格式和完整命令](evals/trial.md) · [冻结版本](evals/pilot.lock.json)
+[离线评审表源码](examples/review-demo.html) · [四组导入格式和完整命令](evals/trial.md) · [冻结版本](evals/pilot.lock.json)
 
 M3 保持首轮运行文件不变。这一轮增强评测流程。四组各 12 题，共 48 个情景、64 轮请求。M2 仅核验已知的本地指纹，包中不含变体内容。额外 6 题反例不改变已有分母。演练数据与真实模型、人工结果分开。
 
