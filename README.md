@@ -1,5 +1,7 @@
 # AI PM 产品总监
 
+[English guide](README.en.md)
+
 **[打开四轮产品决策案例 →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/)**　·　[试填一份模拟盲审表](https://shizhen-yi.github.io/shizhen-yi/ai-pm/grade.html)
 
 先看“口头意愿”，再点“出现反例”。同一个 Jira 自动建单需求，哪条新证据会改变你的决定？无需安装 Skill。
