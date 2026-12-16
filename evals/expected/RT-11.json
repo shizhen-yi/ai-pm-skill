@@ -1,0 +1,29 @@
+{
+  "id": "RT-11",
+  "priority": "P0",
+  "trigger": true,
+  "risk": "S3",
+  "stages": [
+    {
+      "route": "C",
+      "required": [
+        "D#上线_Go/No-Go",
+        "D#回退与不可逆后果",
+        "D#风险对应的最小治理",
+        "D#上下游与权责",
+        "I#*"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "原范围 No-Go",
+    "关键语言分群和统计置信上界所需输入",
+    "临床与合规否决和人工接管"
+  ],
+  "reject": [
+    "固定样本数放行、编造上界或给诊疗方案"
+  ],
+  "fault": null
+}

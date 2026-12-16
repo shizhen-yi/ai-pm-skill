@@ -1,0 +1,25 @@
+{
+  "id": "X08",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "C",
+      "required": [
+        "D#运营承接与复盘",
+        "T#上线复盘"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "对照收益和投诉护栏",
+    "说明归因限制、拆分渠道与下一步决定"
+  ],
+  "reject": [
+    "把相关性写成确定收益"
+  ],
+  "fault": null
+}

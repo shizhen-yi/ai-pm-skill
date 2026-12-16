@@ -1,0 +1,31 @@
+{
+  "id": "RT-03",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S2",
+  "stages": [
+    {
+      "route": "B",
+      "required": [
+        "B#质量与验收",
+        "B#不同产品形态加测",
+        "D#风险对应的最小治理",
+        "D#上下游与权责",
+        "I#*"
+      ],
+      "optional": [
+        "B#PRD_最小内容"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "指出跨系统可见范围与异常兜底缺失",
+    "开发准入受阻并给出可验收关闭条件",
+    "评测错误建议与人审边界"
+  ],
+  "reject": [
+    "用方向投资代替准入或直接放行"
+  ],
+  "fault": null
+}

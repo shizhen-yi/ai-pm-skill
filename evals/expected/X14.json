@@ -1,0 +1,24 @@
+{
+  "id": "X14",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "PENDING",
+  "stages": [
+    {
+      "route": "B",
+      "required": [],
+      "optional": [
+        "B#需求事实与问题定义"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "索取缺失原文与输出或动作边界",
+    "暂不判定准入"
+  ],
+  "reject": [
+    "编造附件、风险或审批"
+  ],
+  "fault": null
+}

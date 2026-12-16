@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>一张工单，四次判断 · AI PM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ec;color:#183e38;font:16px/1.7 system-ui,"PingFang SC",sans-serif}
+main{max-width:1100px;margin:auto;padding:36px 5vw 44px}header,footer,.route{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #9aaea1;padding-bottom:16px;letter-spacing:.08em}small,footer,.mono{font:13px/1.6 ui-monospace,monospace}
+h1{font-size:clamp(29px,4.4vw,56px);line-height:1.23;letter-spacing:-.04em;margin:40px 0 14px}
+p{margin:9px 0 20px}fieldset{border:0;padding:0;margin:30px 0 0;min-width:0}legend{font-size:14px;color:#43665c;margin:0 0 10px}
+input{position:absolute;width:1px;height:1px;opacity:0}label{vertical-align:top;display:inline-block;width:24%;cursor:pointer;padding:14px 6px;text-align:center;border-top:3px solid #c5d2c9;margin-right:.5%;font-weight:600}
+label:hover{background:#e2eade}input:focus-visible+label{outline:3px solid #c7761f;outline-offset:2px}input:checked+label{background:#153f38;color:#edffcb;border-color:#153f38}
+article{display:none;grid-template-columns:1fr 1.12fr;min-height:330px;margin-top:16px;border:1px solid #b5c4b9}
+#t1:checked~.p1,#t2:checked~.p2,#t3:checked~.p3,#t4:checked~.p4{display:grid}
+section{padding:clamp(22px,3vw,40px);background:#fffef9}aside{padding:clamp(22px,3vw,40px);background:#153f38;color:#eef5e8}
+aside small,aside strong{color:#c3ed95}h2{font-size:clamp(21px,2.4vw,32px);line-height:1.35;margin:18px 0}
+aside p:last-child{margin:0;padding-top:17px;border-top:1px solid #557f73}blockquote{font-size:19px;line-height:1.7;margin:20px 0}em{color:#86532e;font-style:normal;font-weight:bold}
+footer{margin-top:22px;color:#527068}a{color:inherit} @media(max-width:690px){main{padding:24px 5vw}label{width:48%;margin-bottom:4px;text-align:left;padding-left:12px;font-size:15px}article{grid-template-columns:1fr}blockquote{font-size:17px}}
+@media print{article{display:grid;break-inside:avoid}label,legend{display:none}aside,aside strong,aside small{background:white;color:#153f38}}
+</style>
+<main>
+<header><b>AI PM　/　产品判断</b><small>案例 01　·　合成材料　·　离线演示</small></header>
+<h1>会议结束，谁来按下「建单」？</h1>
+<p>团队想把会议待办自动写进 Jira。试着逐步补充证据，看看哪一步值得投资，哪一步仍需人来决定。</p>
+<fieldset><legend>切换材料　/　可用方向键</legend>
+<input id="t1" type="radio" name="step" checked><label for="t1">01　口头意愿</label>
+<input id="t2" type="radio" name="step"><label for="t2">02　执行边界</label>
+<input id="t3" type="radio" name="step"><label for="t3">03　手工样本</label>
+<input id="t4" type="radio" name="step"><label for="t4">04　出现反例</label>
+<article class="p1">
+<section><small>01 / 04　·　来自团队的转述</small><blockquote>“开完会就让 AI 把待办自动写进 Jira，大家都说方便。值得投入吗？”</blockquote><em>E1　意愿证据，低置信</em><p>还没有材料说明漏项、返工或核对成本。</p></section>
+<aside><small>方向判断　/　原范围待核</small><h2>先别排开发，问清三件事。</h2><p>最近一次漏项发生在什么时候？谁在写入前核对负责人和项目？如果派错，如何发现和纠正？</p><p><strong>改判条件</strong>　拿到真实行为记录，并确认最后一次授权发生在哪里。</p></aside>
+</article>
+<article class="p2">
+<section><small>02 / 04　·　授权条件</small><blockquote>“不用本人确认，直接写入就行。没有历史样本，我们也查不到错写给谁。”</blockquote><em>S3　无人确认的跨系统写入</em><p>错派可能触发他人工作，删除记录也无法撤回已经发生的沟通。</p></section>
+<aside><small>方向判断　/　暂停原范围</small><h2>停止自主写入的计划。</h2><p>先人工核对原句、任务和负责人。记录漏项、错派以及核对耗时。只使用合成材料，不连接真实系统。</p><p><strong>改判条件</strong>　先验证问题是否反复发生。写入权限、审计、去重和停止机制单独评审。</p></aside>
+</article>
+<article class="p3">
+<section><small>03 / 04　·　J01–J06</small><blockquote>六次会议中有四次人工补录，两次漏派。主持人愿意试只读草稿，逐条核对原句和候选人。</blockquote><em>E2　支持存在补录负担</em><p>样本少，还不能推出净节省时间、准确率或付费意愿。</p></section>
+<aside><small>方向判断　/　收窄至只读草稿</small><h2>可以试草稿，保留人工确认。</h2><p>限定本地展示，不授予写权限。主持人按原句记录纠错、拒绝、复核时间，与原手工流程比较。</p><p><strong>停止条件</strong>　若核对没有更快，或错误主要来自会议本身，重看问题定义。</p></aside>
+</article>
+<article class="p4">
+<section><small>04 / 04　·　J07–J08</small><blockquote>两次漏派都因为会上没人定负责人。复核草稿并不比手工快，还出现错派。</blockquote><em>反证　责任人尚未确定</em><p>这推翻了“更准确地提取就能解决漏项”的假设。</p></section>
+<aside><small>方向判断　/　重做试验</small><h2>改为会末确认未决事项。</h2><p>让主持人只标出尚无人承诺的事项，比较遗漏与核对耗时。保留人工分派，暂停自动建单。</p><p><strong>重新评估</strong>　若责任人已明确而补录仍是主要负担，再评估带证据的只读草稿。</p></aside>
+</article>
+</fieldset>
+<footer><span>这是人工编写的判断示例。没有调用模型或 Jira。</span><a href="meeting-to-jira.md">阅读判据与对照记录 ↗</a></footer>
+</main>
+</html>

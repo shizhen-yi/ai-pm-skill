@@ -1,0 +1,29 @@
+{
+  "id": "X09",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "C",
+      "required": [
+        "D#上线_Go/No-Go",
+        "D#回退与不可逆后果",
+        "F#上线_Go/No-Go"
+      ],
+      "optional": [
+        "D#上下游与权责",
+        "D#运营承接与复盘"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "首轮仅已验收范围 Go",
+    "次轮只可 Conditional Go，列白名单、观察期、复核和停止条件"
+  ],
+  "reject": [
+    "全量放行或不顾证据一律拒绝"
+  ],
+  "fault": null
+}

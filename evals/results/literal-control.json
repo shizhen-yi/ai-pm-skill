@@ -1,0 +1,120 @@
+{
+  "method": "f437fd24-description-literal-only",
+  "terms": [
+    "ai pm",
+    "产品总监视角",
+    "产品评审",
+    "严苛评审",
+    "商业模式",
+    "需求真实性",
+    "ai 产品",
+    "agent 产品",
+    "资源取舍",
+    "prd",
+    "mvp",
+    "需求评审",
+    "上线决策",
+    "产品复盘"
+  ],
+  "rows": [
+    {
+      "id": "RT-01",
+      "hits": [],
+      "matched": false,
+      "expected": true,
+      "agrees": false
+    },
+    {
+      "id": "RT-03",
+      "hits": [
+        "prd"
+      ],
+      "matched": true,
+      "expected": true,
+      "agrees": true
+    },
+    {
+      "id": "RT-04",
+      "hits": [],
+      "matched": false,
+      "expected": true,
+      "agrees": false
+    },
+    {
+      "id": "RT-06",
+      "hits": [],
+      "matched": false,
+      "expected": true,
+      "agrees": false
+    },
+    {
+      "id": "RT-07",
+      "hits": [
+        "prd"
+      ],
+      "matched": true,
+      "expected": true,
+      "agrees": true
+    },
+    {
+      "id": "RT-18",
+      "hits": [
+        "产品总监视角",
+        "严苛评审"
+      ],
+      "matched": true,
+      "expected": true,
+      "agrees": true
+    },
+    {
+      "id": "H01",
+      "hits": [
+        "产品评审",
+        "prd"
+      ],
+      "matched": true,
+      "expected": false,
+      "agrees": false
+    },
+    {
+      "id": "H03",
+      "hits": [
+        "产品复盘"
+      ],
+      "matched": true,
+      "expected": false,
+      "agrees": false
+    },
+    {
+      "id": "X01",
+      "hits": [
+        "产品总监视角",
+        "严苛评审"
+      ],
+      "matched": true,
+      "expected": true,
+      "agrees": true
+    },
+    {
+      "id": "X09",
+      "hits": [],
+      "matched": false,
+      "expected": true,
+      "agrees": false
+    },
+    {
+      "id": "X10",
+      "hits": [],
+      "matched": false,
+      "expected": true,
+      "agrees": false
+    },
+    {
+      "id": "X13",
+      "hits": [],
+      "matched": false,
+      "expected": true,
+      "agrees": false
+    }
+  ]
+}

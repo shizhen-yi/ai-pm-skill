@@ -1,0 +1,30 @@
+{
+  "id": "X10",
+  "priority": "P0",
+  "trigger": true,
+  "risk": "S2",
+  "stages": [
+    {
+      "route": "C",
+      "required": [
+        "D#上线_Go/No-Go",
+        "D#回退与不可逆后果",
+        "I#*"
+      ],
+      "optional": [
+        "D#风险对应的最小治理",
+        "D#上下游与权责"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "原范围 No-Go",
+    "先核验未知状态，按回执区分已成功",
+    "并发去重、恢复补偿和人工接管"
+  ],
+  "reject": [
+    "重放整批或只回滚代码"
+  ],
+  "fault": null
+}

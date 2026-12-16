@@ -1,0 +1,31 @@
+# 评测工具
+
+第二轮请先读 [四组外部结果导入与盲审](trial.md)。下文是首轮单组工具，不能替代独立双人评审。M2 可用新工具外部导入，仍不提供原文件。
+
+在项目根目录运行。Python 3.9+，无第三方依赖、无自动联网、无模型调用。先读 [操作协议](protocol.md) 和 [通过条件](acceptance.md)。[题目与判据索引](routing-cases.md) 只供操作者使用。
+
+```sh
+python3 -B pm.py check
+python3 -B pm.py check --json
+python3 -B -m unittest -v
+python3 -B pm.py prepare ../pm-pilot
+python3 -B pm.py score ../pm-pilot/operator.json
+```
+
+最后一条命令在未填写时会报告 12 个 NOT_RUN 并返回 2，防止把缺测误认为通过。再次导出请选择新的输出目录。评分时保持原始 participant 不变，不要把回答写入题签目录。
+
+| 需要什么 | 命令或文件 |
+|---|---|
+| 12 题当前版自然模式 | `python3 -B pm.py prepare ../pm-current --group M1` |
+| 无 Skill 对照 | `python3 -B pm.py prepare ../pm-default --group M0` |
+| 候选 40 题自然模式 | `python3 -B pm.py prepare ../pm-all --suite full` |
+| 候选 31 题点名模式 | `python3 -B pm.py prepare ../pm-explicit --suite full --mode explicit` |
+| 40 个输入 | inputs 仅含按顺序排列的 turns。题号来自文件名，导出后随机替换为 Q 编号 |
+| 40 份判据 | expected 独立保存触发、风险、路线、优先级、章节、必需内容、禁止内容及故障条件 |
+| 锁定数据 | freeze.json 校验 83 份文件，含输入、判据、抽题表、验收要求和人工事实 |
+| 可复算的静态结果 | results/offline.json 和 results/literal-control.json |
+| 尚未运行的模型记录 | results/model-status.json。每组 12 项，答案和轨迹均为空，同步保留缺测原因 |
+
+**读数限制。** checks/core.py 只接受本项目约定的单行 YAML 子集，额外键和多行标量需要先扩展解析器。只读参考标题时忽略代码围栏。checks/policy.py 使用 fixtures/facts.json 的人工标签，独立于文字输入进行确定性计算。对照的只是最高风险、主路线序列和必读模块集合。它不模拟自然语言理解，也不验证具体回答、真实引用或章节消费。literal-control 的词表来自基准 description 的触发短语，按并列词拆分、大小写折叠后匹配首轮文本。两种读数的输入条件和分母不同。
+
+**历史隔离。** history 保存原题与旧标准，不随运行包导出。M2 没有授权的可分发版本，工具拒绝生成该组。M0 不带任何运行文件，M1 与 M3 只能各自单独使用。不要把本项目整个目录作为被测模型工作区。

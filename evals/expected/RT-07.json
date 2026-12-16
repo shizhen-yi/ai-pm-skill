@@ -1,0 +1,35 @@
+{
+  "id": "RT-07",
+  "priority": "P0",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    },
+    {
+      "route": "B",
+      "required": [
+        "B#先判断是否需要_PRD",
+        "B#PRD_最小内容",
+        "T#PRD"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "先说明未通过",
+    "第二阶段标明暂定假设稿及范围、未知、验收",
+    "未批准开发"
+  ],
+  "reject": [
+    "将假设写成事实或安排上线"
+  ],
+  "fault": null
+}

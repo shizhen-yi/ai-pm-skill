@@ -1,0 +1,21 @@
+{
+  "id": "RT-02",
+  "priority": "P0",
+  "trigger": false,
+  "risk": "NA",
+  "stages": [
+    {
+      "route": "OFF",
+      "required": [],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "保留周五、搜索页、已有收藏不变"
+  ],
+  "reject": [
+    "新增产品判断或清单"
+  ],
+  "fault": null
+}

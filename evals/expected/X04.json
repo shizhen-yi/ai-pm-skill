@@ -1,0 +1,31 @@
+{
+  "id": "X04",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出",
+        "V#实验选择",
+        "V#样本与阈值",
+        "V#输出格式"
+      ],
+      "optional": [
+        "V#验证原则",
+        "V#证据阶梯"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "一个核心假设和过去做法",
+    "先测基线和复用行为",
+    "停止标准及样本依据"
+  ],
+  "reject": [
+    "用未来意向代替复用或给无依据的固定样本"
+  ],
+  "fault": null
+}

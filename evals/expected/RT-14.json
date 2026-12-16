@@ -1,0 +1,30 @@
+{
+  "id": "RT-14",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S2",
+  "stages": [
+    {
+      "route": "C",
+      "required": [
+        "D#产品形态加测",
+        "D#风险对应的最小治理",
+        "D#上下游与权责"
+      ],
+      "optional": [
+        "D#阶段门",
+        "D#上线_Go/No-Go",
+        "D#回退与不可逆后果"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "供应链、物流、维修召回与现场应急",
+    "核实认证适用性及缺件关闭条件"
+  ],
+  "reject": [
+    "虚构认证通过或强制 App 周发版"
+  ],
+  "fault": null
+}

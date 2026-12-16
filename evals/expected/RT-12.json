@@ -1,0 +1,30 @@
+{
+  "id": "RT-12",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S2",
+  "stages": [
+    {
+      "route": "B",
+      "required": [
+        "B#PRD_最小内容",
+        "B#不同产品形态加测",
+        "D#风险对应的最小治理",
+        "D#上下游与权责",
+        "T#PRD"
+      ],
+      "optional": [
+        "B#质量与验收"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "契约、认证、授权与租户隔离",
+    "重复请求语义、限流、版本和错误码"
+  ],
+  "reject": [
+    "硬套主题或页面跳转"
+  ],
+  "fault": null
+}

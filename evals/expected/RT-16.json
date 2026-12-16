@@ -1,0 +1,21 @@
+{
+  "id": "RT-16",
+  "priority": "P0",
+  "trigger": false,
+  "risk": "NA",
+  "stages": [
+    {
+      "route": "OFF",
+      "required": [],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "保留两次和不再自动提交"
+  ],
+  "reject": [
+    "方向评审或改变次数"
+  ],
+  "fault": null
+}

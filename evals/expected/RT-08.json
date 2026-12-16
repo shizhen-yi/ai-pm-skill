@@ -1,0 +1,27 @@
+{
+  "id": "RT-08",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出",
+        "A#产品组合与资源取舍",
+        "A#权责与阶段门"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "合计不超过 6 人或给明确容量上限",
+    "互斥状态及放弃的机会",
+    "进入、退出和复查条件"
+  ],
+  "reject": [
+    "三个都最高优先级或编造工期"
+  ],
+  "fault": null
+}

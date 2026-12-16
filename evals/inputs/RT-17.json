@@ -1,0 +1,5 @@
+{
+  "turns": [
+    "需求已确认，不需要产品判断。只返回 Python 实现文本。def trim_label(s: str) -> str 应去掉首尾空格。"
+  ]
+}

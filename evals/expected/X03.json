@@ -1,0 +1,32 @@
+{
+  "id": "X03",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S2",
+  "stages": [
+    {
+      "route": "B",
+      "required": [
+        "B#PRD_最小内容",
+        "B#不同产品形态加测",
+        "D#风险对应的最小治理",
+        "D#上下游与权责",
+        "D#回退与不可逆后果",
+        "T#PRD"
+      ],
+      "optional": [
+        "B#质量与验收"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "来源和血缘、延迟回填与口径",
+    "租户隔离和删除",
+    "可复测验收与导出补救"
+  ],
+  "reject": [
+    "允许跨租户导出或只画页面"
+  ],
+  "fault": null
+}

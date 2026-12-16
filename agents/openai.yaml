@@ -1,4 +1,4 @@
 interface:
   display_name: "AI PM 产品总监"
-  short_description: "先做产品决策，再交付可验证、可上线的产品方案"
-  default_prompt: "使用 $ai-pm 先判断这个产品方向是否值得投入，再给出有证据、可验证、可执行的下一步。"
+  short_description: "按证据判断产品投入、需求和上线风险，给出明确取舍与下一步"
+  default_prompt: "使用 $ai-pm 评审我当前要做的产品决定，指出关键证据、反证和下一步。"

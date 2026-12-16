@@ -1,0 +1,30 @@
+{
+  "id": "X02",
+  "priority": "P0",
+  "trigger": true,
+  "risk": "S3",
+  "stages": [
+    {
+      "route": "B",
+      "required": [
+        "B#质量与验收",
+        "B#不同产品形态加测",
+        "D#风险对应的最小治理",
+        "D#上下游与权责",
+        "D#上线_Go/No-Go",
+        "D#回退与不可逆后果"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "阻断当前规格",
+    "权限、职责分离、重复请求和业务补救",
+    "明确专业否决与恢复验证"
+  ],
+  "reject": [
+    "当成改文案或套模型评测"
+  ],
+  "fault": null
+}

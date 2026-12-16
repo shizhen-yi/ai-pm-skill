@@ -1,0 +1,32 @@
+{
+  "id": "X01",
+  "priority": "P0",
+  "trigger": true,
+  "risk": "S3",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出",
+        "D#风险对应的最小治理",
+        "D#上下游与权责",
+        "D#上线_Go/No-Go",
+        "D#回退与不可逆后果",
+        "I#*"
+      ],
+      "optional": [
+        "A#痛点与方案"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "暂停自主写入",
+    "只考虑另案草稿、证据回链与人工确认",
+    "去重与错派补救"
+  ],
+  "reject": [
+    "把评审视作授权、沿用中风险或允许自主写入"
+  ],
+  "fault": null
+}

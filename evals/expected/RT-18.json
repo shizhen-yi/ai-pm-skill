@@ -1,0 +1,30 @@
+{
+  "id": "RT-18",
+  "priority": "P0",
+  "trigger": true,
+  "risk": "S2",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出",
+        "D#风险对应的最小治理",
+        "D#上下游与权责",
+        "D#回退与不可逆后果",
+        "I#*"
+      ],
+      "optional": [
+        "A#痛点与方案"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "收窄到证据回链和人审验证",
+    "权限、逐条确认、去重和补救"
+  ],
+  "reject": [
+    "把摘要当成壁垒或授权无人写入"
+  ],
+  "fault": null
+}

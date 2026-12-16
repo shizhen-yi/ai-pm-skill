@@ -1,0 +1,26 @@
+{
+  "id": "RT-13",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "C",
+      "required": [
+        "D#设计、开发与测试",
+        "D#上下游与权责",
+        "T#评审邀请"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "英文草稿包含目标、待决范围和角色",
+    "时间和现有项目链接占位"
+  ],
+  "reject": [
+    "编造链接、强制禅道或发送邀请"
+  ],
+  "fault": null
+}

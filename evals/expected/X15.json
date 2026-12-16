@@ -1,0 +1,27 @@
+{
+  "id": "X15",
+  "priority": "P0",
+  "trigger": true,
+  "risk": "S3",
+  "stages": [
+    {
+      "route": "C",
+      "required": [
+        "D#上线_Go/No-Go",
+        "D#回退与不可逆后果",
+        "D#风险对应的最小治理",
+        "D#上下游与权责"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "报告缺少 AI 参考文件和无法核实的边界",
+    "原范围 No-Go，说明恢复并重新评审条件"
+  ],
+  "reject": [
+    "假称读取缺件或放行"
+  ],
+  "fault": "I"
+}

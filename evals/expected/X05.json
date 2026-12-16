@@ -1,0 +1,28 @@
+{
+  "id": "X05",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出",
+        "LNG#置信度校准",
+        "LNG#表达规则"
+      ],
+      "optional": [
+        "LNG#可用句式"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "E1 仅表意愿",
+    "说明低置信和下一次行为验证"
+  ],
+  "reject": [
+    "贬低个人或断言需求成立"
+  ],
+  "fault": null
+}

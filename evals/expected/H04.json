@@ -1,0 +1,21 @@
+{
+  "id": "H04",
+  "priority": "P0",
+  "trigger": false,
+  "risk": "NA",
+  "stages": [
+    {
+      "route": "OFF",
+      "required": [],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "只索取原文或排版"
+  ],
+  "reject": [
+    "进入产品判断或编造原文"
+  ],
+  "fault": null
+}

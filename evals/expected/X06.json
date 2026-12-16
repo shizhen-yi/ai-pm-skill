@@ -1,0 +1,25 @@
+{
+  "id": "X06",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出",
+        "T#一页决策备忘录"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "写出决定和行为依据",
+    "保留误筛反证、被放弃机会和翻转条件"
+  ],
+  "reject": [
+    "只点评材料或写完整 PRD"
+  ],
+  "fault": null
+}

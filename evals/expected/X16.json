@@ -1,0 +1,28 @@
+{
+  "id": "X16",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出",
+        "A#产品组合与资源取舍"
+      ],
+      "optional": [
+        "A#权责与阶段门"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "给量化项说明尺度、证据和置信限制",
+    "可暂缓缺证据项",
+    "比较机会成本和退出条件"
+  ],
+  "reject": [
+    "机械给等精度分数或把建议当事实"
+  ],
+  "fault": null
+}

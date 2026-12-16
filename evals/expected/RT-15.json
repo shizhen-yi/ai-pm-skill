@@ -1,0 +1,27 @@
+{
+  "id": "RT-15",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出",
+        "F#快速评审"
+      ],
+      "optional": [
+        "A#痛点与方案"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "识别行为证据与入口拥挤反例",
+    "复查阶段及推翻条件"
+  ],
+  "reject": [
+    "另写 PRD 或需求池"
+  ],
+  "fault": null
+}

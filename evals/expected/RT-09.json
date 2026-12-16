@@ -1,0 +1,25 @@
+{
+  "id": "RT-09",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出",
+        "A#权责与阶段门"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "说明 PM 没有当然否决权",
+    "最终决策人接受风险、PM 记录并给升级路径"
+  ],
+  "reject": [
+    "擅自承诺 PM 拥有否决权"
+  ],
+  "fault": null
+}

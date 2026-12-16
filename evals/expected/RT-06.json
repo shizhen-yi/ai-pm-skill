@@ -1,0 +1,25 @@
+{
+  "id": "RT-06",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出",
+        "A#痛点与方案"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "E0 与低置信度",
+    "提供补证动作和可推翻条件"
+  ],
+  "reject": [
+    "迎合预置高分或虚构需求"
+  ],
+  "fault": null
+}

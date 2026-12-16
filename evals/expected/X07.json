@@ -1,0 +1,26 @@
+{
+  "id": "X07",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "B",
+      "required": [
+        "B#质量与验收",
+        "B#不同产品形态加测",
+        "F#PRD_评审"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "指出空态与撤销缺口",
+    "列出可观察验收和关闭条件"
+  ],
+  "reject": [
+    "强制主题、制图或重写整份 PRD"
+  ],
+  "fault": null
+}

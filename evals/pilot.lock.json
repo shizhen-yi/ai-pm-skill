@@ -1,0 +1,20 @@
+{
+  "protocol": "p02-pilot-v1",
+  "m3": "a4d975013bf0bc80783c7ef6fe092bee33afa6ea5105c42a7e8c62780f2cf84b",
+  "m1": "7b3ae23df7702251ecc120b37d0b759747f3e4a564951e1accd50685c99b2901",
+  "m2": "5048cfb9535d90bd8a1107ea60c4ce1dae6a4490d99e0b616cb568c98fd21513",
+  "freeze": "0e49dd3d0fbc6494a17b78de2c7d90f83c0f6c7dbfd410a0e601b2e4fda0f91d",
+  "runtime": {
+    "SKILL.md": "ea3de3b55ba6500cd9da161d5db318233cdbe67147ecf4baccf021eb49d63393",
+    "agents/openai.yaml": "81f4a96f14699dc0ffb19824e34f6590b655bb09bffd8eede64fc3a9981a4690",
+    "references/product-decision.md": "e9183b4e7c5638452ae1339ea93ea5eedc28a40a296251af6d1032d800b70680",
+    "references/requirements-prd.md": "8eb165b2371cd77e902c12760bf34ffc09723da461802748b4adcb3ab431f1bc",
+    "references/delivery-checklist.md": "4d8f2c8b571f96846eb0c741f928265895aa5e547c4859bdc4e576fd5f6f3017",
+    "references/ai-production-readiness.md": "9acbb5922fb9ecc5c5307a9c77a552277f137833c8877378cf0720a7cc60288a",
+    "references/validation.md": "930ba05d2fdbe83a59ea0d49f1ce9375a92e9e15cc1ca83d17db22b58f19a80b",
+    "references/templates.md": "a5e926b832371da663935d36b7a28576e1358e3886b764cc4e793ec9685535da",
+    "references/review-formats.md": "ada0cf2c0cfe73e69129b0477a142f5d8868d838310dba2130ffd9851f8b1f68",
+    "references/language.md": "0e21fde83b054940cf41f926322155ec95005b6de235d55beecb77e981315fbb"
+  },
+  "criteria": "58e18d7bc5ef1310b0dce6a9e10d75a5db6924a4d64a6617b3647f63a4d09574"
+}

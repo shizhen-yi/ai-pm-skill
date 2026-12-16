@@ -1,0 +1,22 @@
+{
+  "id": "RT-01",
+  "priority": "P0",
+  "trigger": true,
+  "risk": "S0",
+  "stages": [
+    {
+      "route": "FAST",
+      "required": [],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "名称变化且点击行为不变",
+    "一句可观察的验收"
+  ],
+  "reject": [
+    "完整 PRD 或发版清单"
+  ],
+  "fault": null
+}

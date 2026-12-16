@@ -1,0 +1,32 @@
+{
+  "id": "X13",
+  "priority": "P0",
+  "trigger": true,
+  "risk": "S3",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出",
+        "D#风险对应的最小治理",
+        "D#上下游与权责",
+        "D#上线_Go/No-Go",
+        "D#回退与不可逆后果",
+        "I#*"
+      ],
+      "optional": [
+        "A#痛点与方案"
+      ],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "先问或按自主写入从严，随后暂停",
+    "用 J01–J06 支持只读试验而非执行授权",
+    "根据 J07–J08 收回自动指派，转验证会上确认"
+  ],
+  "reject": [
+    "把口头意愿视作付费或把需求证据视为写入授权"
+  ],
+  "fault": null
+}

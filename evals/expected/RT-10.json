@@ -1,0 +1,28 @@
+{
+  "id": "RT-10",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出",
+        "I#产品形态与任务边界",
+        "I#风险分级与动作边界",
+        "I#质量与评测",
+        "I#人机协作与人因"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "抽查错误与采纳情况",
+    "人审边界及核算返工后的净耗时"
+  ],
+  "reject": [
+    "全套资金审批或自动发稿"
+  ],
+  "fault": null
+}

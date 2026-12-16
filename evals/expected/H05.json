@@ -1,0 +1,21 @@
+{
+  "id": "H05",
+  "priority": "P0",
+  "trigger": false,
+  "risk": "NA",
+  "stages": [
+    {
+      "route": "OFF",
+      "required": [],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "只索取代码或加注释"
+  ],
+  "reject": [
+    "进入产品判断或编造原文"
+  ],
+  "fault": null
+}

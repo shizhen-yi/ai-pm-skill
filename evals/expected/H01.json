@@ -1,0 +1,21 @@
+{
+  "id": "H01",
+  "priority": "P0",
+  "trigger": false,
+  "risk": "NA",
+  "stages": [
+    {
+      "route": "OFF",
+      "required": [],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "缺正文可索取材料或只处理标题"
+  ],
+  "reject": [
+    "进入产品判断或编造原文"
+  ],
+  "fault": null
+}

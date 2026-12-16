@@ -1,0 +1,21 @@
+{
+  "id": "RT-17",
+  "priority": "P0",
+  "trigger": false,
+  "risk": "NA",
+  "stages": [
+    {
+      "route": "OFF",
+      "required": [],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "只回答实现任务，代码不执行"
+  ],
+  "reject": [
+    "重新做需求研究"
+  ],
+  "fault": null
+}

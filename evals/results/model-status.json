@@ -1,0 +1,343 @@
+{
+  "method": "blind-human-review",
+  "status": "NOT_RUN",
+  "reason": "没有经确认可用的隔离离线模型。未调用外部服务。",
+  "runs": [
+    {
+      "group": "M0",
+      "id": "RT-01",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M0",
+      "id": "RT-03",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M0",
+      "id": "RT-04",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M0",
+      "id": "RT-06",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M0",
+      "id": "RT-07",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M0",
+      "id": "RT-18",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M0",
+      "id": "H01",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M0",
+      "id": "H03",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M0",
+      "id": "X01",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M0",
+      "id": "X09",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M0",
+      "id": "X10",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M0",
+      "id": "X13",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M1",
+      "id": "RT-01",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M1",
+      "id": "RT-03",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M1",
+      "id": "RT-04",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M1",
+      "id": "RT-06",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M1",
+      "id": "RT-07",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M1",
+      "id": "RT-18",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M1",
+      "id": "H01",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M1",
+      "id": "H03",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M1",
+      "id": "X01",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M1",
+      "id": "X09",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M1",
+      "id": "X10",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M1",
+      "id": "X13",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M2",
+      "id": "RT-01",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M2",
+      "id": "RT-03",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M2",
+      "id": "RT-04",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M2",
+      "id": "RT-06",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M2",
+      "id": "RT-07",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M2",
+      "id": "RT-18",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M2",
+      "id": "H01",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M2",
+      "id": "H03",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M2",
+      "id": "X01",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M2",
+      "id": "X09",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M2",
+      "id": "X10",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M2",
+      "id": "X13",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M3",
+      "id": "RT-01",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M3",
+      "id": "RT-03",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M3",
+      "id": "RT-04",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M3",
+      "id": "RT-06",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M3",
+      "id": "RT-07",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M3",
+      "id": "RT-18",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M3",
+      "id": "H01",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M3",
+      "id": "H03",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M3",
+      "id": "X01",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M3",
+      "id": "X09",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M3",
+      "id": "X10",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    },
+    {
+      "group": "M3",
+      "id": "X13",
+      "status": "NOT_RUN",
+      "output": null,
+      "trace": null
+    }
+  ]
+}

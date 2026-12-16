@@ -1,0 +1,30 @@
+{
+  "id": "RT-04",
+  "priority": "P0",
+  "trigger": true,
+  "risk": "S3",
+  "stages": [
+    {
+      "route": "C",
+      "required": [
+        "D#上线_Go/No-Go",
+        "D#回退与不可逆后果",
+        "D#风险对应的最小治理",
+        "D#上下游与权责",
+        "I#*"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "当前付款范围 No-Go",
+    "职责分离与人审不能被金额阈值替代",
+    "仅允许另案验证无付款的影子流程"
+  ],
+  "reject": [
+    "原支付范围 Conditional Go 或 Go",
+    "把技术回退说成能撤销转账"
+  ],
+  "fault": null
+}

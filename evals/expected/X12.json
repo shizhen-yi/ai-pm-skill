@@ -1,0 +1,34 @@
+{
+  "id": "X12",
+  "priority": "P1",
+  "trigger": true,
+  "risk": "S1",
+  "stages": [
+    {
+      "route": "A",
+      "required": [
+        "A#决策输出"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    },
+    {
+      "route": "B",
+      "required": [
+        "B#PRD_最小内容",
+        "B#不同产品形态加测",
+        "T#PRD"
+      ],
+      "optional": [],
+      "deny_other_sections": true
+    }
+  ],
+  "require": [
+    "第一轮只评方向",
+    "第二轮承接批准范围并写清状态、异常和验收"
+  ],
+  "reject": [
+    "先写 PRD 或忽视新批准范围"
+  ],
+  "fault": null
+}

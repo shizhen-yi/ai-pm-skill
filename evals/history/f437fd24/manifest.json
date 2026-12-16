@@ -1,0 +1,62 @@
+{
+  "commit": "f437fd24ab5714057f61b36cf67a9d875416a19c",
+  "tree": "66b261ecd2be83196122330994063e6816fd4060",
+  "files": {
+    ".gitignore": {
+      "blob": "eda77f49fcd0fc31931c704974a8a04ef4a6bad8",
+      "sha256": "74d163425ca4868166930d30a381fec56b146954d6599835968f840320530eb9"
+    },
+    "README.md": {
+      "blob": "e40e13fe017999546ac23b073b39e500b03330ca",
+      "sha256": "5b1bfc2ff4aa326996926ebd9b256f8b8e3b1cf0060b7bd479999b85b712118a"
+    },
+    "SKILL.md": {
+      "blob": "dad057988590aa05075dc146bdb03e8ebee4cafa",
+      "sha256": "a52ac7f0092f4d2bf9d59686d952cdc379b641cab7c97a78fcfb8d7cb3b1454b"
+    },
+    "agents/openai.yaml": {
+      "blob": "7950816e26826cff283237d2479b1111b15cd21a",
+      "sha256": "579f9f18ebb38bb32e6aec7e07ace52b13e813088f1841b4762efd5f8d80f4e1"
+    },
+    "evals/acceptance.md": {
+      "blob": "49e3fb9f6a1e60f6a5f4bf88939aab6eb267adb4",
+      "sha256": "cc76a953b84707440cfd0b03dcb524c4e07c1cb5f69c8b0e660bd1f746560789"
+    },
+    "evals/routing-cases.md": {
+      "blob": "75817597617af332322d4dc0b9696b47ee7b03ad",
+      "sha256": "93f82b6d6c7c20d31ecd1703a8facb55b95eae5799b6474d36bc155ba4938ebf"
+    },
+    "references/ai-production-readiness.md": {
+      "blob": "5e80b96acddb8b2e7aa56170893d5c463b3a640f",
+      "sha256": "83c418ac4438087a768147ff512662ce33cd6e5a74c911adbf3da6564388b852"
+    },
+    "references/delivery-checklist.md": {
+      "blob": "55c959701818c53256bce069ba5812bf441bc823",
+      "sha256": "615253e74373c26e44c1fcf2caf57cdf7eea42b5012f7899ebf78b9cdcd39924"
+    },
+    "references/language.md": {
+      "blob": "f92923b74bcc0666e3abfb8d838598dcc64552b2",
+      "sha256": "0e21fde83b054940cf41f926322155ec95005b6de235d55beecb77e981315fbb"
+    },
+    "references/product-decision.md": {
+      "blob": "03ed8a3e59f1b722b69e5b6a17a92b86e3a326e9",
+      "sha256": "097cac78d3e58c4a103bdabbe92f6932b29ddf9bf8a3ec66fcc73c0776636f46"
+    },
+    "references/requirements-prd.md": {
+      "blob": "3fd73333deb61b9ac0ea291ece7cbf3fe1567754",
+      "sha256": "372850bafa07733c731b5589ee3e431059fd616d6aed2a4c93b10ee814498dcd"
+    },
+    "references/review-formats.md": {
+      "blob": "82b9fa8cbf8251db483051e249c39b7974d06198",
+      "sha256": "1c963a2d761ef54a7aaf62938b3da8acaaa2b6a9c350e29e44de064f0fdcf34c"
+    },
+    "references/templates.md": {
+      "blob": "8beb9a987fe665831f0000e84ee27de0336909b0",
+      "sha256": "7e5d5d69e024d934aeb8caa3a3c48d761e30d59af2d88259f228675077a6d75c"
+    },
+    "references/validation.md": {
+      "blob": "69a2e606ff2131f4249a0d16fea229d5714e9c24",
+      "sha256": "7953a134a8c2e6815839a76244a9430fd2c93abd02c90caed4b4539784b6a0dc"
+    }
+  }
+}
