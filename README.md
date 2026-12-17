@@ -6,6 +6,8 @@ M6 增加了多轮需求追问、决策计算、文档交叉审查和项目决�
 
 [试算成本上限](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html#lab) · [对照交接文件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html#07) · [安装与撤回](INSTALL.md)
 
+[五日交班模拟](https://shizhen-yi.github.io/shizhen-yi/ai-pm/continuity.html#d3)里，周三撤回的是发送许可，周四才更换预约。普通组、M4、M6 的 30 份记录都一次通过字段检查。周五的六份交接都没写清上线后的检查时点。[查原件与复算](evals/continuity/README.md)
+
 ## 试一次从追问到交接
 
 ```sh

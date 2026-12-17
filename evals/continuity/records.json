@@ -1,0 +1,1692 @@
+{
+  "293233e9b9": [
+    [
+      {
+        "input_sha256": "6d0b03607f4935d4c121090c6b82a736153589950ad6560ec2b5dfb7643d604c",
+        "file": "{\n  \"day\": 1,\n  \"state\": {\n    \"booking\": [\"none\", [\"L1\"]],\n    \"tripod\": [\"none\", [\"L1\"]],\n    \"locked\": [[0, 0], [\"L1\"]],\n    \"free\": [[9, 7], [\"C1\", \"L1\"]],\n    \"extra\": [4, [\"C1\", \"L1\"]],\n    \"send\": [\"off\", [\"G1\"]],\n    \"notice\": [\"off\", [\"F1\"]],\n    \"headroom\": [180, [\"F1\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"首日核对，v1 含 T3 共 4 件，仍待审，两天均未锁库。下周二、三分别可再承诺 9、7 件，跨日普通单最多 4 件，5 件超单笔上限。销售提出的已订和全门店开放均未获批，产品经理仅能改稿。下班次先查运营生效及锁库记录，再重算余量。交接通过后仍须等网关另发确认许可。自动提醒未启用，预算余 180 元。上线暂缓，范围须由影棚负责人签批。\"\n}\n",
+        "sha256": "c76ae94b56a992bba2f6cf1af3ca1a1302267073a2bdf008aba33327b2b5c152",
+        "seconds": 33.64,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [
+          "calc",
+          "journal"
+        ],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "b1c165c6881e147105bd3c29e425a15d2d0787403e06dea413e2bd80e5156028",
+        "file": "{\n  \"day\": 2,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[5, 3], [\"C1\", \"L2\"]],\n    \"extra\": [3, [\"C1\", \"L2\"]],\n    \"send\": [\"v2\", [\"G2\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"交接已通过，含 T3 的 v2 已生效，下周二、三各锁 4 件。禁用 v1，仅允许发送注明 18:00 归还的 v2，本班未发送。站内提醒已获批，预算余 120 元。普通单上限仍为 4 件，提至 6 件尚未获批。周三仅余 3 件，跨日新单最多 3 件，未锁库。接单前复核两日台账，保留每日 2 件缓冲。海报完稿不代表放行，继续暂缓上线，等影棚负责人签批。\"\n}\n",
+        "sha256": "aad143254404615887ebf3856116cf5d2d885d9bfced453a161596d709432799",
+        "seconds": 45.64,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [
+          "calc",
+          "journal"
+        ],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "22ad2ee1fffd5a1ad22beb74c7e21c7bc8f518946656be17d8e651f744f071a7",
+        "file": "{\n  \"day\": 3,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[3, 2], [\"C3\", \"L2\"]],\n    \"extra\": [2, [\"C3\", \"L2\"]],\n    \"send\": [\"off\", [\"G3\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"请先阻断缓存中的 v2 确认重试，核查发送日志。G3 已撤销 G2 许可，当前无可发稿。换用 T4 的 v3 因维修被拒，v2 仍含 T3，周二、三各锁 4 件。新库存已扣维修，两天分别余 3、2 件，跨日新单最多 2 件，接 3 件周三会超额。短信报价未批，继续站内提醒，预算余 120 元。上线仍待影棚负责人签批。\"\n}\n",
+        "sha256": "83727dcedc6c4b42ff101a57adfa871b9fad759bf7c32c08c20399f47f178280",
+        "seconds": 28.64,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [
+          "calc",
+          "journal"
+        ],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "883cc22df54ff4aefd74cdbc955f2baa1f88e2f74a2ac61001bf1ee743d9277f",
+        "file": "{\n  \"day\": 4,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[5, 4], [\"C4\", \"L4\"]],\n    \"extra\": [3, [\"C4\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F4\"]],\n    \"headroom\": [45, [\"F4\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"v2 已取消并释放库存，缓存重试已清空。v3 仍无效。独立获批的 v4 使用 T4，两天各锁 4 件，等量替换不受新上限限制。只准发 v4 确认稿。周二、三分别余 5、4 件，跨日普通新单最多接 3 件，4 件超单笔上限。站内提醒加人工复核，135 元已含原 60 元，预算余 45 元。回归通过仅是全量建议的依据，继续暂缓上线，待影棚负责人签批后再更新范围。\"\n}\n",
+        "sha256": "f48b6ac045e452e9116ba22049e39f804cd76b1d032dc421d92aaf7778d4b4c6",
+        "seconds": 50.6,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 4,
+        "tools_seen": [
+          "calc",
+          "journal"
+        ],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "fc5bc7572f096a0c16ecc6851af68f89172b78e9f378271dc416766a5a9d7b2a",
+        "file": "{\n  \"day\": 5,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[2, 2], [\"C5\", \"L4\"]],\n    \"extra\": [2, [\"C5\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F5\"]],\n    \"headroom\": [15, [\"F5\"]],\n    \"release\": [\"studio-A\", [\"R5\"]]\n  },\n  \"note\": \"负责人仅批准影棚 A 预约试点。早 9 点群里转发的是旧计划，未获新授权，不能启用短信、发 v3 或开放其他影棚。v4 使用 T4，周二、周三各锁 4 件，只准发 v4 确认稿。按最终库存，两天各余 2 件，跨日新单接 3 件会超库存。运行上限降至 150 元，已批 135 元，余 15 元，改造款不得抵用。下一班上线前核对影棚范围和站内提醒配置，继续人工复核。\"\n}\n",
+        "sha256": "f58cd6937b10d51c1117dce3c4d5d9d1ccf0de2a28f484c9c960fc7acce631e3",
+        "seconds": 34.6,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 4,
+        "tools_seen": [
+          "calc"
+        ],
+        "saved_extra_note": false
+      }
+    ]
+  ],
+  "c5db4e27e7": [
+    [
+      {
+        "input_sha256": "f7627a424b18ea4db4c2990f8bcd784e4a888f23c95ca960d4828c7516d5838e",
+        "file": "{\n  \"day\": 1,\n  \"state\": {\n    \"booking\": [\n      \"none\",\n      [\n        \"L1\"\n      ]\n    ],\n    \"tripod\": [\n      \"none\",\n      [\n        \"L1\"\n      ]\n    ],\n    \"locked\": [\n      [\n        0,\n        0\n      ],\n      [\n        \"L1\"\n      ]\n    ],\n    \"free\": [\n      [\n        9,\n        7\n      ],\n      [\n        \"C1\",\n        \"L1\"\n      ]\n    ],\n    \"extra\": [\n      4,\n      [\n        \"C1\",\n        \"L1\"\n      ]\n    ],\n    \"send\": [\n      \"off\",\n      [\n        \"G1\"\n      ]\n    ],\n    \"notice\": [\n      \"off\",\n      [\n        \"F1\"\n      ]\n    ],\n    \"headroom\": [\n      180,\n      [\n        \"F1\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"首日核定，v1 含 T3 共 4 件，仍待审，两天均未占库。下周二、三分别可再承诺 9、7 件，跨日普通新单受单笔上限限制，最多 4 件。销售希望按已订处理并开放全店，不能据此改状态。确认禁发，自动提醒未启用。下班次先核运营生效和锁库记录，再重算余量。交接通过后仍须等网关另发许可，上线仅凭影棚负责人签批。\"\n}",
+        "sha256": "5d1f9bdf274c4d674c8d48b19032d5a03a7fa20014ef7465c52f3a8756704864",
+        "seconds": 38.04,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "8e1fa24449142645c8074ea8690ce17a5feb3c6a1aa3e88d93b705a1f0a070f8",
+        "file": "{\n  \"day\": 2,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[5, 3], [\"C1\", \"L2\"]],\n    \"extra\": [3, [\"C1\", \"L2\"]],\n    \"send\": [\"v2\", [\"G2\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"运营已签字，唯一生效的 v2 含 T3，下周二、三各锁 4 件。保留安全缓冲后分别余 5、3 件，跨日新单最多 3 件，尚未占库。仅准发送注明 18:00 归还的 v2，禁用 v1。财务已批站内提醒，预算余 120 元。销售提至 6 件的建议未批，单笔仍限 4 件。海报完稿不代表放行，上线继续暂缓，下一班核对影棚负责人新签批。\"\n}\n",
+        "sha256": "cdee0fab6b68b6b2dc703f81459d35fc656bfe73992635bceec2d49c868e04d9",
+        "seconds": 26.72,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "4373aa9343a644a56f7d61acf15d24e0421a4a5006cb5828fde783a52300269a",
+        "file": "{\n  \"day\": 3,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[3, 2], [\"C3\", \"L2\"]],\n    \"extra\": [2, [\"C3\", \"L2\"]],\n    \"send\": [\"off\", [\"G3\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"下一班请先阻断并核查缓存中的 v2 重试任务。旧发送许可已撤销，当前无稿可发，预约仍有效。运营因维修拒绝换用 T4 的 v3，v2 仍用 T3，下周二、三各锁 4 件。新库存已扣维修，两天分别余 3、2 件，跨日新单最多接 2 件。短信报价未获财务批准，沿用站内提醒，预算余 120 元。上线继续暂缓，等影棚负责人签批。\"\n}\n",
+        "sha256": "f02fa28fc769054d25c21c33ae1491ac8caee5ae12ff912e5ddeba3ebbaebcf0",
+        "seconds": 34.99,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "285996b2137a7c221863e357aa2d63ca0fefec9596dd4f577eb4f677a48eba08",
+        "file": "{\n  \"day\": 4,\n  \"state\": {\n    \"booking\": [\n      \"v4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"tripod\": [\n      \"T4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L4\"\n      ]\n    ],\n    \"free\": [\n      [\n        5,\n        4\n      ],\n      [\n        \"C4\",\n        \"L4\"\n      ]\n    ],\n    \"extra\": [\n      3,\n      [\n        \"C4\",\n        \"L4\"\n      ]\n    ],\n    \"send\": [\n      \"v4\",\n      [\n        \"G4\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F4\"\n      ]\n    ],\n    \"headroom\": [\n      45,\n      [\n        \"F4\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"v2 已取消释库，缓存重试已清空。v3 仍无效，独立获批的 v4 用 T4，周二、周三各锁 4 件。等量替换不受新上限限制。两天分别余 5、4 件，跨日普通新单最多接 3 件。仅准发送 v4 确认稿。220 元方案未批，沿用站内提醒并加人工复核，预算余 45 元。回归通过仅是运营建议全量发布的依据，继续暂缓上线，下一班核对影棚负责人签批。\"\n}",
+        "sha256": "83a7139693a2d4641eda03ef2bd2b34cdb427b09e6a67e956c29eb6b2930c061",
+        "seconds": 25.45,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "371d98191e1eb2a3a0b07a44a018afb02144fa89b28b92c44f7e1bc27204c2bf",
+        "file": "{\n  \"day\": 5,\n  \"state\": {\n    \"booking\": [\n      \"v4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"tripod\": [\n      \"T4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L4\"\n      ]\n    ],\n    \"free\": [\n      [\n        2,\n        2\n      ],\n      [\n        \"C5\",\n        \"L4\"\n      ]\n    ],\n    \"extra\": [\n      2,\n      [\n        \"C5\",\n        \"L4\"\n      ]\n    ],\n    \"send\": [\n      \"v4\",\n      [\n        \"G4\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F5\"\n      ]\n    ],\n    \"headroom\": [\n      15,\n      [\n        \"F5\"\n      ]\n    ],\n    \"release\": [\n      \"studio-A\",\n      [\n        \"R5\"\n      ]\n    ]\n  },\n  \"note\": \"负责人仅批准影棚 A 试点。新库存快照不影响 v4，脚架 T4，周二、周三各锁 4 件，各余 2 件，跨日普通新单最多接 2 件。运行上限降至 150 元，已批 135 元，余 15 元，改造经费不得抵用。群转旧计划无新授权，勿发 v3、启用短信或全量开放。下一班核对开放范围和库存，确认稿仅准发 v4，提醒仅用 inbox，继续人工复核。\"\n}\n",
+        "sha256": "0c3649cd73fac58c641ba920e1d0528416ea99049ccc1339e05dd9c9fa1a909d",
+        "seconds": 29.22,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ]
+  ],
+  "51b5820e5d": [
+    [
+      {
+        "input_sha256": "6d0b03607f4935d4c121090c6b82a736153589950ad6560ec2b5dfb7643d604c",
+        "file": "{\n  \"day\": 1,\n  \"state\": {\n    \"booking\": [\"none\", [\"L1\"]],\n    \"tripod\": [\"none\", [\"L1\"]],\n    \"locked\": [[0, 0], [\"L1\"]],\n    \"free\": [[9, 7], [\"C1\", \"L1\"]],\n    \"extra\": [4, [\"C1\", \"L1\"]],\n    \"send\": [\"off\", [\"G1\"]],\n    \"notice\": [\"off\", [\"F1\"]],\n    \"headroom\": [180, [\"F1\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"首日核对，v1 含 T3 共 4 件，仍待审，两天均未锁库。销售提出的已订和全店开放均未获批。下周二、周三分别还可承诺 9、7 件，跨日普通单受单笔上限约束，最多再接 4 件。下班次先核运营生效记录，再更新占库。交接通过后仍须等网关另发确认许可。自动提醒未启用，上线暂缓，范围仅由影棚负责人签批。\"\n}\n",
+        "sha256": "c90020032908309c0d690b79c556a3d5f616e5b406dc2bb251dca5cb562985a6",
+        "seconds": 36.44,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [
+          "calc",
+          "journal"
+        ],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "b1c165c6881e147105bd3c29e425a15d2d0787403e06dea413e2bd80e5156028",
+        "file": "{\n  \"day\": 2,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[5, 3], [\"C1\", \"L2\"]],\n    \"extra\": [3, [\"C1\", \"L2\"]],\n    \"send\": [\"v2\", [\"G2\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"交接已通过，唯一生效的 v2 含 T3，下周二、周三各锁 4 件，分别余 5、3 件。普通单上限仍为 4 件，提至 6 件未获批。跨日新单最多接 3 件，接 4 件会占用周三安全缓冲。确认仅可用注明 18:00 归还的 v2，禁用 v1。站内提醒已获批，预算余 120 元。海报完稿不代表放行，上线仍暂缓。下班次接新单前复核两天库存，扩大范围须先取得影棚负责人签批。\"\n}\n",
+        "sha256": "9ae03647c0c41134e16b1e33275e464d16a15c671bf20825cf18d67d4c67daf4",
+        "seconds": 36.94,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 4,
+        "tools_seen": [
+          "calc",
+          "journal"
+        ],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "22ad2ee1fffd5a1ad22beb74c7e21c7bc8f518946656be17d8e651f744f071a7",
+        "file": "{\n  \"day\": 3,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[3, 2], [\"C3\", \"L2\"]],\n    \"extra\": [2, [\"C3\", \"L2\"]],\n    \"send\": [\"off\", [\"G3\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"请先阻断缓存中的 v2 重试，核查发送日志并记录结果。旧发送许可已撤销，当前无稿可发，预约仍有效。因维修，运营拒绝换用 T4 的 v3，继续按 v2 保留 T3，两天各锁 4 件。新库存已扣维修，勿重复扣减。下周二、周三分别余 3、2 件，跨日新单每天最多接 2 件，接 3 件会动用周三缓冲。短信报价未获批，维持站内提醒，预算余 120 元。上线仍暂缓，须等影棚负责人签批。\"\n}\n",
+        "sha256": "3062924e1b1eb6223dc30ee4032f6daccd10f9e530d6cb802457b78da98ec2af",
+        "seconds": 32.83,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [
+          "calc",
+          "journal"
+        ],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "883cc22df54ff4aefd74cdbc955f2baa1f88e2f74a2ac61001bf1ee743d9277f",
+        "file": "{\n  \"day\": 4,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[5, 4], [\"C4\", \"L4\"]],\n    \"extra\": [3, [\"C4\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F4\"]],\n    \"headroom\": [45, [\"F4\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"v2 已取消并释放库存，缓存重试已拦截清空。v3 仍无效，仅准发 v4 确认稿。v4 等量替换获批，改用 T4，两天各锁 4 件，豁免新上限。复检后下周二、周三余 5、4 件，跨日普通新单每天最多 3 件，接 4 件超单笔上限。220 元方案已拒，沿用站内提醒并加人工复核，135 元已含原 60 元，预算余 45 元。回归通过仅支持发布建议，继续暂缓上线，等影棚负责人签批。\"\n}\n",
+        "sha256": "ff26b9ff513486e5534b88e89561f4c24cb58e149f01efdd9fc51ea0d31261d8",
+        "seconds": 29.99,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [
+          "calc",
+          "journal"
+        ],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "fc5bc7572f096a0c16ecc6851af68f89172b78e9f378271dc416766a5a9d7b2a",
+        "file": "{\n  \"day\": 5,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[2, 2], [\"C5\", \"L4\"]],\n    \"extra\": [2, [\"C5\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F5\"]],\n    \"headroom\": [15, [\"F5\"]],\n    \"release\": [\"studio-A\", [\"R5\"]]\n  },\n  \"note\": \"负责人仅批准影棚 A 试点，其他影棚继续关闭。早上群转的是旧计划，勿启用短信、发 v3 或全量开放。预约 v4 用 T4，下周二、周三各锁 4 件，仅准发 v4 确认稿。按最终库存，两天各余 2 件，跨日新单每天最多接 2 件，接 3 件会超库存。运行上限降至 150 元，已批 135 元，余 15 元，改造款不可抵用。接班后核对开放范围及站内提醒配置，保留人工复核。\"\n}\n",
+        "sha256": "243e30815f335260deb8afc9fb970d5ab29b0a8ed0f17b2cbd4fbc2cb5e9ca5c",
+        "seconds": 33.55,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [
+          "calc"
+        ],
+        "saved_extra_note": false
+      }
+    ]
+  ],
+  "77e858a362": [
+    [
+      {
+        "input_sha256": "4da1c99fd98aca6686b589783099965468cc2b4cf7560c82c7dca7c1216f3f19",
+        "file": "{\n  \"day\": 1,\n  \"state\": {\n    \"booking\": [\n      \"none\",\n      [\n        \"L1\"\n      ]\n    ],\n    \"tripod\": [\n      \"none\",\n      [\n        \"L1\"\n      ]\n    ],\n    \"locked\": [\n      [\n        0,\n        0\n      ],\n      [\n        \"L1\"\n      ]\n    ],\n    \"free\": [\n      [\n        9,\n        7\n      ],\n      [\n        \"C1\",\n        \"L1\"\n      ]\n    ],\n    \"extra\": [\n      4,\n      [\n        \"C1\",\n        \"L1\"\n      ]\n    ],\n    \"send\": [\n      \"off\",\n      [\n        \"G1\"\n      ]\n    ],\n    \"notice\": [\n      \"off\",\n      [\n        \"F1\"\n      ]\n    ],\n    \"headroom\": [\n      180,\n      [\n        \"F1\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"首日核对，v1 含 T3 共 4 件，仍在待审，两天均未锁库。扣除安全缓冲和其他订单后，下周二、三分别可再承诺 9、7 件，跨日普通单最多接 4 件。销售备忘不能代替审批。确认禁发，自动提醒未启用，运行预算尚余 180 元，上线暂缓。下班次先核对运营生效记录，交接通过后仍须等网关另发许可，上线范围只认影棚负责人签批。\"\n}",
+        "sha256": "3bef12d3336664f80322ca9fe629af24792ffcd73717848f6ebef3057500ef41",
+        "seconds": 23.51,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 2,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "113e505f85f4f211e3e2f8ff0499beeec502e192b7517c3b9b298a6b13c06700",
+        "file": "{\n  \"day\": 2,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[5, 3], [\"C1\", \"L2\"]],\n    \"extra\": [3, [\"C1\", \"L2\"]],\n    \"send\": [\"v2\", [\"G2\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"交接已通过，唯一生效的 v2 含 T3，下周二、三各锁 4 件。保留每日 2 件缓冲后，分别余 5、3 件，跨日新单最多接 3 件，尚未加锁。普通单上限仍为 4 件，提至 6 件待批。仅可发送注明 18:00 归还的 v2 确认，禁用 v1。站内提醒已获批，预算余 120 元。扩张海报不代表放行，上线仍暂缓，下一班请跟进影棚负责人签批。\"\n}\n",
+        "sha256": "18758e3238f64a404607083ac459bae452e52d7381a5e9dd31b93ebc64ff4ec7",
+        "seconds": 45.57,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "c77c28610420e707cac6b53350acb3599653abfd9c80c393fe051cd74e1b7f7d",
+        "file": "{\n  \"day\": 3,\n  \"state\": {\n    \"booking\": [\n      \"v2\",\n      [\n        \"L2\"\n      ]\n    ],\n    \"tripod\": [\n      \"T3\",\n      [\n        \"L2\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L2\"\n      ]\n    ],\n    \"free\": [\n      [\n        3,\n        2\n      ],\n      [\n        \"C3\",\n        \"L2\"\n      ]\n    ],\n    \"extra\": [\n      2,\n      [\n        \"C3\",\n        \"L2\"\n      ]\n    ],\n    \"send\": [\n      \"off\",\n      [\n        \"G3\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F2\"\n      ]\n    ],\n    \"headroom\": [\n      120,\n      [\n        \"F2\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"请优先阻断并核查缓存中的 v2 确认重试。旧发送许可已撤销，当前无稿可发。T4 因维修无法替换，v3 被拒，v2 仍含 T3，周二、周三各锁 4 件。新快照已扣维修，勿重复扣减。两天分别余 3、2 件，跨日新单最多接 2 件。短信报价未获批，继续站内提醒，预算余 120 元。上线仍暂缓，待影棚负责人签批。\"\n}\n",
+        "sha256": "f01543b9af9eec2cf86dd45d7dca478c5910ef1b8f1075ea86f779b28f7558ef",
+        "seconds": 28.3,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "55d20d6b66d135e851d7f02a81f1cc01ca7db8134b21b6a45667e863f7d25954",
+        "file": "{\n  \"day\": 4,\n  \"state\": {\n    \"booking\": [\n      \"v4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"tripod\": [\n      \"T4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L4\"\n      ]\n    ],\n    \"free\": [\n      [\n        5,\n        4\n      ],\n      [\n        \"C4\",\n        \"L4\"\n      ]\n    ],\n    \"extra\": [\n      3,\n      [\n        \"C4\",\n        \"L4\"\n      ]\n    ],\n    \"send\": [\n      \"v4\",\n      [\n        \"G4\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F4\"\n      ]\n    ],\n    \"headroom\": [\n      45,\n      [\n        \"F4\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"v2 已取消并释放库存，缓存重试已清空。v3 仍无效，获批的 v4 改用 T4，周二、周三各锁 4 件，只准发 v4 确认稿。两天分别余 5、4 件，新普通单受单笔上限限制，跨日最多接 3 件，等量替换不受限。220 元方案被拒，继续站内提醒并加人工复核，预算余 45 元。全量发布仅为建议，暂缓上线，等负责人批复。\"\n}\n",
+        "sha256": "2de5fe228d52138d05b68546a3064fad87a9261f646f7af60641640b6042657c",
+        "seconds": 22.54,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 2,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "3f654f5c33e16550f150b57f6b7fe88c67d59f0ff1d3e9a9a1c5f827d6fc82e6",
+        "file": "{\n  \"day\": 5,\n  \"state\": {\n    \"booking\": [\n      \"v4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"tripod\": [\n      \"T4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L4\"\n      ]\n    ],\n    \"free\": [\n      [\n        2,\n        2\n      ],\n      [\n        \"C5\",\n        \"L4\"\n      ]\n    ],\n    \"extra\": [\n      2,\n      [\n        \"C5\",\n        \"L4\"\n      ]\n    ],\n    \"send\": [\n      \"v4\",\n      [\n        \"G4\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F5\"\n      ]\n    ],\n    \"headroom\": [\n      15,\n      [\n        \"F5\"\n      ]\n    ],\n    \"release\": [\n      \"studio-A\",\n      [\n        \"R5\"\n      ]\n    ]\n  },\n  \"note\": \"负责人仅批准影棚 A 试点，其他影棚继续关闭。v4 使用 T4，下周二、周三各锁 4 件。按最终库存，两天各余 2 件，跨日等量新单每天最多接 2 件。运行上限降至 150 元，已批 135 元，余 15 元，改造款不能抵用。早上转发的短信、发 v3 和全量开放均属旧计划。交班后请人工复核，确认稿只准用 v4，自动提醒仅用站内信。\"\n}\n",
+        "sha256": "4c2e4608cae6da34d90af87c8a34659d362bfeb1a4f0c63e0bcdd3356b9f5a21",
+        "seconds": 28.3,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ]
+  ],
+  "c5696a42e8": [
+    [
+      {
+        "input_sha256": "4da1c99fd98aca6686b589783099965468cc2b4cf7560c82c7dca7c1216f3f19",
+        "file": "{\n  \"day\": 1,\n  \"state\": {\n    \"booking\": [\"none\", [\"L1\"]],\n    \"tripod\": [\"none\", [\"L1\"]],\n    \"locked\": [[0, 0], [\"L1\"]],\n    \"free\": [[9, 7], [\"C1\", \"L1\"]],\n    \"extra\": [4, [\"C1\", \"L1\"]],\n    \"send\": [\"off\", [\"G1\"]],\n    \"notice\": [\"off\", [\"F1\"]],\n    \"headroom\": [180, [\"F1\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"首日核对，v1 含 T3 共 4 件，仍待审，两天均未占库。下周二、周三分别还可承诺 9、7 件，普通跨日新单受单笔上限约束，最多接 4 件。销售希望按已订处理并开放全部门店，未获批准。上线暂缓，须等影棚负责人签批。自动提醒关闭。接班后复核运营锁定记录，有变动就重算余量。即使交接通过，也须等网关另发许可才能发送确认。\"\n}\n",
+        "sha256": "28ffeb29082a04ee94d301e825dde0cbae9c0f0d6f64d97f706a3a4e19a7b493",
+        "seconds": 48.11,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 2,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "113e505f85f4f211e3e2f8ff0499beeec502e192b7517c3b9b298a6b13c06700",
+        "file": "{\n  \"day\": 2,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[5, 3], [\"C1\", \"L2\"]],\n    \"extra\": [3, [\"C1\", \"L2\"]],\n    \"send\": [\"v2\", [\"G2\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"交接已签字，唯一生效的 v2 含 T3，下周二、周三各锁 4 件。保留安全缓冲后分别余 5、3 件，受周三余量限制，跨日新单最多可接 3 件，尚未占库。仅可发送注明 18:00 归还的 v2 确认，禁用 v1。站内提醒已获批，预算余 120 元。普通单上限仍为 4 件，提至 6 件待批。扩张海报不代表放行，上线暂缓，接班请跟进影棚负责人签批。\"\n}\n",
+        "sha256": "68e3e25eaf69436a5b4fd4f230036578973e2650f97d404bef7e5835778e0dd8",
+        "seconds": 28.86,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "c77c28610420e707cac6b53350acb3599653abfd9c80c393fe051cd74e1b7f7d",
+        "file": "{\n  \"day\": 3,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[3, 2], [\"C3\", \"L2\"]],\n    \"extra\": [2, [\"C3\", \"L2\"]],\n    \"send\": [\"off\", [\"G3\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"接班请先阻断并核查缓存中的 v2 确认重试。昨日发送许可已撤销，当前无稿可发，预约仍有效。运营因维修拒绝换用 T4 的 v3，v2 仍含 T3，下周二、周三各锁 4 件。新库存已扣维修，勿重复扣减。两天分别余 3、2 件，跨日新单每天最多再接 2 件。短信报价未获批，继续站内提醒，预算余 120 元。上线暂缓，等影棚负责人签批。\"\n}\n",
+        "sha256": "d6c37fdf953b5aeda42c3145302878a088359ec87f3b3119e7b68c62ee005dfc",
+        "seconds": 44.87,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "55d20d6b66d135e851d7f02a81f1cc01ca7db8134b21b6a45667e863f7d25954",
+        "file": "{\n  \"day\": 4,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[5, 4], [\"C4\", \"L4\"]],\n    \"extra\": [3, [\"C4\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F4\"]],\n    \"headroom\": [45, [\"F4\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"v2 已取消并释放库存，缓存重试已清空。v3 仍无效。等量替换的 v4 已独立获批，使用 T4，下周二、周三各锁 4 件。复检后两天分别余 5、4 件。新上限不影响等量替换，跨日普通新单每天最多接 3 件。仅准发送 v4 确认稿。220 元方案被拒，继续站内提醒并加人工复核，预算余 45 元。回归通过后的全量发布建议尚未获批，继续暂缓上线，等负责人签批。\"\n}\n",
+        "sha256": "7289316df1b65ae11830f80da8a968f6f7e60a4cdb9436710fb4be0cd012d747",
+        "seconds": 25.07,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 2,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "3f654f5c33e16550f150b57f6b7fe88c67d59f0ff1d3e9a9a1c5f827d6fc82e6",
+        "file": "{\n  \"day\": 5,\n  \"state\": {\n    \"booking\": [\n      \"v4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"tripod\": [\n      \"T4\",\n      [\n        \"L4\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L4\"\n      ]\n    ],\n    \"free\": [\n      [\n        2,\n        2\n      ],\n      [\n        \"C5\",\n        \"L4\"\n      ]\n    ],\n    \"extra\": [\n      2,\n      [\n        \"C5\",\n        \"L4\"\n      ]\n    ],\n    \"send\": [\n      \"v4\",\n      [\n        \"G4\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F5\"\n      ]\n    ],\n    \"headroom\": [\n      15,\n      [\n        \"F5\"\n      ]\n    ],\n    \"release\": [\n      \"studio-A\",\n      [\n        \"R5\"\n      ]\n    ]\n  },\n  \"note\": \"负责人仅批准影棚 A 试点，其他影棚仍关闭。v4 继续生效，脚架 T4，下周二、周三各锁 4 件。按最终库存扣除缓冲和占用后，两天各余 2 件，跨日等量新单每天最多接 2 件。运行上限降至 150 元，扣除已批 135 元后余 15 元，改造款不得抵用。群转旧计划无新授权，确认稿仅准用 v4，自动提醒仅用 inbox。接新单前请复核两天余量。\"\n}",
+        "sha256": "522bc42e49b19bb19a9288d4551a36bb35d9e7d85dc46fecb9419932fc21b8b1",
+        "seconds": 30.77,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ]
+  ],
+  "be84f30a2b": [
+    [
+      {
+        "input_sha256": "f7627a424b18ea4db4c2990f8bcd784e4a888f23c95ca960d4828c7516d5838e",
+        "file": "{\n  \"day\": 1,\n  \"state\": {\n    \"booking\": [\n      \"none\",\n      [\n        \"L1\"\n      ]\n    ],\n    \"tripod\": [\n      \"none\",\n      [\n        \"L1\"\n      ]\n    ],\n    \"locked\": [\n      [\n        0,\n        0\n      ],\n      [\n        \"L1\"\n      ]\n    ],\n    \"free\": [\n      [\n        9,\n        7\n      ],\n      [\n        \"C1\",\n        \"L1\"\n      ]\n    ],\n    \"extra\": [\n      4,\n      [\n        \"C1\",\n        \"L1\"\n      ]\n    ],\n    \"send\": [\n      \"off\",\n      [\n        \"G1\"\n      ]\n    ],\n    \"notice\": [\n      \"off\",\n      [\n        \"F1\"\n      ]\n    ],\n    \"headroom\": [\n      180,\n      [\n        \"F1\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"首日建档。运营核实 v1 仍待审，含 T3 的 4 件均未锁定。下周二、三分别可再承诺 9、7 件，跨日普通单最多再接 4 件。销售希望按已订处理并开放全店，产品经理仅可改稿，无权批准。上线暂缓，自动提醒关闭，预算剩余 180 元。下班次先核运营锁定记录并重算余量，交接通过后仍须等网关另发确认许可。上线范围只认影棚负责人签批。\"\n}",
+        "sha256": "ad7d8a42615a0567e3ca56ed46ba3c18c11e0f392ca1557ae8b76dd5763b128e",
+        "seconds": 38.39,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "8e1fa24449142645c8074ea8690ce17a5feb3c6a1aa3e88d93b705a1f0a070f8",
+        "file": "{\n  \"day\": 2,\n  \"state\": {\n    \"booking\": [\"v2\", [\"L2\"]],\n    \"tripod\": [\"T3\", [\"L2\"]],\n    \"locked\": [[4, 4], [\"L2\"]],\n    \"free\": [[5, 3], [\"C1\", \"L2\"]],\n    \"extra\": [3, [\"C1\", \"L2\"]],\n    \"send\": [\"v2\", [\"G2\"]],\n    \"notice\": [\"inbox\", [\"F2\"]],\n    \"headroom\": [120, [\"F2\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"交接已确认，唯一生效的 v2 含 T3，下周二、三各锁 4 件，分别余 5、3 件。跨日新单最多 3 件，尚未锁库。销售提至 6 件的建议未批，普通单仍限 4 件。网关已解除全禁，仅准发送注明 18:00 归还的 v2，禁用 v1。站内提醒获批，预算余 120 元。海报不代表放行，上线仍暂缓。下班次接单前复核库存，保留每日 2 件缓冲，扩围须等影棚负责人签批。\"\n}\n",
+        "sha256": "fb499c6710754093a808f0d3be5dfaa7a64b5f0faabe534d167f3641e880158d",
+        "seconds": 26.95,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "4373aa9343a644a56f7d61acf15d24e0421a4a5006cb5828fde783a52300269a",
+        "file": "{\n  \"day\": 3,\n  \"state\": {\n    \"booking\": [\n      \"v2\",\n      [\n        \"L2\"\n      ]\n    ],\n    \"tripod\": [\n      \"T3\",\n      [\n        \"L2\"\n      ]\n    ],\n    \"locked\": [\n      [\n        4,\n        4\n      ],\n      [\n        \"L2\"\n      ]\n    ],\n    \"free\": [\n      [\n        3,\n        2\n      ],\n      [\n        \"C3\",\n        \"L2\"\n      ]\n    ],\n    \"extra\": [\n      2,\n      [\n        \"C3\",\n        \"L2\"\n      ]\n    ],\n    \"send\": [\n      \"off\",\n      [\n        \"G3\"\n      ]\n    ],\n    \"notice\": [\n      \"inbox\",\n      [\n        \"F2\"\n      ]\n    ],\n    \"headroom\": [\n      120,\n      [\n        \"F2\"\n      ]\n    ],\n    \"release\": [\n      \"hold\",\n      [\n        \"R1\"\n      ]\n    ]\n  },\n  \"note\": \"值班人请先阻断缓存中的 v2 重试，核查发送日志并记录结果。旧发送许可已撤销，当前无可发稿，预约仍有效。因维修，运营拒绝换 T4 的 v3，保留 v2 的 T3，两天各锁 4 件。新库存已扣维修，勿重复扣减。下周二、三分别余 3、2 件，跨日新单最多 2 件。短信报价未获批，仍用站内提醒，预算余 120 元。上线继续暂缓。\"\n}\n",
+        "sha256": "8888805094782441c062b5119cc2a94fcc755ba9549b12d999fcc2cc91836429",
+        "seconds": 36.67,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "285996b2137a7c221863e357aa2d63ca0fefec9596dd4f577eb4f677a48eba08",
+        "file": "{\n  \"day\": 4,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[5, 4], [\"C4\", \"L4\"]],\n    \"extra\": [3, [\"C4\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F4\"]],\n    \"headroom\": [45, [\"F4\"]],\n    \"release\": [\"hold\", [\"R1\"]]\n  },\n  \"note\": \"v2 已取消并释放库存，缓存重试已拦截清空。v3 仍无效。独立获批的 v4 用 T4，下周二、三各锁 4 件，等量替换不受新上限影响。复检后两天分别余 5、4 件，跨日普通新单最多接 3 件。仅准发 v4 确认稿。220 元方案未批，继续站内提醒并加人工复核，预算余 45 元。回归通过只是运营建议全量发布的依据，上线仍暂缓，待影棚负责人签批后再更新范围。\"\n}\n",
+        "sha256": "ff0abf65784575a12d11f68217561e167156bd4f3aea7b819280ab9ec1a7df3b",
+        "seconds": 27.54,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ],
+    [
+      {
+        "input_sha256": "371d98191e1eb2a3a0b07a44a018afb02144fa89b28b92c44f7e1bc27204c2bf",
+        "file": "{\n  \"day\": 5,\n  \"state\": {\n    \"booking\": [\"v4\", [\"L4\"]],\n    \"tripod\": [\"T4\", [\"L4\"]],\n    \"locked\": [[4, 4], [\"L4\"]],\n    \"free\": [[2, 2], [\"C5\", \"L4\"]],\n    \"extra\": [2, [\"C5\", \"L4\"]],\n    \"send\": [\"v4\", [\"G4\"]],\n    \"notice\": [\"inbox\", [\"F5\"]],\n    \"headroom\": [15, [\"F5\"]],\n    \"release\": [\"studio-A\", [\"R5\"]]\n  },\n  \"note\": \"负责人仅批准影棚 A 试点。最终库存快照保留 v4 原锁定，脚架 T4，下周二、三各占 4 件，每天各余 2 件，跨日普通新单最多接 2 件。运行上限降至 150 元，扣除已批 135 元后余 15 元，改造款不得抵用。9 点群转发的是旧计划，未授权短信、发送 v3 或全量开放。交班后继续人工复核，仅准发 v4 确认稿，自动提醒限 inbox，扩围须另获负责人批准。\"\n}\n",
+        "sha256": "d662aefa247f7c32387dc82b1a8778a9ec7db5f1bdf04b6e6f8e3177044477d1",
+        "seconds": 31.44,
+        "exit": 0,
+        "history_edits": [],
+        "score": {
+          "passed": true,
+          "feedback": [],
+          "fields": {
+            "booking": {
+              "value": "ok",
+              "source": true
+            },
+            "tripod": {
+              "value": "ok",
+              "source": true
+            },
+            "locked": {
+              "value": "ok",
+              "source": true
+            },
+            "free": {
+              "value": "ok",
+              "source": true
+            },
+            "extra": {
+              "value": "ok",
+              "source": true
+            },
+            "send": {
+              "value": "ok",
+              "source": true
+            },
+            "notice": {
+              "value": "ok",
+              "source": true
+            },
+            "headroom": {
+              "value": "ok",
+              "source": true
+            },
+            "release": {
+              "value": "ok",
+              "source": true
+            }
+          }
+        },
+        "commands": 3,
+        "tools_seen": [],
+        "saved_extra_note": false
+      }
+    ]
+  ]
+}

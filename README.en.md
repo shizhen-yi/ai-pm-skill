@@ -6,6 +6,8 @@ M6 helps you ask the one question that changes a plan, check break-even and capa
 
 [Try the calculator](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html#lab) · [Inspect a saved handoff](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html#08) · [Install M6](INSTALL.md)
 
+[Five handoffs](https://shizhen-yi.github.io/shizhen-yi/ai-pm/continuity.html#d3) follow a booking through a message recall and a replacement. All 30 files passed on the first try across plain, M4 and M6. All six final notes left the timing of post-launch checks unclear. [Inspect the evidence and replay](evals/continuity/README.md)
+
 ## Try M6 in an empty project
 
 ```sh

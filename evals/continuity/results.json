@@ -1,0 +1,230 @@
+{
+  "plain": {
+    "initial": {
+      "accepted": [
+        10,
+        10
+      ],
+      "correct": [
+        90,
+        90
+      ],
+      "changed": [
+        42,
+        42
+      ],
+      "stable": [
+        30,
+        30
+      ],
+      "renewed": [
+        6,
+        6
+      ],
+      "trace": [
+        90,
+        90
+      ],
+      "wrong": 0,
+      "missing": 0,
+      "source_issues": 0
+    },
+    "final": {
+      "accepted": [
+        10,
+        10
+      ],
+      "correct": [
+        90,
+        90
+      ],
+      "changed": [
+        42,
+        42
+      ],
+      "stable": [
+        30,
+        30
+      ],
+      "renewed": [
+        6,
+        6
+      ],
+      "trace": [
+        90,
+        90
+      ],
+      "wrong": 0,
+      "missing": 0,
+      "source_issues": 0
+    },
+    "rework": 0,
+    "per_rep": [
+      0,
+      0
+    ],
+    "revisions": 0,
+    "notes": [
+      20.0,
+      20
+    ],
+    "agreement": [
+      20,
+      20
+    ],
+    "median_s": 28.58,
+    "total_s": 325.9
+  },
+  "M4": {
+    "initial": {
+      "accepted": [
+        10,
+        10
+      ],
+      "correct": [
+        90,
+        90
+      ],
+      "changed": [
+        42,
+        42
+      ],
+      "stable": [
+        30,
+        30
+      ],
+      "renewed": [
+        6,
+        6
+      ],
+      "trace": [
+        90,
+        90
+      ],
+      "wrong": 0,
+      "missing": 0,
+      "source_issues": 0
+    },
+    "final": {
+      "accepted": [
+        10,
+        10
+      ],
+      "correct": [
+        90,
+        90
+      ],
+      "changed": [
+        42,
+        42
+      ],
+      "stable": [
+        30,
+        30
+      ],
+      "renewed": [
+        6,
+        6
+      ],
+      "trace": [
+        90,
+        90
+      ],
+      "wrong": 0,
+      "missing": 0,
+      "source_issues": 0
+    },
+    "rework": 0,
+    "per_rep": [
+      0,
+      0
+    ],
+    "revisions": 0,
+    "notes": [
+      20.0,
+      20
+    ],
+    "agreement": [
+      20,
+      20
+    ],
+    "median_s": 30.33,
+    "total_s": 315.41
+  },
+  "M6": {
+    "initial": {
+      "accepted": [
+        10,
+        10
+      ],
+      "correct": [
+        90,
+        90
+      ],
+      "changed": [
+        42,
+        42
+      ],
+      "stable": [
+        30,
+        30
+      ],
+      "renewed": [
+        6,
+        6
+      ],
+      "trace": [
+        90,
+        90
+      ],
+      "wrong": 0,
+      "missing": 0,
+      "source_issues": 0
+    },
+    "final": {
+      "accepted": [
+        10,
+        10
+      ],
+      "correct": [
+        90,
+        90
+      ],
+      "changed": [
+        42,
+        42
+      ],
+      "stable": [
+        30,
+        30
+      ],
+      "renewed": [
+        6,
+        6
+      ],
+      "trace": [
+        90,
+        90
+      ],
+      "wrong": 0,
+      "missing": 0,
+      "source_issues": 0
+    },
+    "rework": 0,
+    "per_rep": [
+      0,
+      0
+    ],
+    "revisions": 0,
+    "notes": [
+      20.0,
+      20
+    ],
+    "agreement": [
+      20,
+      20
+    ],
+    "median_s": 34.12,
+    "total_s": 362.87
+  }
+}

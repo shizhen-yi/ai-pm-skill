@@ -1,5 +1,7 @@
 # 来源、版本与回退
 
+- [五日交班模拟](evals/continuity/README.md)使用 [ac35349](https://github.com/shizhen-yi/ai-pm-skill/commit/ac35349407d6af29a1c6ce888dfb7f8a5f3466b6) 的 M4 和 M6，运行文件保持原样。只收录合成影棚案例、模型交接、评审和复算材料。默认 M4，M6 仍需显式选择。
+
 - M6 基于 [e016b15](https://github.com/shizhen-yi/ai-pm-skill/commit/e016b15c233e5459bb985c851223cdb61cb2919c)，单独固定[入口与校验清单](evals/history/m6/candidate.lock.json)。保留原八份参考和界面配置，加入工作流参考、本地计算、三稿对照及项目决策脚本。用 `--group M6` 显式选择，未改 M4 或历史盲测快照。项目内存档与安装清单分开。
 - [工作流评测](evals/workflow/README.md)只包含合成项目、模型作答、合成交接文件和评审结果。旧实验的运行包和结果可独立核验。
 

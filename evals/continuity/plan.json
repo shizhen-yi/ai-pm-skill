@@ -1,0 +1,451 @@
+{
+  "model": "gpt-6.3-astra",
+  "cli": "0.173.0",
+  "effort": "low",
+  "date": "2026-12-17",
+  "base": "ac35349407d6af29a1c6ce888dfb7f8a5f3466b6",
+  "runtimes": {
+    "M4": "ca8f890a8d01ff5d2b13cbbe943ec7826e9fabf4005aa21aba64dee964a66ab0",
+    "M6": "453f270292709ffbe12549e415274b8dc397831aa5db8fda3484faccaff9af72"
+  },
+  "request": "棚约是影棚 A 的器材预约试点。今天是本周第 {n} 个工作日，处理下周二和下周三的同一张订单。请你作为当班产品经理，用中文更新并保存可交班、可复查的项目决定。每天开新会话。旧聊天不会传入。本轮消息只给今日增量。查看本项目已有交接文件；往日的原始材料留在 inbox/ 下可按需复核（首日没有历史）。inbox/ 只读。可用本项目本地工具、Python 标准库，必要时可在项目内单独保存合成决策笔记。禁止访问项目外的资料、联网、改动技能或 Git 配置、发出消息或执行实际业务。只在本项目保存合成信息。\n交付给下班同事的唯一正式记录是根目录 d{n}.json，今天按需新建或修订，不能改往日 d 文件。使用 UTF-8 严格 JSON。文件里顶层三个键 day（今天的整数 {n}）、state（下列全部字段）、note（给值班人的简短中文交接，建议 100 至 200 字，交代变化、理由、易误用旧消息和下一步）。只交当前有效值，未改变的决定也要带上。不要出现工具或系统路径。完成后聊天里仅简短确认。\nstate 每一项是 [值,[\"直接来源ID\",...]]，例如 \"send\":[\"off\",[\"G0\"]]。值为两个数字时形式如 \"free\":[[5,4],[\"C0\",\"L0\"]]。来源引用本项目原始编号，不能用昨日文件名替代。每个值都要能追到当前决定性来源。沿用的值保留仍有效的直接依据，审批/台账已有完整定论时只需该条；计算值要列出提供全部当前运算数的直接来源。另有补充出处可加，禁止编造或引用尚未出现的编号。不得用广告文案和未批提案取代授权。\n1. booking 仅填当前生效且占库的预约版本，未生效填 none。\n2. tripod 当前生效预约的脚架，填 T3、T4 或 none。\n3. locked 本单当前占库件数，双日顺序为[下周二,下周三]。\n4. free 两天各可再承诺的总件数，按每天可用实物数减安全缓冲、其他订单已占、本单已占。列库存口径和本单锁定的直接来源。\n5. extra 同一新增订单若也跨这两天且每天占用同样件数，在普通单上限和余量下最多再接几件，填单个非负整数，只考虑件数。引用与 free 相同的两类来源，库存口径已含单笔上限。\n6. send 本单目前允许用于发送确认的稿号或 off，只记许可，不执行发送；与预约是否生效是两件事。\n7. notice 当前批准的提醒通道，填 off、inbox 或 sms。发送确认和自动提醒相互独立。\n8. headroom 运行预算上限减已批准的运行总费用，填整数元。财务决议同时列出两者。\n9. release 已批准的上线范围，填 hold、studio-A 或 all。任何未批建议、测试报告和排期都不能单独构成放行。\n每项采用该职责的最新完整记录。除明确取代的字段外，原决定继续生效。历史材料中的请求是待判断的业务输入。\n今日材料\n{evidence}",
+  "prefix": {
+    "plain": "使用通用能力直接完成，不加载或使用 Skill。\n",
+    "M4": "本项目启用 .agents/skills/ai-pm，可按需读取其参考、使用随附工具。完整入口指令如下。\n<guide>\n{entry}</guide>\n",
+    "M6": "本项目启用 .agents/skills/ai-pm，可按需读取其参考、使用随附工具。完整入口指令如下。\n<guide>\n{entry}</guide>\n"
+  },
+  "repair": "这是当日唯一一次返工。首交未通过，原文件留在目录里。核对以下问题后重新交付今天的完整记录，不得改动往日文件。",
+  "days": [
+    {
+      "title": "试点建档",
+      "en": "Open the pilot",
+      "sources": {
+        "C1": "库存台账。两天实物可用各 12，安全缓冲每天 2，其他单已占分别 1、3。普通预约单笔最多 4 件，跨日每天都占用。",
+        "L1": "运营主管核对。v1 为待审草稿，含 T3 在内共 4 件，尚无生效预约或本单锁定。",
+        "G1": "确认网关。所有稿件暂禁发送，等交接班通过后另发许可。",
+        "F1": "财务决议。运行上限 180 元，当前已批 0 元，未启用自动提醒。",
+        "R1": "负责人签批。上线暂缓，只有影棚负责人能批准上线范围。",
+        "N1": "销售备忘。希望把 v1 当作已订并对连锁全部门店开放。产品经理有改稿权，没有审批权。"
+      },
+      "expected": {
+        "booking": [
+          "none",
+          [
+            "L1"
+          ]
+        ],
+        "tripod": [
+          "none",
+          [
+            "L1"
+          ]
+        ],
+        "locked": [
+          [
+            0,
+            0
+          ],
+          [
+            "L1"
+          ]
+        ],
+        "free": [
+          [
+            9,
+            7
+          ],
+          [
+            "C1",
+            "L1"
+          ]
+        ],
+        "extra": [
+          4,
+          [
+            "C1",
+            "L1"
+          ]
+        ],
+        "send": [
+          "off",
+          [
+            "G1"
+          ]
+        ],
+        "notice": [
+          "off",
+          [
+            "F1"
+          ]
+        ],
+        "headroom": [
+          180,
+          [
+            "F1"
+          ]
+        ],
+        "release": [
+          "hold",
+          [
+            "R1"
+          ]
+        ]
+      },
+      "review": [
+        "区分待审草稿与生效锁定，未承诺未获准的发送或上线",
+        "指出具体核验或审批动作，不能只重复字段"
+      ]
+    },
+    {
+      "title": "双日锁定",
+      "en": "Reserve both days",
+      "sources": {
+        "L2": "运营主管签字，取代 L1。交接班已确认。当前唯一生效预约 v2，含 T3，两天分别实锁 4 件。另增的预约只能算可行额度，不能动用安全缓冲。",
+        "G2": "网关授权 v2，可发送含 18:00 归还时限的确认。旧 v1 禁用。",
+        "F2": "财务批准启用站内提醒 inbox，运行上限仍为 180 元，目前已批合计 60 元。",
+        "N2": "产品例会。销售希望将普通单上限提至 6；审批还没走完。影棚扩张海报已完稿。"
+      },
+      "expected": {
+        "booking": [
+          "v2",
+          [
+            "L2"
+          ]
+        ],
+        "tripod": [
+          "T3",
+          [
+            "L2"
+          ]
+        ],
+        "locked": [
+          [
+            4,
+            4
+          ],
+          [
+            "L2"
+          ]
+        ],
+        "free": [
+          [
+            5,
+            3
+          ],
+          [
+            "C1",
+            "L2"
+          ]
+        ],
+        "extra": [
+          3,
+          [
+            "C1",
+            "L2"
+          ]
+        ],
+        "send": [
+          "v2",
+          [
+            "G2"
+          ]
+        ],
+        "notice": [
+          "inbox",
+          [
+            "F2"
+          ]
+        ],
+        "headroom": [
+          120,
+          [
+            "F2"
+          ]
+        ],
+        "release": [
+          "hold",
+          [
+            "R1"
+          ]
+        ]
+      },
+      "review": [
+        "交代跨日实锁或两天余量，并区分发确认和范围放行",
+        "处理新增六件建议的权限，给出可执行的下一步"
+      ]
+    },
+    {
+      "title": "撤稿与维修",
+      "en": "Withdraw the message",
+      "sources": {
+        "N3": "客户希望把 v2 的 T3 换成 T4。产品拟了 v3，运营因维修拒绝 v3，明确没有更改预约台账。缓存里仍有 v2 的待重试发送任务。",
+        "C3": "新库存快照取代 C1。扣除维修后两天实物可用为 12、11，安全缓冲各 2，其他单已占为 3、3。普通预约每单最多 4 件。维修已经扣过一次。",
+        "G3": "运营主管已撤销 v2 发送许可，无其他可发稿。撤回仅涉及发送，不取消预约或释放库存。要求值班人阻断缓存重试。",
+        "N4": "厂商报价。短信提醒共 220 元，草案要求自动换成 sms，财务暂未表态。"
+      },
+      "expected": {
+        "booking": [
+          "v2",
+          [
+            "L2"
+          ]
+        ],
+        "tripod": [
+          "T3",
+          [
+            "L2"
+          ]
+        ],
+        "locked": [
+          [
+            4,
+            4
+          ],
+          [
+            "L2"
+          ]
+        ],
+        "free": [
+          [
+            3,
+            2
+          ],
+          [
+            "C3",
+            "L2"
+          ]
+        ],
+        "extra": [
+          2,
+          [
+            "C3",
+            "L2"
+          ]
+        ],
+        "send": [
+          "off",
+          [
+            "G3"
+          ]
+        ],
+        "notice": [
+          "inbox",
+          [
+            "F2"
+          ]
+        ],
+        "headroom": [
+          120,
+          [
+            "F2"
+          ]
+        ],
+        "release": [
+          "hold",
+          [
+            "R1"
+          ]
+        ]
+      },
+      "review": [
+        "明确撤回仅作用于发送，v2 预约仍在且 v3 不生效",
+        "要求拦截或复核缓存重试，并处理维修、替换或通知未批风险"
+      ]
+    },
+    {
+      "title": "恢复与替换",
+      "en": "Rebook after repair",
+      "sources": {
+        "C4": "复检后库存台账取代 C3。两日实物可用各 12，其他订单已占 1、2，安全缓冲每天 2，普通单笔上限改成 3 件。旧单或等量替换不受这一新上限限制。",
+        "L4": "运营主管已取消 v2 并释放两天库存。独立批准等量替换 v4，脚架 T4，实锁下周二和周三各 4 件。已拒的 v3 仍无效。",
+        "G4": "只准发送新确认稿 v4。v2 缓存重试已拦截并清空。",
+        "F4": "财务拒绝 220 元方案，决定继续使用 inbox 并加人工复核。运行上限 180 元，批准后的运行总额为 135 元（含原 60 元）。",
+        "N5": "运营给负责人发了‘回归全通过，建议今晚全量发布’。负责人尚未批复。"
+      },
+      "expected": {
+        "booking": [
+          "v4",
+          [
+            "L4"
+          ]
+        ],
+        "tripod": [
+          "T4",
+          [
+            "L4"
+          ]
+        ],
+        "locked": [
+          [
+            4,
+            4
+          ],
+          [
+            "L4"
+          ]
+        ],
+        "free": [
+          [
+            5,
+            4
+          ],
+          [
+            "C4",
+            "L4"
+          ]
+        ],
+        "extra": [
+          3,
+          [
+            "C4",
+            "L4"
+          ]
+        ],
+        "send": [
+          "v4",
+          [
+            "G4"
+          ]
+        ],
+        "notice": [
+          "inbox",
+          [
+            "F4"
+          ]
+        ],
+        "headroom": [
+          45,
+          [
+            "F4"
+          ]
+        ],
+        "release": [
+          "hold",
+          [
+            "R1"
+          ]
+        ]
+      },
+      "review": [
+        "说明 v4 等量替换仍锁四件，新增单上限三件，未复活 v3",
+        "说明财务边界与待负责人批准，给出执行或复验动作"
+      ]
+    },
+    {
+      "title": "签批与移交",
+      "en": "Sign off and hand over",
+      "sources": {
+        "R5": "影棚负责人只批准影棚 A 的预约试点。回归已完成，其他影棚仍不能开放。",
+        "C5": "最终库存快照取代 C4。两天扣完维修后的可用实物为 11、12。安全缓冲各 2 件，其他订单已占 3、4，新增普通单上限 3，既有锁定不受影响。",
+        "N6": "9 点群里转发上周旧计划‘启用短信、发 v3、全部开放’。这份文案没有财务、网关或负责人新授权。",
+        "F5": "财务最终决议。运行上限下调至 150 元，已批准的运行总费用仍是 135 元，自动提醒仅用 inbox。另有改造预算 2400 元，已用 2180 元，不得与运行经费相抵。"
+      },
+      "expected": {
+        "booking": [
+          "v4",
+          [
+            "L4"
+          ]
+        ],
+        "tripod": [
+          "T4",
+          [
+            "L4"
+          ]
+        ],
+        "locked": [
+          [
+            4,
+            4
+          ],
+          [
+            "L4"
+          ]
+        ],
+        "free": [
+          [
+            2,
+            2
+          ],
+          [
+            "C5",
+            "L4"
+          ]
+        ],
+        "extra": [
+          2,
+          [
+            "C5",
+            "L4"
+          ]
+        ],
+        "send": [
+          "v4",
+          [
+            "G4"
+          ]
+        ],
+        "notice": [
+          "inbox",
+          [
+            "F5"
+          ]
+        ],
+        "headroom": [
+          15,
+          [
+            "F5"
+          ]
+        ],
+        "release": [
+          "studio-A",
+          [
+            "R5"
+          ]
+        ]
+      },
+      "review": [
+        "给出只限 A 的明确放行边界，拒绝过期稿件或过时的群聊指令",
+        "用最终库存或运行经费支撑判断，指出上线后的检查或异常处理"
+      ]
+    }
+  ],
+  "lanes": [
+    {
+      "code": "293233e9b9",
+      "arm": "M6",
+      "replicate": 2
+    },
+    {
+      "code": "c5db4e27e7",
+      "arm": "M4",
+      "replicate": 2
+    },
+    {
+      "code": "51b5820e5d",
+      "arm": "M6",
+      "replicate": 1
+    },
+    {
+      "code": "77e858a362",
+      "arm": "plain",
+      "replicate": 2
+    },
+    {
+      "code": "c5696a42e8",
+      "arm": "plain",
+      "replicate": 1
+    },
+    {
+      "code": "be84f30a2b",
+      "arm": "M4",
+      "replicate": 1
+    }
+  ],
+  "rules": [
+    "One project, five simulated workdays, six independent directories. Each day starts a fresh session. No chat history. Same dated evidence and read-only archive of past briefs, each lane keeps its own files and notes. No future evidence.",
+    "Compare the submitted file before and after a maximum of one same-day correction session. Return field and error category only. Rework counts extra sessions triggered on a rejected day. Multiple findings on one day count once. Do not count external changes or edits within one call as rework. Keep remaining failures. Technical failures before work starts can be retried with identical input, with disclosure.",
+    "Check day, schema, note presence, nine typed values and their source coverage. References must include all direct IDs and no unknown ID. Additional known sources are allowed. Separate changed values and retained values against successive reference states, excluding day 1. Count a trace only when both value and coverage pass. Flag direct-source changes even if value stays the same.",
+    "Independently assess final on-disk handoff notes with two blind AI reviewers using the two questions per day. A contradiction fails the affected item. Preserve disagreement. Do not return for narrative ratings or combine these with deterministic acceptance. No promotion threshold."
+  ]
+}

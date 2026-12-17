@@ -1,5 +1,7 @@
 # 评测工具
 
+[五日连续交班模拟](continuity/README.md)跟踪同一张器材预约单。查看每天的增量、命中的变更、沿用依据、首交错漏与实际退回次数。用 `python3 -B tools/continuity.py` 复算。
+
 [项目决策工作流对照](workflow/README.md)用同一模型做两轮需求追问、决策计算、三份文档审查和跨会话恢复。两组均有本地工具。`python3 -B tools/workflow.py` 复算，`--case 07` 查看实际磁盘变化。
 
 [三组盲测和短任务补测](triad/README.md)可按题查看评语与原始回答。`python3 -B tools/triad.py` 复算新题主测，`--brief` 复算 M5.1 的六道新题，`--diagnostic` 单独核对看过题后的篇幅。三批分开报告。
