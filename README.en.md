@@ -2,7 +2,14 @@
 
 **[Build a decision memo →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title)** · [Try the English case](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html) · [Offline HTML · choose “Download raw file”](https://github.com/shizhen-yi/shizhen-yi/blob/main/docs/offline/decision-memo.html)
 
-Describe one automation idea. Record the last failure, accountable role, rollback plan and measure of success. Export the result as Markdown. Blank evidence stays **Unknown**. The browser tool runs locally without Jira or a model. A reviewer must check the facts and grant any permissions separately.
+Someone mentions a colleague in a meeting. The draft Jira ticket quietly makes that person the owner. Would you let it through?
+
+Select **Try the meeting example**. The [exported memo](examples/meeting-memo.md) holds automatic writes because nobody accepted the task.
+
+1. Enter `TBD` under **Which role is accountable?** and select **Build my memo**. Your wording stays in the file. The role still counts as missing.
+2. Suppose the host agrees to own it. Enter `Meeting host` and rebuild. The draft is ready for human review. The form cannot check whether the host really agreed.
+
+The browser tool runs locally without Jira or a model. It checks for blanks and common placeholders. Change any field and the previous export is cleared. Use **Clear inputs** to switch from the example to your own scenario.
 
 [Browse the exercise source](https://github.com/shizhen-yi/shizhen-yi/tree/main/docs/ai-pm) · [Discuss when to recheck permissions](https://github.com/openai/codex/discussions/68739)
 

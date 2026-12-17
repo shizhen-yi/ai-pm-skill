@@ -4,7 +4,12 @@
 
 **[打开四轮产品决策案例 →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/)**　·　[试填一份模拟盲审表](https://shizhen-yi.github.io/shizhen-yi/ai-pm/grade.html)
 
-先看“口头意愿”，再点“出现反例”。同一个 Jira 自动建单需求，哪条新证据会改变你的决定？无需安装 Skill。
+会议里提到一个人的名字，AI 就能把任务派给他吗？[打开评审备忘录](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title)，点 **Try the meeting example**。先看[导出的样例](examples/meeting-memo.md)，再试两次。
+
+1. 在 **Which role is accountable?** 填“待定”，点 **Build my memo**。系统保留这两个字，仍把负责人列为待确认。
+2. 假设主持人已确认负责，改填“会议主持人”，重新生成。现在可以交给团队复核，工具不会写入 Jira。
+
+回到[中文案例](https://shizhen-yi.github.io/shizhen-yi/ai-pm/)，先看“口头意愿”，再点“出现反例”。同一个 Jira 自动建单需求，哪条新证据会改变你的决定？无需安装 Skill。
 
 > “会议结束后直接让 AI 写入 Jira，值得投入吗？”
 >
