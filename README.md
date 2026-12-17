@@ -1,6 +1,6 @@
 # AI PM 产品总监
 
-[English guide](README.en.md)
+**[Write a decision memo in English →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title)** · [English case](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html) · [English guide](README.en.md)
 
 **[打开四轮产品决策案例 →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/)**　·　[试填一份模拟盲审表](https://shizhen-yi.github.io/shizhen-yi/ai-pm/grade.html)
 

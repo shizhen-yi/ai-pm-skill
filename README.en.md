@@ -1,5 +1,11 @@
 # AI PM · A product review Skill for Codex
 
+**[Build a decision memo →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title)** · [Try the English case](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html) · [Offline HTML · choose “Download raw file”](https://github.com/shizhen-yi/shizhen-yi/blob/main/docs/offline/decision-memo.html)
+
+Describe one automation idea. Record the last failure, accountable role, rollback plan and measure of success. Export the result as Markdown. Blank evidence stays **Unknown**. The browser tool runs locally without Jira or a model. A reviewer must check the facts and grant any permissions separately.
+
+[Browse the exercise source](https://github.com/shizhen-yi/shizhen-yi/tree/main/docs/ai-pm) · [Discuss when to recheck permissions](https://github.com/openai/codex/discussions/68739)
+
 **[Explore four decisions](https://shizhen-yi.github.io/shizhen-yi/ai-pm/)** · Chinese interface · [简体中文](README.md) · [Skill instructions](SKILL.md)
 
 Should AI create tickets in Jira as soon as a meeting ends? This Chinese-language Skill helps a product team weigh evidence, identify missing permissions and choose the next experiment.
