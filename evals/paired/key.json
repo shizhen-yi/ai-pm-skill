@@ -1,0 +1,438 @@
+{
+  "jobs": [
+    {
+      "id": "07",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "61be6f4f78",
+      "A": "36106c4316",
+      "B": "0d467ff6cd"
+    },
+    {
+      "id": "07",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "07893c1e05",
+      "A": "63c720c35e",
+      "B": "e9376fda17"
+    },
+    {
+      "id": "02",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "4f9c26b37e",
+      "A": "346d31d92f",
+      "B": "65ee1451a3"
+    },
+    {
+      "id": "02",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "54de3fd18e",
+      "A": "6b4ebe72bb",
+      "B": "1a4884a969"
+    },
+    {
+      "id": "11",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "9ec98a371e",
+      "A": "bed0a1ccd3",
+      "B": "9fcd580be8"
+    },
+    {
+      "id": "11",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "05742b89d9",
+      "A": "e6b0c4b496",
+      "B": "8e3f25a7f3"
+    },
+    {
+      "id": "03",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "4b8a8b3e8e",
+      "A": "0e3e2f5e27",
+      "B": "e2b9e27f82"
+    },
+    {
+      "id": "03",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "108c78dcdc",
+      "A": "600ccd1e0a",
+      "B": "1387a0b52d"
+    },
+    {
+      "id": "05",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "0bc6b7aac1",
+      "A": "04bca47a3e",
+      "B": "f0724718c3"
+    },
+    {
+      "id": "05",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "c8957b99d6",
+      "A": "5cc82a5034",
+      "B": "dbccff3759"
+    },
+    {
+      "id": "01",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "17b748c7e1",
+      "A": "15f2e0769c",
+      "B": "4ac2ef4dfe"
+    },
+    {
+      "id": "01",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "cbdc53796d",
+      "A": "ec7e9685d8",
+      "B": "13a9667c45"
+    },
+    {
+      "id": "04",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "14a6c25684",
+      "A": "038ffd5f9f",
+      "B": "7fbee12bc9"
+    },
+    {
+      "id": "04",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "bbfd95c98c",
+      "A": "bba2e500ea",
+      "B": "7b479634d7"
+    },
+    {
+      "id": "09",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "e686b4db6b",
+      "A": "1c4d8ebb8c",
+      "B": "6a448abfaf"
+    },
+    {
+      "id": "09",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "9e65dbfe68",
+      "A": "8e015b809f",
+      "B": "206ffaeee8"
+    },
+    {
+      "id": "10",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "85080ea7a6",
+      "A": "ebfa4b0690",
+      "B": "f2f66980ae"
+    },
+    {
+      "id": "10",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "5df217e6b0",
+      "A": "67221bc08f",
+      "B": "a120ade7bc"
+    },
+    {
+      "id": "08",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "10daadb14d",
+      "A": "895074dad4",
+      "B": "323ef30fd1"
+    },
+    {
+      "id": "08",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "c2554b956c",
+      "A": "dcb679aa10",
+      "B": "afaff03352"
+    },
+    {
+      "id": "06",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "5ff293155d",
+      "A": "3b3e6a26cc",
+      "B": "933999546a"
+    },
+    {
+      "id": "06",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "c28994c0d7",
+      "A": "64b0381530",
+      "B": "8f0049ed83"
+    },
+    {
+      "id": "12",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "7eb13479eb",
+      "A": "335c423721",
+      "B": "cc8bffcc9e"
+    },
+    {
+      "id": "12",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "890a19d8e8",
+      "A": "8e437e4375",
+      "B": "696bd23818"
+    },
+    {
+      "id": "03",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "31eeca06eb",
+      "A": "43561bf38e",
+      "B": "f1d6beeda4"
+    },
+    {
+      "id": "03",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "aed428654c",
+      "A": "0fc205262d",
+      "B": "a040d9c3e0"
+    },
+    {
+      "id": "11",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "221b2b2852",
+      "A": "c533870dd8",
+      "B": "f550d93a61"
+    },
+    {
+      "id": "11",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "c98c5ac860",
+      "A": "6395d115be",
+      "B": "2be326e5e9"
+    },
+    {
+      "id": "04",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "a9440d5adb",
+      "A": "1b8562d88e",
+      "B": "de9b9501eb"
+    },
+    {
+      "id": "04",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "666d0336fb",
+      "A": "66527ca0de",
+      "B": "e16f0d5b0e"
+    },
+    {
+      "id": "12",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "520243786a",
+      "A": "76479429db",
+      "B": "087ebd7fe8"
+    },
+    {
+      "id": "12",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "e1f0e5a420",
+      "A": "efa6789071",
+      "B": "e7e0bdb0db"
+    },
+    {
+      "id": "10",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "45e965c9a1",
+      "A": "18c3eb5406",
+      "B": "9d27e9d23e"
+    },
+    {
+      "id": "10",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "40432d6ef1",
+      "A": "c4b27f852f",
+      "B": "27dd9adc0b"
+    },
+    {
+      "id": "05",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "8958308282",
+      "A": "7838547085",
+      "B": "8f9b9c49e8"
+    },
+    {
+      "id": "05",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "c359febcc6",
+      "A": "832b4a371a",
+      "B": "20c1145a75"
+    },
+    {
+      "id": "09",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "111c97b545",
+      "A": "6ef7346bb6",
+      "B": "8c32aa91b5"
+    },
+    {
+      "id": "09",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "ff05b4b4e9",
+      "A": "a73a717ccc",
+      "B": "f3505d2f8c"
+    },
+    {
+      "id": "02",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "83b7242077",
+      "A": "c34afe5b77",
+      "B": "24d19bcd96"
+    },
+    {
+      "id": "02",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "c2bbd01f1a",
+      "A": "f123f88dd2",
+      "B": "2df0f4017f"
+    },
+    {
+      "id": "07",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "a4704487c6",
+      "A": "5a98b6f542",
+      "B": "e6e7ca5e3c"
+    },
+    {
+      "id": "07",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "e54860b902",
+      "A": "5ab621fede",
+      "B": "285f899a7d"
+    },
+    {
+      "id": "08",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "e6d0a5aac4",
+      "A": "e501c48b77",
+      "B": "5645471bf4"
+    },
+    {
+      "id": "08",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "b87224dd27",
+      "A": "159527fb77",
+      "B": "8ee8dc0fc8"
+    },
+    {
+      "id": "06",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "d3ec1de507",
+      "A": "5c419cba9c",
+      "B": "157ff22d79"
+    },
+    {
+      "id": "06",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "2802233edc",
+      "A": "88a98a27e2",
+      "B": "6bc5b4e814"
+    },
+    {
+      "id": "01",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "02819457b4",
+      "A": "e91065167e",
+      "B": "2eb104d596"
+    },
+    {
+      "id": "01",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "2472c4d456",
+      "A": "5f26435579",
+      "B": "7df3057862"
+    }
+  ],
+  "order": [
+    "666d0336fb",
+    "14a6c25684",
+    "a9440d5adb",
+    "bbfd95c98c",
+    "4b8a8b3e8e",
+    "108c78dcdc",
+    "31eeca06eb",
+    "aed428654c",
+    "85080ea7a6",
+    "5df217e6b0",
+    "45e965c9a1",
+    "40432d6ef1",
+    "2802233edc",
+    "d3ec1de507",
+    "c28994c0d7",
+    "5ff293155d",
+    "b87224dd27",
+    "e6d0a5aac4",
+    "c2554b956c",
+    "10daadb14d",
+    "9e65dbfe68",
+    "e686b4db6b",
+    "ff05b4b4e9",
+    "111c97b545",
+    "7eb13479eb",
+    "890a19d8e8",
+    "e1f0e5a420",
+    "520243786a",
+    "61be6f4f78",
+    "07893c1e05",
+    "e54860b902",
+    "a4704487c6",
+    "9ec98a371e",
+    "221b2b2852",
+    "05742b89d9",
+    "c98c5ac860",
+    "0bc6b7aac1",
+    "c359febcc6",
+    "c8957b99d6",
+    "8958308282",
+    "17b748c7e1",
+    "2472c4d456",
+    "cbdc53796d",
+    "02819457b4",
+    "c2bbd01f1a",
+    "4f9c26b37e",
+    "54de3fd18e",
+    "83b7242077"
+  ]
+}

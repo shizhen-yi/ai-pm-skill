@@ -6,6 +6,12 @@
 
 AI PM helps you decide what to test, when to stop a release, and what would change your mind. It can also write one acceptance criterion for a small change. You choose the scope. Ask for English explicitly if you want the response in English.
 
+## How much does the Skill add?
+
+[Compare anonymous answers](https://shizhen-yi.github.io/shizhen-yi/ai-pm/paired.html#04) · [Read the method and recompute the scores](evals/paired/README.md)
+
+On 12 new product tasks, plain Codex scored 95.5/96 and AI PM scored 96/96. The entire difference came from one disputed judgment. A separate six-task follow-up gave the Skill group its full instructions inline. AI PM scored 42.5/48 against 40/48. One budget decision accounted for 2 of those 2.5 points. The plain answers were stronger on a permissions check. Two AI judges scored each study with group labels hidden.
+
 ## Start with the evidence
 
 > **No. Fund a limited pilot only.**

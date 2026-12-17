@@ -1,0 +1,79 @@
+{
+  "questions": {
+    "13": {
+      "plain": 3.75,
+      "skill": 4,
+      "delta": 0.25
+    },
+    "14": {
+      "plain": 2.5,
+      "skill": 2.5,
+      "delta": 0.0
+    },
+    "15": {
+      "plain": 3.5,
+      "skill": 4,
+      "delta": 0.5
+    },
+    "16": {
+      "plain": 4,
+      "skill": 3.5,
+      "delta": -0.5
+    },
+    "17": {
+      "plain": 2.25,
+      "skill": 3.25,
+      "delta": 1.0
+    },
+    "18": {
+      "plain": 4,
+      "skill": 4,
+      "delta": 0
+    }
+  },
+  "answered": 24,
+  "gain": 0.20833333333333334,
+  "wins": 3,
+  "ties": 2,
+  "losses": 1,
+  "agreed": 87,
+  "total_marks": 96,
+  "arms": {
+    "plain": {
+      "points": 40.0,
+      "maximum": 48,
+      "mean": 3.3333333333333335,
+      "per_judge": {
+        "A": 40,
+        "B": 40
+      },
+      "per_round": [
+        20.0,
+        20.0
+      ],
+      "both_judges_full_marks": 5,
+      "within_limit": 12,
+      "median_seconds": 9.73,
+      "median_zh": 116.0,
+      "median_en": 76.5
+    },
+    "skill": {
+      "points": 42.5,
+      "maximum": 48,
+      "mean": 3.5416666666666665,
+      "per_judge": {
+        "A": 43,
+        "B": 42
+      },
+      "per_round": [
+        22.0,
+        20.5
+      ],
+      "both_judges_full_marks": 7,
+      "within_limit": 12,
+      "median_seconds": 9.98,
+      "median_zh": 121.0,
+      "median_en": 84.0
+    }
+  }
+}

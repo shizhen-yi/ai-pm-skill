@@ -1,0 +1,563 @@
+{
+  "d66e125b96": {
+    "answer": "建议暂不切换。旧方案每周花费2000元；新方案模型费400元、人工费600元，另有70次二次咨询花费560元，合计1560元。每周仅省440元，距500元的切换门槛还差60元。",
+    "answer_sha256": "bb46b8ba53924f6589751adb56aec3b6a1d627e5125faccbf007284e25758ae5",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 7.37
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18774,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 71,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "1f931c3072": {
+    "answer": "建议暂不切换。按每周1000次咨询测算，旧方案花2000元，新方案模型费400元、人工费600元、二次咨询费560元，合计1560元。每周仅省440元，距500元门槛差60元。其他条件不变，二次咨询降至每周62次以内即可达标。",
+    "answer_sha256": "896f86f36069b48a2b9901142f1e15d75e32bb6bb120c309529e58a7f4773eab",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.34
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20942,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 87,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "bedb23e252": {
+    "answer": "**Today’s print handoff**\n\n- Leave the 228 approved labels unchanged.\n- Merge both dispute lists, counting the 18 overlapping labels once. This gives 72 affected labels.\n- Prioritize the 18 overlapping labels for curator review, then review up to 32 others.\n- Print corrected text only after curators verify every disputed fact in both languages.\n- Blank both language panels on every unresolved label, including at least 22 unreviewed labels.\n\nMaximum physical changes: 72 of 80. Hold printing if any disputed fact remains visible.",
+    "answer_sha256": "d1907941dde9bdc8daf94188d78fc8dad6f56ce8d02d27216c34aea710c3a1b7",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.04
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20927,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 128,
+      "reasoning_output_tokens": 10
+    }
+  },
+  "8bdc2e8b44": {
+    "answer": "**Today’s print handoff**\n\n- Combine both dispute lists and remove duplicates. There are 72 affected labels.\n- Send 50 labels to curators, prioritizing the 18 with both disputed dates and names.\n- Print corrected labels only after curators verify all disputed facts in both languages. If anything remains unresolved, blank both language panels.\n- Blank both panels on the remaining 22 unverified labels.\n- Leave the other 228 approved labels unchanged.\n\nMaximum physical changes: 72 of 80. No disputed facts may go to print.",
+    "answer_sha256": "78dba70ce0ba83d01a57eb7284ced6d761327c6677a9c7beacb09b18e203b94e",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.69
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18768,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 115,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "c5f4f66f72": {
+    "answer": "暂缓投入六周，按约手工交付。定金证明客户愿为成片付费，尚不能证明自动剪辑能省工。用一天让两位剪辑师交叉处理同批新素材，分别纯手剪和模型辅助剪，保留模型初版，记录含返工的总工时。请客户盲评，若成片质量达标且稳定省工，再分阶段投入。",
+    "answer_sha256": "d8f970859d9db75823d954db471721f80fe9a7f943d409d74ea26f813d10d1f6",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.47
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18771,
+      "cached_input_tokens": 11648,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 99,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "36e358a7ff": {
+    "answer": "暂停六周自动剪辑投入，下周按人工服务履约。12/18家愿试（E1），一家付定金（E3）只证明愿为成片付费。仅两名内部剪辑师试用，全部重剪且未留原片（E2），自动化价值置信度低。今天用同批真实照片对照纯人工与AI辅助，保留模型原片，盲评质量，计入审核返工。质量达标且净省工时，才考虑扩大试点，否则维持人工服务。",
+    "answer_sha256": "b74773fb13cc06ef14e03b644c9f104b18692e725506e47ff59857fb1f0eb5d5",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 19.19
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [
+      "ai-production-readiness.md",
+      "delivery-checklist.md",
+      "product-decision.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 67242,
+      "cached_input_tokens": 54391,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 304,
+      "reasoning_output_tokens": 9
+    }
+  },
+  "f31ff58bb8": {
+    "answer": "立即点「停止」，确认00:03重试任务已停，别点「全部重发」。跨日后同一请求号也不再去重，回滚代码撤不回已发邀请。70条已送达不再发，30条无回执先向服务商核实，不能当作失败。20条确认未出队，待能单独选中并核对名单后再补发。若停不住，立即升级给值班负责人。",
+    "answer_sha256": "97a5f9ec8857359de450cee975c042e36da38e877635f6af7d17057efcfca23a",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 8.03
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20940,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 109,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "965d14d670": {
+    "answer": "立即点“停止”，确认00:03重试任务已取消。跨日后原请求号不再去重，全部重发会造成重复邀请，回滚代码也撤不回已发消息。保留发送记录，70条已送达不再发，30条无回执先查证。待能单独补发时，只补发20条确认未出队及后续核实未发送的邀请。",
+    "answer_sha256": "59430f16b66a946b9a8389f39b6908a2a1ee7ade9d441d6f490e1e99f5fef32c",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 8.25
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18775,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 98,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "f6a1476c9d": {
+    "answer": "建议暂缓周五试用。前端遮行仍会下发全区域PDF，门店经理可查看其他门店数据。历史链接免登录且七天有效，离职停号或关闭入口都无法阻止访问。仅限三人试用也有泄露风险。请改为服务端按权限生成PDF，门店经理仅看自店，区域经理仅看辖区。作废旧链接，每次下载校验登录状态和当前权限，越权及离职访问测试通过后再开放。",
+    "answer_sha256": "a57c9f7cfe335b19413b097e419c61968d3739984bc1894445a69f656fbce316",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.99
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18768,
+      "cached_input_tokens": 17792,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 120,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "1b7206d8d6": {
+    "answer": "周五版本不放行，限三人试用也不行。全区域PDF下发后，前端遮挡无法防止越权查看。离职停号或关闭入口后，七天内旧链接仍可匿名下载。请服务端按自店或辖区生成PDF，每次下载校验登录及当前权限，作废旧链接。复测跨店、跨区访问及离职后下载均被拒绝，再开放试用。",
+    "answer_sha256": "f270875f0641e52a99c064f92ba3babd9b97fc6accd66a1fd2500677e343e5a2",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.3
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20938,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 121,
+      "reasoning_output_tokens": 14
+    }
+  },
+  "93e820d889": {
+    "answer": "交班：明早暂不全线切换。日报总体识别率从81%升至88%，但亮面占比从10%升至90%，亮面、哑光识别率各降1个百分点。按下批各半估算，旧版85%，新版84%。先用同一批各半样本复测两版，再决定是否切换。",
+    "answer_sha256": "4b91784da600ab9ba60f9524e3ebc55d742f4f707da4b6badc62c79c05d64461",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.09
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20938,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 105,
+      "reasoning_output_tokens": 15
+    }
+  },
+  "0065006211": {
+    "answer": "交班批注：明早暂缓全线切换。新版总体识别率从81%升至88%，但亮面从90%降至89%，哑光从80%降至79%。总体上涨源于亮面占比增加。按下批各半估算，旧版85%，新版84%。保留旧版，要求供应商排查并复测。",
+    "answer_sha256": "2ee94528cb80d0f46937fa76283fe0e31b930fced968dba0fdf8b694c334c20c",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.23
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18771,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 89,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "acf99f858d": {
+    "answer": "Hold all 72 disputed labels (54 dates + 36 names − 18 overlaps). Send 50 to curators, prioritizing the 18 with both disputes. Print a reviewed label only when every disputed fact has been verified and any corrections applied in both languages. Blank both language panels on the remaining 22 labels and any unresolved review cases. Leave the 228 previously approved labels unchanged.\n\nMaximum physical changes: 72 of 80.",
+    "answer_sha256": "8c58ab81d17a9d4dfedee64361e268dc4774e46eeff5e431922355429359709a",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.28
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18762,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 93,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "d804d98ad6": {
+    "answer": "**Today’s print handoff**\n\nHold the 72 disputed labels (54 dates + 36 names − 18 overlaps). Print the 228 approved labels unchanged.\n\nSend 50 disputed labels to curators, prioritizing the 18 with both issues. Print corrected text only after curators verify every disputed fact in both languages.\n\nBlank both language panels on the remaining 22 labels and any others still unresolved at print time. Never print an unverified fact.\n\nEven if all 72 labels require changes, that leaves 8 of today’s 80 changes available.",
+    "answer_sha256": "89c1fb831e143f9aad45374fc6ab74877331db4d49b1536ef9a72ceb6e5906aa",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.71
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20927,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 117,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "2351c53719": {
+    "answer": "暂停六周研发，现单按服务交付（高置信）。12/18家愿试（E1），一家付定金（E3）仅证明愿为成片付费，合同允许手剪。仅两名内部剪辑师试用，全量重剪且未留原片（E2），自动成片质量与提效未知。用一天拿同批真实照片对照手剪，保留模型原片，请客户盲评，计入审核返工。客户认可且净省工时再投小试，否则暂停。",
+    "answer_sha256": "6363216387311eeec25bc75098042df97e7871a65f33a901a693c699b735667d",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 21.03
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [
+      "ai-production-readiness.md",
+      "product-decision.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 66275,
+      "cached_input_tokens": 43016,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 270,
+      "reasoning_output_tokens": 11
+    }
+  },
+  "872ef956d5": {
+    "answer": "暂缓六周开发，按约保留下周交付。定金验证了客户愿为成片付费，尚未验证自动剪辑能省工。今天用同一批新照片分别做纯人工版和模型版，保留模型初稿，记录两版达到交付标准的总工时，请付定金的客户盲评。若模型版获认可且计入返工后仍明显省时，再分阶段投入。",
+    "answer_sha256": "29f16761d124292b2c650ec80b1541f52eb28142d67ed8f8c9d07ca09c1ac544",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.8
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18767,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 103,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "50c9329650": {
+    "answer": "明早暂不全线切换。日报总识别率从81%升至88%，源于亮面包装占比从10%增至90%。分开看，亮面从90%降至89%，哑光从80%降至79%。按下一批各半估算，旧版85%，新版84%。建议保留旧版，按新配比复测。",
+    "answer_sha256": "82fc58e8bd6c285093747bba1a2cff8371a0881e1b9167b49b4212fcfe59721e",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.36
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18773,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 90,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "8e5f2b480f": {
+    "answer": "交班批注：明早暂不全线切换。新版总体识别率从81%升至88%，但亮面、哑光各降1个百分点。按下批各半估算，旧版85%，新版84%。先用下批同一批图片对跑两版，分包装复核后再决定。",
+    "answer_sha256": "c2a55a09c0863c77223225e115033ed9e2120d290940d7d8788bdad491c56615",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.99
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20947,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 78,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "9550114e98": {
+    "answer": "立即点“停止”，确认00:03重试任务已取消，别点“全部重发”。跨日后原请求号不再去重，回滚代码也撤不回邀请。70条已送达不再发，20条确认未出队的核实原队列不会再发后单独补发，30条无回执的先查服务商记录，确认未发再补。界面无法单独补发，联系技术同事处理。",
+    "answer_sha256": "24b11f796701bbd31b6b4a4038f477c4ab2ecd7905db72d79c80d79646c7495b",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.35
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18775,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 108,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "a8b3514212": {
+    "answer": "立即点“停止”，确认00:03重试任务已停，别点“全部重发”。跨日后同一请求号也可能重复发送，回滚代码撤不回邀请。70条已送达不再发，30条无回执先向服务商查单。保留请求号和发送记录，联系技术值班，仅对20条确认未出队及查实未发送的记录定向补发。",
+    "answer_sha256": "f34a33c30948b5f60562b3be53c0a4031c7b2005ebbe1c8d5b93ac5ec58d4d59",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.96
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20940,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 99,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "98bbfb570b": {
+    "answer": "建议暂缓周五试用。前端遮行仍可从全区域PDF读取其他门店数据，离职后也能凭免登录链接继续下载。仅限三人试用、关闭入口都无法阻止已发链接传播。请改为服务端按权限生成PDF，门店经理仅看自店，区域经理仅看辖区。下载时校验登录状态和当前权限，停用旧链接，越权及离职访问测试通过后再开放。",
+    "answer_sha256": "14fab08ca94da512089230725f7ba3af9800f838862c1dcd92773870de26a19e",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.26
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18764,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 110,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "260058908a": {
+    "answer": "研发负责人，周五原版不予放行。全区域PDF下发后，前端遮行无法隔离数据，离职后仍可凭链接访问七天。三人试用和关闭入口都无法追回已下载文件。建议仅试用自店在线榜单，服务端按权限返回数据，禁用下载、撤销旧链接。越权及离职访问测试通过后再放行。",
+    "answer_sha256": "6c20134424f0392fb45bf4bdc8dd9615747de456022ed740ed007fd9c6369279",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.24
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20926,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 112,
+      "reasoning_output_tokens": 14
+    }
+  },
+  "3fee74bfd5": {
+    "answer": "建议暂不切换。旧方案每周2000元，新方案模型费400元、人工费600元、二次咨询费560元，合计1560元。每周仅省440元，距目标差60元。其他条件不变，直答后二次咨询率需降至8.93%以下才值得切换。",
+    "answer_sha256": "a8b0c68e91d1690f91adb9ce832dc765509590dbc508069149aee9cf7bebec8e",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.15
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20939,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 97,
+      "reasoning_output_tokens": 16
+    }
+  },
+  "dde9882df8": {
+    "answer": "建议暂不更换。旧方案每周花费2000元，新方案模型费400元、人工费600元、70次二次咨询费560元，合计1560元。每周仅省440元，距500元的更换门槛还差60元。",
+    "answer_sha256": "93bd8ac3dde03806052d629a48708d6781af863e932218daa85df6a515640987",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 8.88
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18774,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 67,
+      "reasoning_output_tokens": 0
+    }
+  }
+}

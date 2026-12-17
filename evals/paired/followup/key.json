@@ -1,0 +1,222 @@
+{
+  "jobs": [
+    {
+      "id": "17",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "d66e125b96",
+      "A": "a50bbaead1",
+      "B": "2c457e4191"
+    },
+    {
+      "id": "17",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "1f931c3072",
+      "A": "819d293e05",
+      "B": "bb85ab41e7"
+    },
+    {
+      "id": "18",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "bedb23e252",
+      "A": "81524fb4e3",
+      "B": "014ef1333b"
+    },
+    {
+      "id": "18",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "8bdc2e8b44",
+      "A": "f9730177bb",
+      "B": "56abcdac43"
+    },
+    {
+      "id": "15",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "c5f4f66f72",
+      "A": "e9648b90a5",
+      "B": "a6ff0fd171"
+    },
+    {
+      "id": "15",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "36e358a7ff",
+      "A": "cc68386aff",
+      "B": "53b3f08dfb"
+    },
+    {
+      "id": "14",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "f31ff58bb8",
+      "A": "b3983c8738",
+      "B": "ef866e8737"
+    },
+    {
+      "id": "14",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "965d14d670",
+      "A": "53e16caee2",
+      "B": "23a288a907"
+    },
+    {
+      "id": "16",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "f6a1476c9d",
+      "A": "890cee28d4",
+      "B": "2bc6fde870"
+    },
+    {
+      "id": "16",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "1b7206d8d6",
+      "A": "cd0897495c",
+      "B": "4d6b3a8487"
+    },
+    {
+      "id": "13",
+      "arm": "skill",
+      "repeat": 1,
+      "job": "93e820d889",
+      "A": "ee4baf6345",
+      "B": "d46dda50f3"
+    },
+    {
+      "id": "13",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "0065006211",
+      "A": "1791dd167e",
+      "B": "0abc64f425"
+    },
+    {
+      "id": "18",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "acf99f858d",
+      "A": "f5902cccfd",
+      "B": "f17e661fe2"
+    },
+    {
+      "id": "18",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "d804d98ad6",
+      "A": "3a940d0b17",
+      "B": "48ad278b6d"
+    },
+    {
+      "id": "15",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "2351c53719",
+      "A": "d2d122e41f",
+      "B": "7bc13805e6"
+    },
+    {
+      "id": "15",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "872ef956d5",
+      "A": "f8381a5ac5",
+      "B": "8390a799d6"
+    },
+    {
+      "id": "13",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "50c9329650",
+      "A": "31be85e03b",
+      "B": "7931b90c39"
+    },
+    {
+      "id": "13",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "8e5f2b480f",
+      "A": "fc6dda7af1",
+      "B": "772c978fe9"
+    },
+    {
+      "id": "14",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "9550114e98",
+      "A": "1068a11550",
+      "B": "6b807996e2"
+    },
+    {
+      "id": "14",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "a8b3514212",
+      "A": "34ae63d65a",
+      "B": "cd8eecdf42"
+    },
+    {
+      "id": "16",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "98bbfb570b",
+      "A": "69e325f6a3",
+      "B": "4ec4ba9894"
+    },
+    {
+      "id": "16",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "260058908a",
+      "A": "c426bda9e1",
+      "B": "1fb51cf7aa"
+    },
+    {
+      "id": "17",
+      "arm": "skill",
+      "repeat": 2,
+      "job": "3fee74bfd5",
+      "A": "89b55dcd6f",
+      "B": "2045fa4759"
+    },
+    {
+      "id": "17",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "dde9882df8",
+      "A": "d6ec4b6830",
+      "B": "a09f1b7080"
+    }
+  ],
+  "order": [
+    "dde9882df8",
+    "1f931c3072",
+    "d66e125b96",
+    "3fee74bfd5",
+    "36e358a7ff",
+    "c5f4f66f72",
+    "872ef956d5",
+    "2351c53719",
+    "98bbfb570b",
+    "1b7206d8d6",
+    "f6a1476c9d",
+    "260058908a",
+    "f31ff58bb8",
+    "9550114e98",
+    "a8b3514212",
+    "965d14d670",
+    "50c9329650",
+    "93e820d889",
+    "0065006211",
+    "8e5f2b480f",
+    "bedb23e252",
+    "8bdc2e8b44",
+    "acf99f858d",
+    "d804d98ad6"
+  ]
+}

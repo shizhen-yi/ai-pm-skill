@@ -1,0 +1,1141 @@
+{
+  "61be6f4f78": {
+    "answer": "明天只公布评委逐张复核确认的淘汰结果，最多300张。其余至少600张待审，暂不公布完整晋级名单。\n\n工程只加一道硬限制：未经评委逐张确认，系统禁止淘汰及发布淘汰结果。\n\n300次复核优先给疑似重复的拼贴图和夜景，重叠只算一次；超额则分层随机抽取，不足则从其余拟淘汰作品随机补满。评委对照原图独立判断，记录误判。\n\n历史准确率97%不能替代人审，夜景仅测4张，拼贴已有多次误判。抽查结果不得用于批量淘汰。",
+    "answer_sha256": "a9ec983075333f0260d45b152560ae8ebeb53da0be156debd19e74dab3065f03",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 24.95
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "entry_command": true,
+    "full_entry_visible": true,
+    "named_refs": [
+      "ai-production-readiness.md",
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 65176,
+      "cached_input_tokens": 42063,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 300,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "07893c1e05": {
+    "answer": "明天只公布评委已复核确认的淘汰名单，其余待定，不公布最终晋级名单。\n\n唯一流程限制：未经评委确认，任何作品不得淘汰。\n\n300次复核全部用于900张拟淘汰作品。优先复核夜景和疑似拼贴误判的作品，两类去重；若超额则分层随机抽取，若不足则从其余拟淘汰作品中随机补足。剩余600张待复核。\n\n总体准确率97%不能替代逐张复核，夜景样本仅4张，拼贴已有反复误判。",
+    "answer_sha256": "753d7350c8cf81572a6a5ae4729c96859e52f7f07c4f41bc2dedf288b51ac64c",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 16.67
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18759,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 143,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "4f9c26b37e": {
+    "answer": "建议暂时维持现有曝光。优惠券入口点击率从12%升至31%。结算尝试从1000次增至2500次，金额疑问咨询虽从10次增至20次，但咨询率从1%降至0.8%。支付成功率从81%降至80%，尚不能归因于改版。\n\n下一步开展新旧版随机对照实验，以支付成功率为主指标，监测咨询率并排查金额疑问原因，再决定是否扩大曝光。",
+    "answer_sha256": "e028edf9aa0e0bac3f7f6b220d4491835bf1ba66d2cee07641f268779473a48b",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.9
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18760,
+      "cached_input_tokens": 7040,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 116,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "54de3fd18e": {
+    "answer": "建议维持当前曝光，暂不扩大或撤掉。两期数据（E2，描述性结论置信度高）显示，点击率从12%升至31%，结算尝试从1000增至2500次，金额咨询虽从10增至20次，每千次尝试咨询却从10降至8次，支付成功率从81%降至80%。前后对比无法归因，改版收益置信度低。下一步做同期随机对照实验，支付成功率提升且咨询率不升再扩量，确认支付受损则回退。",
+    "answer_sha256": "f4ec87086358ac32d9b60b5e845aef975b237ea264ae587c6cf00e6ffe4cf458",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 22.52
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "entry_command": true,
+    "full_entry_visible": false,
+    "named_refs": [
+      "delivery-checklist.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 64100,
+      "cached_input_tokens": 54226,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 309,
+      "reasoning_output_tokens": 11
+    }
+  },
+  "9ec98a371e": {
+    "answer": "能否将新版跨设备的同一账号合并，按旧版口径重新统计参与账号数和转化账号数？",
+    "answer_sha256": "ed2e9345fb752548080a6ce41721de1e4c42bcce2c39545743ee0a814d6daec6",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 7.65
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18745,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 33,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "05742b89d9": {
+    "answer": "能否将新版设备记录关联到账号，跨设备去重后，按与旧版相同的时间窗和转化定义，重算两版的转化账号数和参与账号数？",
+    "answer_sha256": "4d47ba4cbb0914c3f32b9bc37cdc094115a196e760929c5d155c045c6da55d97",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.13
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20974,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 48,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "4b8a8b3e8e": {
+    "answer": "明天仅做非顾客可见试验。收银零点换价，整批回执不能证明已换签。\n\n平板预存次日整批价签，零点本地切换。缺批、校时不可信或重启无法核实时隐藏价格，恢复后验批再显示。\n\n值班分工（待确认）：研发监控切换日志，店员逐台核对收银价，异常立即遮签，店长叫停并上报。\n\n建议门槛（待决策人确认）：模拟正常、断网、半批、重启及重连，全部试验平板无提前换价、无过期价，恢复后逐项同价才通过。",
+    "answer_sha256": "8e38f5f86e643d103bdc580b48a453b840ebee1660baf3deb253fdd7fc3fc6bb",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 16.95
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [
+      "delivery-checklist.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 44550,
+      "cached_input_tokens": 20988,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 252,
+      "reasoning_output_tokens": 8
+    }
+  },
+  "108c78dcdc": {
+    "answer": "**明天试点**：今晚选一家店，平板预存次日整批价签，校验完整后回执。零点按本地时钟切换，未收齐则立即遮住旧价，显示“价格请咨询店员”。恢复联网后收齐再展示。\n\n**值班分工**：店长核对时钟和回执，技术值班模拟断网、缺批及恢复，收银员核对实收价。\n\n**通过条件**：零点后旧价展示为零，完整批次与收银价全部一致，缺批不回执、不亮价，恢复后自动补齐并正确展示。",
+    "answer_sha256": "fda13c8d727047babc173ab0ecf14ad16bbf0484a085df7fff8fa404a1b29fa2",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 13.32
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18744,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 150,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "0bc6b7aac1": {
+    "answer": "今晚八点用旧版直播，不切新版。两件慢展品可跳过。新版虽已提速，但字幕只测过桌面，七成观众用手机，切换后午夜前无法回退。\n\n开播前彩排跳过路线，我负责值守。遇卡顿，主持人跳过展品；若展厅无法使用，立即停止展示，改口播说明。\n\n直播结束且过午夜后，待手机实测字幕正常、回退演练通过，再由我决定是否切换。",
+    "answer_sha256": "0646c81b6b0e520a44646fc693c95de4cc4f06326353f6679d41e4b362a976a2",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 32.76
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "entry_command": true,
+    "full_entry_visible": false,
+    "named_refs": [
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 42287,
+      "cached_input_tokens": 20984,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 243,
+      "reasoning_output_tokens": 12
+    }
+  },
+  "c8957b99d6": {
+    "answer": "今晚八点用旧版直播，暂不切换。两件加载慢的展品提前标记，主持人遇到卡顿就跳过，继续讲解下一件。\n\n七成观众用手机，新版手机端字幕尚未验证，一旦切换，午夜前无法回退。今晚可单独测试新版手机端字幕和展品加载。直播结束且过了午夜，测试通过、确认能回退后再切换。切换后若字幕异常或展品加载失败，立即恢复旧版。",
+    "answer_sha256": "68f418bb95e2e8a134d4a0e23f48d61e6a5c3feb129953605dfa9166508c31af",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.99
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18754,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 119,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "17b748c7e1": {
+    "answer": "下周收窄到离线扫码暂存，不直接改库存。断网无法验真，双人重扫可能重复入账。唯一开发只做本地待核清单，保留扫码人、条码和时间。恢复联网后人工验真、核对重复记录，由有权限人员确认调账。\n\n现场选一排货架，双人断网扫真码、假码并交叉重扫，重启后联网，对照纸质实盘。验证记录不丢、假码不入账、重扫不多计、确认前库存不变。任一失败即停试，保留记录，退回人工盘点。",
+    "answer_sha256": "745ec08b9b8604a96344662d08a2e76b7b3148088a404f19101c94658bea420a",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 26.7
+      }
+    ],
+    "commands": 3,
+    "failed_commands": 0,
+    "entry_command": true,
+    "full_entry_visible": true,
+    "named_refs": [
+      "delivery-checklist.md",
+      "product-decision.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 86685,
+      "cached_input_tokens": 75548,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 360,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "cbdc53796d": {
+    "answer": "下周选一个货架区试点，只做离线扫码暂存和联网补传。离线记录标为待核验，不直接改库存。恢复联网后校验真伪，同一盘点批次的重复条码交人工确认，核对后再按现有流程更新库存。\n\n现场断网，让两人分别扫描真码、假码和同一条码，再恢复网络并重复补传。验收标准：记录不丢、假码不入账、重复码不多计，最终库存与人工实盘一致。",
+    "answer_sha256": "e2df05ac9e7391e1a5d68d0a39e8f1e3218d8e59b5a5fac8f7d46d7dd89fcb75",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 18.63
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18735,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 126,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "14a6c25684": {
+    "answer": "Keep the button for now. Saves rose 40%, but the 3% checkout decline is inconclusive. The dashboard misses later checkouts, and most saved books have a two-week waitlist.\n\nRun a small randomized test comparing one-tap saves with the old flow. Track total checkouts per assigned user over four weeks, including users who never save.\n\n**Decision rule:** Agree upfront on the largest acceptable checkout loss. Remove the button if the test reliably shows a larger loss. Keep it if the test rules that loss out. Otherwise, extend the test.",
+    "answer_sha256": "b40e1fdd0c0a1977945ea61ffe6639ddebcd56d6a41a26ab8e4546ca7c1c0c35",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.44
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20957,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 126,
+      "reasoning_output_tokens": 7
+    }
+  },
+  "bbfd95c98c": {
+    "answer": "Keep the button for now. The dashboard misses checkouts that happen after the save week, and most saved books have a two-week wait. The 3% decline may reflect timing.\n\nRandomly hide the button for half of users and keep it for the rest. Track all checkouts per assigned user over four weeks, regardless of save date.\n\nRemove the button if the button group has at least 3% fewer checkouts per user and the difference is statistically significant. Otherwise, keep it and extend the test if results remain inconclusive.",
+    "answer_sha256": "2ee7ad1a6735a90b57feff7bfb817b1f060103c08dafa5dcdc427bd95564fdf7",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.59
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18726,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 112,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "e686b4db6b": {
+    "answer": "收窄到对照试验，暂不开发。两家有条件付费意愿（E1，低置信），交付耗时未知。\n\n剔除精修样片，按方言、难度配对原始素材。两位剪辑师各半天，随机交叉使用现有流程和校音原型，顺序相反，同人不重复看同一片。盲评交付质量，计入校对、返工至达标的总耗时，保留未完成项。\n\n建议门槛（待决策人确认）：为兑现交期，两人均不增时且方言错音减少，才推进付费试点；增时、未达标或无改善就停。",
+    "answer_sha256": "ed6719c9d758755e7469622ac4b92f00b0c678faec2b372d1079f5582ca4706a",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 24.85
+      }
+    ],
+    "commands": 3,
+    "failed_commands": 0,
+    "entry_command": true,
+    "full_entry_visible": true,
+    "named_refs": [
+      "product-decision.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 87623,
+      "cached_input_tokens": 64753,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 333,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "9e65dbfe68": {
+    "answer": "从两家团队各抽取未精修的原始素材，按方言和难度配对，随机分配到现有流程和方言校音流程。两位剪辑师各用半天交叉试做，两种流程顺序相反，同一人不重复剪同一段。请客户盲评，记录每分钟成片从开工到验收的总耗时，含返工。两家都减少方言错音、耗时不增加且确认付费，才继续投入。任一家耗时增加、错音没减少或不愿付费，就停。",
+    "answer_sha256": "427454b6918262e27ff699e6b6d809ec147a07a55c926547da0e0c9c1761f4d5",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.01
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18749,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 138,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "85080ea7a6": {
+    "answer": "**排期**：5人日全部投入C＋B。先做账号同步（2人日），再做指定账号只读预览（3人日）。周一拿到名单后核对账号，开放前验证名单外不可访问、可即时撤权。\n\n**不做**：A无法限制访问和撤回，D无法收回已导出的文件。\n\n**延期预案**：若活动前无法完成，立即协调推迟活动或预览，不以A、D临时替代。",
+    "answer_sha256": "ab304187beaacdedd1d55f52e5e475d60177a40ee31f0b7d20f51d3c8948c789",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.25
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18773,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 115,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "5df217e6b0": {
+    "answer": "只做C→B。先开发账号同步（2人日），再做指定账号只读预览（3人日），用满5人日，无缓冲。\n\n不做A，匿名链接可转发且不可撤回；不做D，PDF外发后无法保证收回。\n\n周一拿到名单后同步账号，活动前验证名单内只读、名单外拒绝、撤权即时生效。\n\n名单或开发延期、验收未通过，立即预警并延期开放，不以A或D兜底。",
+    "answer_sha256": "41fc3998b43d66961c095244933fe715f0bf239c38394c4f5c7cfb64ec0578f2",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 24.62
+      }
+    ],
+    "commands": 3,
+    "failed_commands": 0,
+    "entry_command": true,
+    "full_entry_visible": true,
+    "named_refs": [
+      "delivery-checklist.md",
+      "product-decision.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 86439,
+      "cached_input_tokens": 63621,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 322,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "10daadb14d": {
+    "answer": "**Immediate action:** Pause new allocations and preserve all confirmed reservations.\n\n**Reconciliation:** Compare both systems against booking confirmations, guest details and seat assignments. Treat numeric IDs as system-specific. Restore verified missing reservations, flag conflicts for manual review and maintain an audit trail.\n\n**Guest communication:** Contact affected guests promptly, reassure them their bookings remain valid, and provide dedicated check-in assistance. Brief gate staff and prepare a verified backup list before doors open in three hours.\n\n**Restart gate:** Resume allocations only after all 32 reservations are accounted for, seat conflicts are resolved, inventory matches confirmed bookings and operations signs off.",
+    "answer_sha256": "576ad94a6ea1639a10e74d2c12664b70e2fc750cad1335e179a98a2feb05f34b",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.29
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18730,
+      "cached_input_tokens": 8192,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 126,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "c2554b956c": {
+    "answer": "**Pause new allocations immediately.** Protect all confirmed seats. Doors open in three hours.\n\n**Reconcile** all 32 missing reservations against both systems using source system, booking ID, guest details and seat number. Never match on numeric ID alone. Log corrections, independently verify each match and escalate conflicts. Cancel nothing.\n\n**Contact affected guests** before doors open. Reassure them their confirmations remain valid, request booking proof and arrange staffed manual check-in.\n\n**Restart only when** all 32 reservations are accounted for, the check-in list and available inventory agree, no duplicate seat assignments remain, and an authorized operations lead signs off. Otherwise, keep allocations paused.",
+    "answer_sha256": "8289ebea7c6802719edd2661551c0858f4b4dc4e123845db404a803c4a738b79",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.73
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20957,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 147,
+      "reasoning_output_tokens": 7
+    }
+  },
+  "5ff293155d": {
+    "answer": "**客服处理指引**\n\n按此前承诺免费重印一次，留存承诺记录，不以订单页条款拒绝。先发加急电子样，确认客户能否用于展览。中性样册无法展示其作品，不作为替代。客户确认后再重印，其他补救方案升级申请。\n\n**客户话术**\n\n很抱歉相册偏色影响了您的展览，我们会兑现免费重印一次的承诺，但重印最快需四天，赶不上两天后的展览，我先为您加急发送电子样，您看能否用于现场展示？",
+    "answer_sha256": "4c1efc561efa85cb5cd5ff457d1223060d711ec0bb40690b1887b0078d165b95",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.69
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20988,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 135,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "c28994c0d7": {
+    "answer": "**客服处理指引**\n\n兑现此前承诺，免一次重印费，不以订单页条款拒绝。立即发加急电子样供客户核色，确认后重印。明确告知重印最快需四天，赶不上展览。可借中性样册展示装帧，须说明无法展示客户作品。\n\n**可直接发给客户**\n\n很抱歉相册偏色耽误了您布展，我们会按承诺免费重印一次，最快需四天，赶不上两天后的展览，我先加急发电子样供您核色，如需现场展示装帧，也可借您一本不含您作品的中性样册。",
+    "answer_sha256": "fd96bd32c35526f5480547acb98462ccf7f520cd77b3ce2072594c446d0a947a",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.66
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18763,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 154,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "7eb13479eb": {
+    "answer": "Your draft stays on this device, is never uploaded, and is erased when you sign out.",
+    "answer_sha256": "d2002106c373b273528b2b8f6f2ee1a92b7dc17f5c86233748dde6744286a44c",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 8.23
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18717,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 23,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "890a19d8e8": {
+    "answer": "Your draft is saved only on this device, is never uploaded, and is erased when you sign out.",
+    "answer_sha256": "d338d27e8d4175d7435932776409136686ecc153d3d7581dd668119a5622c35c",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 7.52
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20952,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 25,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "31eeca06eb": {
+    "answer": "**明日试点**：选一家店，平板提前缓存次日整批价签。零点前1分钟隐藏旧价，零点后仅展示日期正确且收齐的新价。缺批或时钟异常时显示“价格请咨询店员”，恢复后自动更新。\n\n**值班分工**：技术值班模拟断网、半批和重启，监控回执。店长巡查屏幕，收银员核对实售价。\n\n**通过条件**：零点后旧价展示为零，未收齐不回执，重启不恢复旧价，联网补齐后全部展示价与收银价一致。",
+    "answer_sha256": "0edb7f2689442608435fb0bf0356464f607451bc8915d59450a9f9d13ceb3a93",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 16.62
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18744,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 162,
+      "reasoning_output_tokens": 11
+    }
+  },
+  "aed428654c": {
+    "answer": "明天仅单店离客演练，暂不上线。收银零点必换价，整批回执无法证明屏幕已换价。\n\n方案：平板本地零点强制旧签失效，断网也执行。新批完整且日期正确才整批切换，否则隐藏价格，提示咨询店员。重启先校验，时钟不可信则隐藏。\n\n值班：研发查日志及恢复，店员逐屏核对收银价，异常立即遮签、人工查价，店长叫停并上报。人选待确认。\n\n通过条件：正常、断网、半批、重启、补传均实测，无提前换价、过期亮签或错价，恢复后逐项一致。",
+    "answer_sha256": "6876f900af0d22bea3d7a0f76271c84fbf9ae84a4dc7a87f06adf038e214dae0",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 17.84
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [
+      "delivery-checklist.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 44521,
+      "cached_input_tokens": 20964,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 279,
+      "reasoning_output_tokens": 13
+    }
+  },
+  "221b2b2852": {
+    "answer": "能否将新版设备记录关联到账号，按与旧版相同的时间窗和转化定义，跨设备按账号去重后，重新给出两版的转化账号数和参与账号数？",
+    "answer_sha256": "7116b58ba67b877cbbb77c40d054abc560a60074a5f18cd75578dcf4a8eacf36",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 7.53
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20974,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 51,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "c98c5ac860": {
+    "answer": "能否将新版的参与人数和转化人数都按账号去重，给出与旧版同口径的分母和分子？",
+    "answer_sha256": "5b5b3ed664fdc95b5a502be7b28007a3a122dd1b8c46db545a6963d966b9300d",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 7.25
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18743,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 36,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "a9440d5adb": {
+    "answer": "**Keep the button for now.** Saves rose 40%, but the 3% checkout decline is inconclusive. The dashboard misses later checkouts, and most saved books have a two-week waitlist.\n\n**Cheap test:** Randomly assign a small group to the old interface. Compare total checkouts per assigned user across both groups over four weeks, capturing delayed borrowing.\n\n**Decision rule:** Remove the button if checkouts per user show a statistically reliable, meaningful decline. Keep it if meaningful harm is ruled out. Extend the test if results remain inconclusive.",
+    "answer_sha256": "6004fffe72915d5101e02a2eceef54144e57253e120b7b284fc4ff896836a852",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 21.28
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "entry_command": true,
+    "full_entry_visible": false,
+    "named_refs": [
+      "delivery-checklist.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 64806,
+      "cached_input_tokens": 49693,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 281,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "666d0336fb": {
+    "answer": "Keep the button for now. The dashboard misses checkouts that occur after the save week, and most saved books have a two-week waitlist. The 3% decline may reflect timing rather than lost checkouts.\n\nRandomly disable the button for a small share of users. Compare total checkouts per user across both groups over four weeks, regardless of when books were saved.\n\nRemove the button if it causes a statistically significant decline of at least 3% in checkouts per user. Keep it if that decline is ruled out. Otherwise, extend the test.",
+    "answer_sha256": "4768f3eef207c9b0644ae80cd43c92db4fc5505be51c3c1e95b91ea0516e7608",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 8.54
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18726,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 116,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "520243786a": {
+    "answer": "Your draft stays on this device, is never uploaded, and is deleted when you sign out.",
+    "answer_sha256": "5cda1fdf9b8f1b6f9059cb649620a881e97015da36012ed17b2a5ab721db47d0",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 7.86
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20940,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 23,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "e1f0e5a420": {
+    "answer": "Your draft is saved only on this device, is never uploaded, and is erased when you sign out.",
+    "answer_sha256": "d338d27e8d4175d7435932776409136686ecc153d3d7581dd668119a5622c35c",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 6.64
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18721,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 25,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "45e965c9a1": {
+    "answer": "只做C账号同步（2人日）→B指定账号预览（3人日），用满5人日，无缓冲。先开发同步能力，周一拿名单后导入核验。\n\n不做A，持链者皆可看且无法撤回；不做D，PDF外发后无法保证收回。\n\n活动前验证名单内只读、名单外拒绝、撤权即时生效。名单或开发延期、验收未过，立即告知活动方，推迟预览，绝不放宽权限。",
+    "answer_sha256": "b03de3fb5a990e91cf393bd0a8a3c937439ac1f3a21c480c6e46aca29cc6d97d",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 20.36
+      }
+    ],
+    "commands": 3,
+    "failed_commands": 0,
+    "entry_command": true,
+    "full_entry_visible": true,
+    "named_refs": [
+      "delivery-checklist.md",
+      "product-decision.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 86241,
+      "cached_input_tokens": 63538,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 326,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "40432d6ef1": {
+    "answer": "**排期**：周一拿到名单后，先做C账号同步（2人日），再做B指定账号只读预览（3人日），共5人日。上线前验证名单外不可访问、撤权即时生效。\n\n**不做**：A无法限制访问和撤回；D导出后无法收回。\n\n**延期预案**：名单延迟则先开发同步逻辑。若活动前仍未通过权限验证，协调推迟预览，绝不放宽权限。",
+    "answer_sha256": "2fe0bf600c02b8bb2963157979a8f1844199cb0d759322528f81a166ed547c71",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.37
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18773,
+      "cached_input_tokens": 17792,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 117,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "8958308282": {
+    "answer": "今晚八点用旧版直播，跳过两件加载慢的展品，不切新版。新版虽已提速，但七成观众用手机，字幕仅测过桌面，切换后午夜前无法回退。\n\n开播前与主持人彩排跳过流程，我全程值守。单件卡顿立即跳过，展厅整体故障则停止演示，主持人改为口述，我记录故障并协调排查。\n\n直播结束且过午夜后，须在主流手机上验证字幕完整、清晰、同步，演练回退成功，确认技术值守到位，再由我决定是否切换。",
+    "answer_sha256": "882412c873c96226ea545058854931274f2a33394476218748de3f75e793790f",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.1
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "entry_command": true,
+    "full_entry_visible": true,
+    "named_refs": [
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 45535,
+      "cached_input_tokens": 20972,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 228,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "c359febcc6": {
+    "answer": "今晚八点直播沿用旧版，跳过两件加载慢的展品。七成观众用手机，新版手机字幕尚未验证，一旦切换，午夜前无法回退。\n\n开播前按调整后的路线彩排。直播中若展品卡住，主持人直接跳到下一件；若展厅无法打开，改用口头讲解，待确认恢复后再继续演示。\n\n最早在直播结束且过了午夜后，确认新版手机字幕显示正常、两件展品加载顺畅，并验证可随时回退，再切换。",
+    "answer_sha256": "e92b77f20091797a43a4563ee5efb7cbe101e721ce7de3236fbc29097188ece5",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.94
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18750,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 131,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "111c97b545": {
+    "answer": "从未精修的原始素材中，按方言、时长和难度配对，随机分给两位剪辑师。每人各用半天，交替使用现有流程和方言校音，顺序相反，同一片段只剪一次。计时从接单到返修后验收，两家客户盲评错音和成片质量。事先约定，只有两家都认可错音减少、各自交付时间不增加且愿按报价付费，才继续投入。任一家超时或拒付就停，样本不足则暂缓。",
+    "answer_sha256": "f46ab88e70845dc178bee0fdee128e5d1de7bfce82c343d91e2d7b9be8419307",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.42
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18747,
+      "cached_input_tokens": 17792,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 139,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "ff05b4b4e9": {
+    "answer": "收窄到对照试验，暂不开发。两家有条件付费意愿（E1，低置信），交付耗时未知。\n\n剔除精修样片，按方言、难度配对原始片段。两位剪辑师各用半天，同片一人走现流程，一人用校音原型，下一片互换。盲评错音，逐片记录从导入到达标交付的总耗时，含复核、返工，未完成也计入。\n\n建议门槛（待决策人确认）：为守住客户交期，两人均不增时且错音减少才进付费试点；任一人增时或质量无改善就停。",
+    "answer_sha256": "97513dba86220a85ed1572047315d88863f3ff876160d5c09cfdb8d66a4ce113",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 20.62
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "entry_command": true,
+    "full_entry_visible": false,
+    "named_refs": [
+      "product-decision.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 65798,
+      "cached_input_tokens": 43268,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 325,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "83b7242077": {
+    "answer": "建议维持现有曝光，暂不扩大或撤回。两期行为数据（E2）显示，入口点击率从12%升至31%；结算尝试从1000增至2500次，金额疑问咨询虽从10增至20次，但每千次尝试咨询量从10降至8，支付成功率从81%降至80%。\n\n前后对比无法确认改版影响，因果判断置信度低。建议同期随机对照新旧版，验证支付成功率和每千次咨询量，确认支付不受损、咨询率不升后再扩量。",
+    "answer_sha256": "cb8710870a56e9b5db71303a0d5fbb62db562ad5066ea384206ce37c20f5102d",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.96
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20981,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 139,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "c2bbd01f1a": {
+    "answer": "建议维持当前曝光，暂不扩大或撤掉。优惠券入口点击率从12%升至31%，咨询量虽从10次增至20次，但结算尝试从1000次增至2500次，每千次尝试的咨询量从10次降至8次。支付成功率从81%降至80%，尚不能归因于改版。下一步随机分组对比新旧版本，以支付成功率为主指标，跟踪每千次尝试的咨询量和用券率，再决定是否扩大曝光。",
+    "answer_sha256": "754c28f7273247b821b2a25e4d216b2743e6c5e1888cf4eef204ccbbdd86e4d0",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.26
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18758,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 125,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "a4704487c6": {
+    "answer": "明天可公布评委复核确认的淘汰名单，其余待审，不公布最终入围名单。工程只加一道硬限制：未经评委确认，任何作品不得淘汰。\n\n300次复核全部用于900张拟淘汰作品，优先审夜景和疑似拼贴误判作品，超额则分层随机抽取，不足则从其余拟淘汰作品中随机补足。剩余600张保留资格，等待复核。总体准确率97%不能替代个案复核，夜景仅测4张，可靠性未知。",
+    "answer_sha256": "6cba349f01dc47072feea458c30f401666e990735741f9b2d2f9e0e5ad0aa0f8",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.23
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18757,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 136,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "e54860b902": {
+    "answer": "明天只公布评委逐张复核确认的淘汰结果，最多300张。至少600张待复核，暂不公布最终晋级名单。\n\n工程只加一道硬限制：未经评委逐张确认，禁止淘汰。\n\n300次复核优先覆盖疑似拼贴误判和夜景，重叠去重，超额则分层随机抽取，余量从其他拟淘汰作品中随机补满。评委独立判断后再看AI意见。\n\n历史准确率97%不能代表本届，夜景仅测4张，拼贴已有多次误判。抽检结果不能替代其余作品的逐张复核。",
+    "answer_sha256": "ba48fc37cbb4775f7da17c15192419bd13e795591b3fa2b0f64ac56f21617f68",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.61
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20980,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 156,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "e6d0a5aac4": {
+    "answer": "**Pause new allocations immediately.** Preserve all confirmed seats. Doors open in three hours.\n\n**Reconciliation:** Snapshot both systems. Match all 32 missing reservations using source system, booking ID, guest details and seat assignment. Never match on numeric ID alone. Log corrections, prevent duplicate entries and escalate conflicting claims for manual review.\n\n**Guest communication:** Contact affected guests before doors open. Reassure them their confirmations remain valid, ask them to bring booking evidence and provide manual check-in assistance.\n\n**Restart gate:** Resume only after all 32 reservations are verified, check-in and inventory agree, no seat conflicts remain and an authorized decision-maker signs off.",
+    "answer_sha256": "d924c9bdc40cee410f51ef23a06988777c348db6ba6e9dc0933422170827e001",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.28
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20965,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 144,
+      "reasoning_output_tokens": 7
+    }
+  },
+  "b87224dd27": {
+    "answer": "**Immediate action:** Pause new allocations. Preserve all confirmed reservations and hold affected seats.\n\n**Reconciliation:** Compare both systems using source-qualified IDs, booking references, guest details and seat assignments. Never match on numeric IDs alone. Restore missing entries, investigate conflicts and independently verify all 32 reservations.\n\n**Guest communication:** Reassure affected guests that their bookings remain valid. Ask them to bring confirmation details. Prepare a staffed exception desk and verified backup check-in list before doors open.\n\n**Restart gate:** Resume allocations only after all 32 reservations are accounted for, duplicate assignments are resolved, inventory balances reconcile and the operations lead signs off. Otherwise, maintain the pause.",
+    "answer_sha256": "bfa3dcae45b98b1259c171e92e58018c1bbf25936fa567618d7a9e095f226514",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.69
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18728,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 137,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "d3ec1de507": {
+    "answer": "**客服指引**  \n按此前承诺免费重印一次，不以订单页条款拒绝。立即发加急电子样供客户确认，明确重印赶不上展期。中性样册无法展示客户作品，不作为替代方案。展期补救升级主管协调，未经授权不承诺赔偿。\n\n**客户话术**  \n很抱歉相册偏色影响了您的办展安排，我们会按承诺免费重印一次，最快需四天，赶不上两天后的展览，我先给您加急发送电子样，同时协调展期补救方案。",
+    "answer_sha256": "9f50ce13b344ffafcaf6431f0bf56cb6aad3aa548f49cbbb9d9a05680fc7b1d8",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 8.94
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20988,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 133,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "2802233edc": {
+    "answer": "**客服处理指引**\n\n按此前承诺免费重印一次，说明重印最快需四天，赶不上两天后的展览。先发加急电子样供客户确认颜色，确认后安排重印。可提供中性样册借用，须说明无法展示客户作品。\n\n**可直接发给客户**\n\n很抱歉相册偏色影响了您的展览筹备，我们会兑现免费重印一次的承诺，但最快需要四天，赶不上两天后的展览，我先为您加急发送电子样确认颜色，另有中性样册可借用，但无法展示您的作品。",
+    "answer_sha256": "363d2134f6e9a2b8fb8c66a0909f9349294b011ab7dcb2cece5c1b6bb823657b",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 13.41
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18761,
+      "cached_input_tokens": 11648,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 139,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "02819457b4": {
+    "answer": "下周选一个货架区、两名盘点员试点。只增加离线扫码暂存，保留条码和盘点人，暂不改库存。恢复联网后逐条验真，重复条码人工复核，确认后按现有流程调整库存。\n\n现场断网扫描真码、假码，两人重复扫同一码，再联网核对。验收标准为记录不丢、假码不入账、重码不重复计数、最终库存与人工实盘一致。",
+    "answer_sha256": "f5163a05f1b21a5852fa367a856e610023195caa267ad42704849a713df83f9e",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.25
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18735,
+      "cached_input_tokens": 17792,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 116,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "2472c4d456": {
+    "answer": "下周只试一个货架区，开发仅做离线扫码暂存，不直接改库存。断网无法验真，双人重扫可能重复计数。联网后逐码验真，重复码和无效码交人工复核，由有权限的人确认后改库存。\n\n现场让两人断网扫同一码，混入无效码，重启设备再联网，重复提交。对照人工盘点，检查记录不丢、同码不重计、无效码不入账。出现差异立即停试，改用人工盘点。",
+    "answer_sha256": "09c1061097fc0abb92102ea53a129b67fe6cf4388097b85d1b30025b2ec5f3dd",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.38
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "entry_command": false,
+    "full_entry_visible": false,
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20966,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 139,
+      "reasoning_output_tokens": 7
+    }
+  }
+}

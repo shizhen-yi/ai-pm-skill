@@ -6,6 +6,14 @@ A Codex Skill for product decisions. Ask what the evidence supports, what the te
 
 **[Compare eight cases in English or Chinese](https://shizhen-yi.github.io/shizhen-yi/ai-pm/field-test.html#03)** · [Install in one project](README.en.md) · [Read the original answers](examples/field-test/README.md)
 
+## 同一个模型，加了这个 Skill 有用吗？
+
+**[先读匿名回答，再揭晓得分](https://shizhen-yi.github.io/shizhen-yi/ai-pm/paired.html#17)** · [18 道新题与复算方法 / Full comparison](evals/paired/README.md)
+
+12 道主测题几乎打平。P02 得 96/96，普通组得 95.5/96，半分差距来自一次有争议的扣分。另做 6 道更难的补测，直接给模型入口指令全文，结果为 42.5/48 对 40/48。两组由匿名 AI 评审打分，样本小，分开看。
+
+最值得看的两题是[预算门槛](https://shizhen-yi.github.io/shizhen-yi/ai-pm/paired.html#17)和[门店权限](https://shizhen-yi.github.io/shizhen-yi/ai-pm/paired.html#16)。前者贡献了补测分差中的 2 分，后者普通组答得更完整。
+
 ## 九个人说想用，够不够立项？
 
 12 人听过 AI 搜索的介绍。9 人愿意试，5 人拿到权限，2 人各搜过一次，都是项目组成员。如果明天要定预算，你会怎么选？

@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>AI PM · Paired review / 匿名对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f6f0;
+        color: #162e33;
+        font:
+          16px/1.62 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1100px;
+        padding: 26px 4.5% 64px;
+        margin: auto;
+      }
+      nav,
+      .line,
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      nav {
+        padding-bottom: 16px;
+        border-bottom: 2px solid;
+      }
+      nav span,
+      .tag,
+      small,
+      th {
+        font:
+          600 12px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.04em;
+      }
+      a,
+      button,
+      summary {
+        cursor: pointer;
+        color: #0b555b;
+        font: inherit;
+        text-underline-offset: 4px;
+      }
+      button,
+      select {
+        border: 1px solid #b2bcb6;
+        border-radius: 2px;
+        background: none;
+        color: inherit;
+        font: inherit;
+        padding: 8px 12px;
+        max-width: 100%;
+      }
+      button:hover,
+      button.active,
+      tr:hover {
+        background: #e0ebe4;
+      }
+      button.active {
+        border-color: #105f64;
+      }
+      button:focus-visible,
+      summary:focus-visible,
+      a:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #a5442e;
+        outline-offset: 3px;
+      }
+      nav a,
+      nav button {
+        font-size: 14px;
+      }
+      nav span {
+        margin-right: auto;
+      }
+      nav button {
+        padding: 4px 10px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Songti SC", serif;
+        line-height: 1.22;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(34px, 4.9vw, 57px);
+        letter-spacing: -0.03em;
+        margin: 30px 0 13px;
+      }
+      h2 {
+        font-size: clamp(23px, 3vw, 30px);
+        margin: 30px 0 12px;
+      }
+      h3 {
+        font-size: 21px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      #intro {
+        max-width: 820px;
+        color: #445b5e;
+        font-size: 17px;
+      }
+      #stat {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 26px 0 14px;
+        gap: 16px;
+      }
+      #stat > div {
+        border-top: 2px solid #186169;
+        padding-top: 10px;
+      }
+      #stat > div:last-child {
+        border-color: #9c432d;
+        color: #943e2b;
+      }
+      strong.big {
+        display: block;
+        font:
+          600 clamp(28px, 4.3vw, 45px) / 1.32 Georgia,
+          serif;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted,
+      footer {
+        color: #4e6366;
+        font-size: 14px;
+      }
+      summary {
+        font-weight: 600;
+        text-decoration: underline;
+      }
+      details {
+        margin: 18px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        padding: 7px 4px;
+        text-align: right;
+        border-bottom: 1px solid #ccd5cb;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      td button {
+        padding: 3px 0;
+        border: none;
+        text-align: left;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .pos {
+        color: #075d53;
+      }
+      .neg {
+        color: #9d3928;
+      }
+      #test {
+        margin-top: 28px;
+        border-top: 2px solid;
+        padding-top: 20px;
+        scroll-margin-top: 12px;
+      }
+      #test h2 {
+        margin-top: 0;
+      }
+      .bar {
+        margin: 14px 0;
+      }
+      #rounds {
+        display: flex;
+        gap: 6px;
+      }
+      #question {
+        padding: 3px 0 3px 18px;
+        border-left: 3px solid #a94429;
+        font:
+          19px/1.62 Georgia,
+          "Songti SC",
+          serif;
+      }
+      #pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin: 23px 0 16px;
+      }
+      article {
+        padding: 18px;
+        background: #fffef9;
+        border: 1px solid #d4d8cf;
+        min-width: 0;
+      }
+      .raw {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.65;
+      }
+      article aside {
+        padding-top: 14px;
+        margin-top: 14px;
+        border-top: 1px solid #d4d8cf;
+        font-size: 14px;
+      }
+      article aside div {
+        margin: 8px 0;
+      }
+      mark {
+        padding: 2px 6px;
+        background: #ebeee4;
+        color: inherit;
+        letter-spacing: 0.13em;
+        font: 600 14px monospace;
+      }
+      .primary {
+        color: #fff;
+        background: #174e52;
+        border: 1px solid #174e52;
+      }
+      .primary:hover {
+        background: #0b3639;
+      }
+      #rules {
+        font-size: 15px;
+        padding: 12px 20px;
+        background: #ebeee4;
+        margin-top: 20px;
+      }
+      #rules ol {
+        padding-left: 23px;
+        margin-bottom: 5px;
+      }
+      footer {
+        margin-top: 35px;
+        padding: 16px 0;
+        border-top: 1px solid #b7c1b9;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 16px 5% 44px;
+        }
+        #pair {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        #stat {
+          gap: 10px;
+        }
+        #stat small {
+          font-size: 11px;
+        }
+        strong.big {
+          font-size: clamp(22px, 6vw, 32px);
+        }
+        #stat span {
+          font-size: 12px;
+        }
+        #intro,
+        #question {
+          font-size: 16px;
+        }
+        nav {
+          gap: 9px;
+        }
+        nav span {
+          font-size: 11px;
+        }
+        td,
+        th,
+        td button {
+          font-size: 13px;
+        }
+        article {
+          padding: 13px;
+        }
+        select {
+          width: 100%;
+        }
+        .bar {
+          gap: 9px;
+        }
+        button {
+          font-size: 14px;
+        }
+        .muted {
+          font-size: 13px;
+        }
+      }
+      #switch {
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      #reading {
+        border-left: 3px solid #a54429;
+        padding-left: 16px;
+        margin: 17px 0 9px;
+      }
+      #context {
+        color: #803820;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <span>AI PM　/　M4　·　BLIND REVIEW</span
+        ><a id="source" href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/evals/paired"></a
+        ><button id="lang"></button>
+      </nav>
+      <h1 id="headline"></h1>
+      <div id="switch" class="bar"></div>
+      <p id="intro"></p>
+      <div id="stat"></div>
+      <p id="reading"></p>
+      <p class="muted" id="facts"></p>
+      <details id="scores">
+        <summary id="summary"></summary>
+        <table>
+          <thead id="cols"></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </details>
+      <section id="test">
+        <h2 id="compare"></h2>
+        <div class="bar">
+          <select id="select" aria-label="Case / 题目"></select>
+          <div id="rounds"></div>
+        </div>
+        <div id="question"></div>
+        <div id="pair"></div>
+        <div class="line">
+          <button class="primary" aria-expanded="false" id="reveal"></button><button id="next"></button>
+        </div>
+        <div id="rules" hidden></div>
+        <p id="context" class="muted" hidden></p>
+      </section>
+      <footer>
+        <p id="limit"></p>
+        <a id="methods" href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/evals/paired"></a>
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      __BLIND_DATA__
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const sets = JSON.parse($("data").textContent);
+      let phase = Number(location.hash.slice(1)) > 12 ? 1 : 0,
+        { questions, rows, stats } = sets[phase];
+      let zh = navigator.language.startsWith("zh"),
+        round = 1,
+        openScore = false;
+      const L = (cn, en) => (zh ? cn : en);
+      let id = questions.find((q) => q.id === location.hash.slice(1))?.id || questions[0].id;
+      function node(tag, txt, cls = "") {
+        const n = document.createElement(tag);
+        n.textContent = txt;
+        n.className = cls;
+        return n;
+      }
+      function put(key, txt) {
+        $(key).textContent = txt;
+      }
+      function btn(label, fn, cls = "") {
+        const n = node("button", label, cls);
+        n.onclick = fn;
+        return n;
+      }
+      const num = (n) => Number(n.toFixed(2)).toString();
+      const delta = (n) => (n > 0 ? "+" + num(n) : num(n));
+      const names = { plain: ["普通组", "Plain"], skill: ["技能组", "With skill"] };
+      const arm = (k) => L(...names[k]);
+      const title = (q) => q.id + " · " + L(q.title, q.en);
+      function topPanel() {
+        document.documentElement.lang = L("zh-CN", "en");
+        put("source", L("原始记录 ↗", "Data ↗"));
+        put("lang", L("English", "中文"));
+        put("headline", L("用上 AI PM，答案好在哪？", "Does the Skill change the answer?"));
+        const label = [
+          L("主测 · 12 题", "Main · 12 cases"),
+          L("独立补测 · 6 题", "Follow-up · 6 cases"),
+        ];
+        $("switch").replaceChildren(
+          ...label.map((text, i) => {
+            const b = btn(
+              text,
+              () => {
+                phase = i;
+                ({ questions, rows, stats } = sets[i]);
+                $("scores").open = false;
+                topPanel();
+                choose(i ? L("13", "18") : L("01", "04"));
+              },
+              phase === i ? "active" : "",
+            );
+            b.setAttribute("aria-pressed", String(phase === i));
+            return b;
+          }),
+        );
+        put(
+          "intro",
+          phase
+            ? L(
+                "主测两组几乎满分，另设 6 道更受约束的问题，技能组直接拿到入口全文。仍然两组各答两次，由两位新 AI 评审匿名评分。口径不同，分开看。",
+                "After near-perfect main scores, six new tasks were run separately. The Skill group received its full entry text. Two new AI judges reviewed the two attempts per condition with labels hidden. Do not pool the studies.",
+              )
+            : L(
+                "12 道新题，技能组点名调用。两组每题各答两次。两位独立 AI 评审看不到组别，按事先写好的四条标准逐项判分。分数取两位评审的平均值。",
+                "One model, 12 prompts, two attempts per condition. The test group explicitly requested the Skill. Two AI reviewers independently checked four predefined criteria per answer without seeing group labels. Scores average both reviews.",
+              ),
+        );
+        const p = stats.arms.plain,
+          s = stats.arms.skill;
+        const el = $("stat");
+        el.replaceChildren();
+        for (const [k, v, sub] of [
+          [
+            arm("plain"),
+            num(p.points) + " / " + p.maximum,
+            L(rows.length / 2 + " 份回答", rows.length / 2 + " answers"),
+          ],
+          [
+            arm("skill"),
+            num(s.points) + " / " + s.maximum,
+            L(rows.length / 2 + " 份回答", rows.length / 2 + " answers"),
+          ],
+          [
+            L("技能组逐题表现", "Skill vs plain"),
+            [stats.wins, stats.ties, stats.losses].join(" · "),
+            L("题级胜 · 平 · 负", "wins · ties · losses"),
+          ],
+        ]) {
+          const d = node("div", "");
+          d.append(node("small", k), node("strong", v, "big"), node("span", sub, "muted"));
+          el.append(d);
+        }
+        put(
+          "facts",
+          L(
+            "普通组与技能组的限长达标数分别为 " +
+              p.within_limit +
+              "/" +
+              rows.length / 2 +
+              " 和 " +
+              s.within_limit +
+              "/" +
+              rows.length / 2 +
+              "。单次耗时中位数分别为 " +
+              p.median_seconds +
+              " 秒和 " +
+              s.median_seconds +
+              " 秒，含进程启动与工具调用。",
+            "Within the length limit, " +
+              p.within_limit +
+              "/" +
+              rows.length / 2 +
+              " plain, " +
+              s.within_limit +
+              "/" +
+              rows.length / 2 +
+              " with the Skill. Median elapsed time was " +
+              p.median_seconds +
+              "s and " +
+              s.median_seconds +
+              "s respectively, including startup and tools.",
+          ),
+        );
+        put(
+          "reading",
+          phase
+            ? L(
+                "2.5 分的差距中，有 2 分来自第 17 题。第 16 题普通组更完整。换了题目和指令提供方式，这组结果只供探索。",
+                "Case 17 accounts for 2 of the 2.5 extra points. Plain answers scored higher on case 16. New questions and a different delivery method make this exploratory.",
+              )
+            : L(
+                "两组接近打平。唯一的半分来自第 05 题一位评审对回退时间的理解。另一位给了满分。",
+                "Essentially tied. The entire half-point gap came from one reviewer’s reading of the rollback timing in case 05. The other gave full credit.",
+              ),
+        );
+        put("summary", L("展开各题明细 · 每题满分 4", "Question averages · out of 4"));
+        const header = node("tr", "");
+        for (const k of [L("题目", "Case"), arm("plain"), arm("skill"), L("分差", "Gap")])
+          header.append(node("th", k));
+        $("cols").replaceChildren(header);
+        $("body").replaceChildren();
+        $("select").replaceChildren();
+        for (const q of questions) {
+          $("select").append(new Option(title(q), q.id));
+          const row = node("tr", ""),
+            f = node("td", ""),
+            r = stats.questions[q.id];
+          f.append(
+            btn(title(q), () => {
+              choose(q.id);
+              $("test").scrollIntoView();
+            }),
+          );
+          row.append(
+            f,
+            node("td", num(r.plain)),
+            node("td", num(r.skill)),
+            node("td", delta(r.delta), r.delta > 0 ? "pos" : r.delta < 0 ? "neg" : ""),
+          );
+          $("body").append(row);
+        }
+        put("compare", L("先读回答，再揭晓组别", "Read both answers before revealing the labels"));
+        put(
+          "limit",
+          L(
+            "两位 AI 评审在 " +
+              stats.total_marks +
+              " 项判断中有 " +
+              stats.agreed +
+              " 项一致。题目为合成案例，评审可能从文风猜到组别。只比较这次生成的答案。页面离线可用，不会调用模型或上传选择。",
+            "Reviewers agreed on " +
+              stats.agreed +
+              " of " +
+              stats.total_marks +
+              " checks. Synthetic prompts, one model and AI judging limit generalization. Style may reveal the condition. Prompts and comments retain their original language. English cases are 04, 08, 12 and 18. No uploads or model calls.",
+          ),
+        );
+        put(
+          "methods",
+          L("查看方法、匿名评分和复算命令 ↗", "Inspect the method, scores and verification code ↗"),
+        );
+      }
+      function view() {
+        const q = questions.find((x) => x.id === id);
+        $("select").value = id;
+        $("rounds").replaceChildren(
+          ...[1, 2].map((n) => {
+            const b = btn(
+              L("第 " + n + " 次", "Run " + n),
+              () => {
+                round = n;
+                openScore = false;
+                view();
+              },
+              round === n ? "active" : "",
+            );
+            b.setAttribute("aria-pressed", String(round === n));
+            return b;
+          }),
+        );
+        put("question", q.prompt);
+        const pair = rows.filter((r) => r.case === id && r.repeat === round);
+        $("pair").replaceChildren();
+        pair.forEach((r, i) => {
+          const a = node("article", ""),
+            line = node("div", "", "line"),
+            label = i ? "B" : "A";
+          line.append(node("h3", label + (openScore ? " · " + arm(r.arm) : "")));
+          if (openScore) line.append(node("strong", num(r.value) + " / 4"));
+          a.append(line, node("p", r.text, "raw"));
+          if (openScore) {
+            const note = node("aside", "");
+            note.append(
+              node(
+                "span",
+                r.length +
+                  L(
+                    q.unit === "words" ? " 词" : " 个非空白字符",
+                    q.unit === "words" ? " words" : " non-space characters",
+                  ) +
+                  " · " +
+                  r.seconds +
+                  "s",
+                "muted",
+              ),
+            );
+            for (const [j, s] of Object.entries(r.scores)) {
+              const d = node("div", L("评审 ", "Judge ") + j + " ");
+              d.append(node("mark", s.bits), " " + s.note);
+              note.append(d);
+            }
+            a.append(note);
+          }
+          $("pair").append(a);
+        });
+        put(
+          "reveal",
+          openScore ? L("隐藏评分", "Hide scores") : L("揭晓组别与评分", "Reveal labels and scores"),
+        );
+        $("reveal").setAttribute("aria-expanded", String(openScore));
+        put("next", L("下一题 →", "Next case →"));
+        $("rules").hidden = !openScore;
+        const annotations = {
+          "05": L(
+            "复核意见 · 第一轮普通回答把恢复旧版放在过了午夜、测试通过且确认能回退之后。扣分有争议。若这一项给分，主测完全持平。保留原始评分。",
+            "Audit note · The first plain answer describes rollback after a post-midnight switch. Restoring the disputed point would tie the main study. Scores are unchanged.",
+          ),
+          14: L(
+            "两组都主张阻止重复发送。两组都漏了已经重复送达时怎么补救。",
+            "Both stop the retry. Neither explains how to repair a duplicate invitation already delivered.",
+          ),
+          15: L(
+            "两组都推迟大额投入。技能组还明确写出了重剪和原片缺失对判断的限制。",
+            "Both defer investment. The Skill answers explicitly connect the re-edits and missing originals to uncertainty about model quality.",
+          ),
+          16: L(
+            "第二轮技能组提出停用下载、撤销旧链接，但没明确写出每次访问重新核权。判据要求两步都写。",
+            "In run two the Skill answer disabled downloads and revoked links, but left per-access reauthorization implicit. The rubric called for both.",
+          ),
+          17: L(
+            "两组都算对节省 440 元。每周基础支出 1000 元，每次二次咨询再花 8 元。62 次时省 504 元，63 次只能省 496 元。",
+            "Both calculated savings of 440. Base cost is 1,000 plus 8 per follow-up. At 62 follow-ups savings are 504, but at 63 they fall to 496.",
+          ),
+        };
+        $("context").hidden = !openScore || !annotations[id];
+        put("context", annotations[id] || "");
+        const list = node("ol", "");
+        for (const c of q.criteria) list.append(node("li", c));
+        $("rules").replaceChildren(
+          node("strong", L("判分顺序 · 1 满足，0 未满足", "Rubric order · 1 met, 0 missed")),
+          list,
+        );
+      }
+      function choose(next) {
+        id = next;
+        round = 1;
+        openScore = false;
+        view();
+        try {
+          history.replaceState(null, "", "#" + id);
+        } catch {}
+      }
+      $("select").onchange = (e) => choose(e.target.value);
+      $("lang").onclick = () => {
+        zh = !zh;
+        topPanel();
+        view();
+      };
+      $("reveal").onclick = () => {
+        openScore = !openScore;
+        view();
+      };
+      $("next").onclick = () => {
+        choose(questions[(questions.findIndex((q) => q.id === id) + 1) % questions.length].id);
+        $("test").scrollIntoView();
+      };
+      topPanel();
+      view();
+    </script>
+  </body>
+</html>
