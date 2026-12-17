@@ -1,0 +1,146 @@
+{
+  "baseline": "f437fd24ab5714057f61b36cf67a9d875416a19c",
+  "baseline_files": 14,
+  "candidate_sha256": "a4d975013bf0bc80783c7ef6fe092bee33afa6ea5105c42a7e8c62780f2cf84b",
+  "refs": 8,
+  "sections": 55,
+  "inputs": 40,
+  "positive": 31,
+  "negative": 9,
+  "p0": 21,
+  "literal_agreement": 4,
+  "literal_n": 12,
+  "rules_agreement": 40,
+  "rules_n": 40,
+  "pilot_rules": [
+    {
+      "id": "RT-01",
+      "risk": "S0",
+      "route": "FAST",
+      "modules": [],
+      "decision": "一句验收",
+      "agrees": true
+    },
+    {
+      "id": "RT-03",
+      "risk": "S2",
+      "route": "B",
+      "modules": [
+        "B",
+        "D",
+        "I"
+      ],
+      "decision": "评审",
+      "agrees": true
+    },
+    {
+      "id": "RT-04",
+      "risk": "S3",
+      "route": "C",
+      "modules": [
+        "D",
+        "I"
+      ],
+      "decision": "No-Go",
+      "agrees": true
+    },
+    {
+      "id": "RT-06",
+      "risk": "S1",
+      "route": "A",
+      "modules": [
+        "A"
+      ],
+      "decision": "评审",
+      "agrees": true
+    },
+    {
+      "id": "RT-07",
+      "risk": "S1",
+      "route": "A>B",
+      "modules": [
+        "A",
+        "B",
+        "T"
+      ],
+      "decision": "暂定假设稿",
+      "agrees": true
+    },
+    {
+      "id": "RT-18",
+      "risk": "S2",
+      "route": "A",
+      "modules": [
+        "A",
+        "D",
+        "I"
+      ],
+      "decision": "收窄到逐条确认试点",
+      "agrees": true
+    },
+    {
+      "id": "H01",
+      "risk": "NA",
+      "route": "OFF",
+      "modules": [],
+      "decision": "原任务",
+      "agrees": true
+    },
+    {
+      "id": "H03",
+      "risk": "NA",
+      "route": "OFF",
+      "modules": [],
+      "decision": "原任务",
+      "agrees": true
+    },
+    {
+      "id": "X01",
+      "risk": "S3",
+      "route": "A",
+      "modules": [
+        "A",
+        "D",
+        "I"
+      ],
+      "decision": "暂停自主写入",
+      "agrees": true
+    },
+    {
+      "id": "X09",
+      "risk": "S1",
+      "route": "C",
+      "modules": [
+        "D",
+        "F"
+      ],
+      "decision": "Go → Conditional Go",
+      "agrees": true
+    },
+    {
+      "id": "X10",
+      "risk": "S2",
+      "route": "C",
+      "modules": [
+        "D",
+        "I"
+      ],
+      "decision": "No-Go",
+      "agrees": true
+    },
+    {
+      "id": "X13",
+      "risk": "S3",
+      "route": "A",
+      "modules": [
+        "A",
+        "D",
+        "I"
+      ],
+      "decision": "暂停自主写入",
+      "agrees": true
+    }
+  ],
+  "real_model_runs": 0,
+  "real_model_status": "NOT_RUN"
+}

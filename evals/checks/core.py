@@ -180,6 +180,19 @@ def validate_case(i, inp, row, heads):
             if row['fault']:
                 need(all(not x.startswith('I#') for x in required|allowed),i+' expects a missing ref')
 
+# The previous pilot is immutable. Its nine unchanged files are shared
+# with the current package and checked against the original digest map.
+M3_ENTRY = E / 'history/fe7d472/SKILL.md.txt'
+CURRENT = 'M4'
+
+def runtime_path(name, group):
+    if group == 'M1':
+        return HIST / (name + '.txt')
+    if group == 'M3' and name == 'SKILL.md':
+        return M3_ENTRY
+    need(group in ('M3', CURRENT), 'unknown runtime')
+    return ROOT / name
+
 def check():
     for p in ROOT.rglob('*'):
         if '.git' not in p.relative_to(ROOT).parts:
@@ -204,7 +217,10 @@ def check():
     need(digest(lock.read_bytes())=='473ad0493b5588f9a4974e500192d7f2e56315c5af0361cf456e02e5b02550a2','pilot lock changed')
     frozen=data(lock)
     need(frozen['freeze']==digest((E/'freeze.json').read_bytes()),'original 83-file manifest changed')
-    need(frozen['runtime']=={f:digest((ROOT/f).read_bytes()) for f in FILES},'M3 runtime drift')
+    need(frozen['runtime']=={f:digest(runtime_path(f, 'M3').read_bytes()) for f in FILES},'M3 runtime drift')
+    candidate=data(E/'candidate.lock.json')
+    need(candidate['version']==CURRENT and candidate['files']=={
+        f:digest((ROOT/f).read_bytes()) for f in FILES}, 'candidate runtime drift')
     from .blind import checks_for
     rules={i:checks_for(get_case(i)[1]) for i in IDS}
     need(frozen['criteria']==digest(json.dumps(rules,sort_keys=True,ensure_ascii=False).encode()),'criteria drift')

@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>AI PM · Eight product decisions</title>
+    <style>
+      :root {
+        --ink: #1b2d33;
+        --muted: #607176;
+        --paper: #f8f7f2;
+        --line: #d5d9d5;
+        --accent: #a5482e;
+        --blue: #205a61;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.65 system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      main {
+        max-width: 1160px;
+        margin: auto;
+        padding: 24px 5% 72px;
+      }
+      nav {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 13px;
+        font:
+          600 12px/1.4 ui-monospace,
+          monospace;
+        letter-spacing: 0.05em;
+      }
+      nav span {
+        margin-right: auto;
+      }
+      button,
+      a {
+        font: inherit;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+        text-decoration-color: #a9bdb9;
+      }
+      button {
+        border: 0;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+      }
+      header {
+        padding: 40px 0 22px;
+        max-width: 910px;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.18;
+        letter-spacing: -0.025em;
+      }
+      h1 {
+        font:
+          600 clamp(38px, 5.6vw, 66px) / 1.08 Georgia,
+          serif;
+        margin: 0 0 18px;
+      }
+      h1 em {
+        color: var(--accent);
+        font-style: normal;
+      }
+      h2 {
+        font-size: 28px;
+        margin: 0 0 13px;
+      }
+      h3 {
+        font-size: 18px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 8px 0 18px;
+      }
+      .lede {
+        font-size: 19px;
+        color: #43565b;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(190px, 24%) minmax(0, 1fr);
+        gap: 5%;
+        border-top: 1px solid var(--line);
+        padding-top: 28px;
+      }
+      .case-nav {
+        display: grid;
+        align-content: start;
+        gap: 6px;
+      }
+      .case-nav button {
+        padding: 10px 12px;
+        text-align: left;
+        border-left: 3px solid transparent;
+        color: var(--muted);
+      }
+      .case-nav button[aria-current="true"] {
+        border-color: var(--accent);
+        color: var(--ink);
+        background: #eeece4;
+        font-weight: 650;
+      }
+      .case-nav small {
+        display: block;
+        color: var(--accent);
+        font:
+          600 11px ui-monospace,
+          monospace;
+      }
+      .case {
+        min-width: 0;
+      }
+      .prompt {
+        font:
+          500 20px/1.52 Georgia,
+          serif;
+        white-space: pre-wrap;
+        border-left: 3px solid var(--blue);
+        padding: 3px 0 3px 20px;
+        margin: 22px 0 20px;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 22px 0;
+      }
+      .action {
+        border: 1px solid var(--ink);
+        padding: 8px 12px;
+      }
+      .action.primary {
+        background: var(--ink);
+        color: #fff;
+      }
+      .action:focus-visible,
+      .case-nav button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .answer {
+        border-top: 1px solid var(--line);
+        padding-top: 24px;
+      }
+      .answer[hidden] {
+        display: none;
+      }
+      .answer pre {
+        font:
+          14px/1.65 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #eeeee8;
+        border: 1px solid var(--line);
+        padding: 17px;
+        margin: 12px 0 22px;
+      }
+      .review {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .review article {
+        border-top: 3px solid var(--blue);
+        padding-top: 11px;
+      }
+      .review p {
+        font-size: 14px;
+      }
+      .footer {
+        border-top: 1px solid var(--line);
+        margin-top: 45px;
+        padding-top: 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .lang {
+        color: var(--blue);
+        text-decoration: underline;
+      }
+      .comparison {
+        display: none;
+      }
+      .comparison.on {
+        display: block;
+      }
+      .comparison pre {
+        background: #f0eee7;
+      }
+      .status {
+        color: var(--accent);
+        font-size: 13px;
+        min-height: 1.5em;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 16px 5% 48px;
+        }
+        nav {
+          gap: 10px;
+        }
+        header {
+          padding: 34px 0 25px;
+        }
+        .layout {
+          display: block;
+        }
+        .case-nav {
+          display: flex;
+          overflow: auto;
+          margin: 0 -5% 27px;
+          padding: 0 5% 5px;
+          gap: 4px;
+        }
+        .case-nav button {
+          min-width: 70px;
+          border-left: 0;
+          border-bottom: 3px solid transparent;
+          padding: 8px 10px;
+        }
+        .case-nav button[aria-current="true"] {
+          border-color: var(--accent);
+        }
+        .prompt {
+          font-size: 18px;
+          padding-left: 14px;
+        }
+        .review {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+      .eyebrow,
+      .case-nav small,
+      .mark {
+        font:
+          600 12px/1.6 ui-monospace,
+          monospace;
+        letter-spacing: 0.055em;
+        color: var(--accent);
+      }
+      .mark {
+        color: var(--blue);
+        margin: 0 0 10px;
+      }
+      .case-nav button:hover,
+      button.action:not(.primary):hover {
+        background: #ecebe2;
+      }
+      .case-nav button {
+        line-height: 1.34;
+      }
+      .case-nav small {
+        margin-bottom: 3px;
+      }
+      .case-nav {
+        gap: 1px;
+      }
+      .prompt {
+        margin: 14px 0;
+      }
+      .lede {
+        max-width: 720px;
+        font-size: 17px;
+      }
+      h2 {
+        font:
+          600 clamp(24px, 3.3vw, 34px) / 1.16 Georgia,
+          serif;
+      }
+      h1:lang(zh),
+      h2:lang(zh),
+      .prompt:lang(zh) {
+        font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+        line-height: 1.48;
+      }
+      h1:lang(zh) {
+        font-size: clamp(30px, 5.5vw, 54px);
+      }
+      h1,
+      h2,
+      .prompt {
+        overflow-wrap: anywhere;
+      }
+      .answer pre {
+        font:
+          16px/1.67 system-ui,
+          sans-serif;
+        margin-top: 10px;
+        white-space: pre-wrap;
+        border-left: 3px solid var(--blue);
+        background: #eeefe9;
+      }
+      .answer pre.original {
+        font:
+          14px/1.6 ui-monospace,
+          monospace;
+      }
+      .review {
+        display: block;
+        margin: 22px 0;
+      }
+      .review p {
+        font-size: 16px;
+      }
+      .actions {
+        margin: 16px 0;
+        gap: 7px;
+      }
+      .action {
+        font-size: 14px;
+        min-height: 42px;
+      }
+      .action.primary:hover {
+        background: var(--blue);
+      }
+      .status {
+        margin: 0;
+        min-height: 0;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--blue);
+        font-size: 15px;
+        width: fit-content;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      details {
+        margin: 12px 0;
+      }
+      details pre {
+        font:
+          14px/1.6 ui-monospace,
+          monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .comparison {
+        margin-top: 20px;
+      }
+      .comparison h3 {
+        margin: 18px 0 8px;
+      }
+      .footer {
+        line-height: 2;
+      }
+      @media (max-width: 760px) {
+        .layout {
+          display: block;
+          padding-top: 12px;
+        }
+        .case-nav {
+          display: grid;
+          grid-template-columns: repeat(8, 1fr);
+          gap: 0;
+          margin: 0 0 19px;
+          overflow: visible;
+          padding: 0;
+        }
+        .case-nav .label {
+          display: none;
+        }
+        .case-nav button {
+          min-width: 0;
+          padding: 9px 0;
+          text-align: center;
+          border-left: none;
+          border-bottom: 3px solid transparent;
+        }
+        .case-nav small {
+          font-size: 14px;
+        }
+        .lede {
+          font-size: 15px;
+        }
+        header {
+          padding: 24px 0 6px;
+        }
+        h1 {
+          font-size: clamp(34px, 7vw, 44px);
+          margin-bottom: 8px;
+        }
+        .action {
+          flex: auto;
+          font-size: 14px;
+          padding: 9px 7px;
+        }
+        .prompt {
+          font-size: 18px;
+          line-height: 1.46;
+          padding-left: 12px;
+        }
+        .footer {
+          margin-top: 25px;
+        }
+        nav {
+          gap: 9px;
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <span>AI PM / FIELD NOTES</span
+        ><a id="source" href="https://github.com/shizhen-yi/ai-pm-skill">SOURCE ↗</a
+        ><button id="lang" class="lang" type="button">中文</button>
+      </nav>
+      <header>
+        <h1><span id="title"></span> <em id="em"></em></h1>
+        <p class="lede" id="intro"></p>
+      </header>
+      <section class="layout">
+        <aside class="case-nav" id="case-nav"></aside>
+        <article class="case" id="case"></article>
+      </section>
+      <footer class="footer">
+        <a
+          id="files"
+          href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/examples/field-test"
+        ></a>
+        · <a id="memo" href="https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title"></a
+        ><br /><span id="privacy"></span>
+      </footer>
+    </main>
+    <script id="runs" type="application/json">
+      __RUNS_JSON__
+    </script>
+    <script>
+      (() => {
+        const $ = (id) => document.getElementById(id);
+        const data = JSON.parse($("runs").textContent),
+          cases = data.cases,
+          nav = $("case-nav"),
+          view = $("case");
+        let lang = "en",
+          current = "",
+          open = false,
+          compare = false;
+        const local = (en, zh) => (lang === "en" ? en : zh);
+        const node = (tag, content, cls = "") => {
+          const el = document.createElement(tag);
+          if (content) el.textContent = content;
+          if (cls) el.className = cls;
+          return el;
+        };
+        function button(label, action, cls = "action") {
+          const b = node("button", label, cls);
+          b.type = "button";
+          b.onclick = action;
+          return b;
+        }
+        function details(label, v) {
+          const d = node("details");
+          d.append(node("summary", label), node("pre", v, "original"));
+          return d;
+        }
+        function answer(v) {
+          const pre = node("pre");
+          v.split(/(\*\*[^*\n]+\*\*)/g).forEach((part, i) =>
+            pre.append(i % 2 ? node("strong", part.slice(2, -2)) : document.createTextNode(part)),
+          );
+          return pre;
+        }
+        function headings() {
+          document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+          $("lang").textContent = local("中文", "English");
+          $("source").textContent = local("SOURCE ↗", "源代码 ↗");
+          $("title").textContent = local("Would you", "换成你，");
+          $("em").textContent = local("sign off?", "会放行吗？");
+          $("intro").textContent = local(
+            "Eight product decisions. Pick a case, make your call, then compare it with the answers Codex gave using different versions of AI PM.",
+            "八道产品判断题。先做自己的决定，再看 Codex 加载不同版本的 AI PM 后，分别给了什么回答。",
+          );
+          $("files").textContent = local("Original answers & method ↗", "原文与复测方法 ↗");
+          $("memo").textContent = local("Write a decision memo ↗", "试写决策备忘录（英文）↗");
+          $("privacy").textContent = local(
+            "Fictional inputs · Recorded responses · Translations for reading only · Works offline",
+            "合成题目 · 模型实答 · 译文仅供阅读 · 支持离线使用",
+          );
+          nav.setAttribute("aria-label", local("Choose a case", "选择题目"));
+        }
+        function switchCase(id) {
+          const r = cases.find((c) => c.id === id) || cases[2];
+          if (r.id !== current) {
+            open = false;
+            compare = false;
+          }
+          current = r.id;
+          headings();
+          nav.replaceChildren();
+          for (const c of cases) {
+            const b = button(
+              "",
+              () => {
+                location.hash = c.id;
+              },
+              "",
+            );
+            b.dataset.id = c.id;
+            b.setAttribute("aria-label", c.id + " " + c.title[lang]);
+            b.setAttribute("aria-current", String(c.id === current));
+            b.append(node("small", c.id), node("span", c.title[lang], "label"));
+            nav.append(b);
+          }
+          const o = r.outputs,
+            translated = (["03", "08"].includes(r.id) ? "en" : "zh") !== lang;
+          const prompt = translated ? r.translation.prompt : r.prompt;
+          const result = (r.id === "05" ? lang === "zh" : translated) ? r.translation.answer : o.M4;
+          const original = data.prefix + r.prompt;
+          view.replaceChildren(
+            node("div", local("CASE ", "第 ") + current + local(" / 08", " 题 / 共 8 题"), "mark"),
+            node("h2", r.title[lang]),
+            node("div", prompt, "prompt"),
+          );
+          view.append(details(local("Original input for Codex", "查看原始输入"), original));
+          const actions = node("div", "", "actions"),
+            status = node("p", "", "status"),
+            ans = node("section", "", "answer"),
+            comp = node("div", "", "comparison");
+          status.id = "status";
+          status.role = "status";
+          ans.id = "response";
+          comp.id = "compare";
+          const show = button(
+            "",
+            () => {
+              open = !open;
+              sync();
+            },
+            "action primary",
+          );
+          const toggle = button("", () => {
+            compare = !compare;
+            sync();
+          });
+          function sync() {
+            ans.hidden = !open;
+            comp.classList.toggle("on", compare);
+            for (const [btn, el, visible, label] of [
+              [
+                show,
+                ans,
+                open,
+                open ? local("Hide answer", "收起回答") : local("See answer", "查看回答"),
+              ],
+              [
+                toggle,
+                comp,
+                compare,
+                compare
+                  ? local("Hide comparison", "收起对照")
+                  : local("Compare original runs", "对照各版原文"),
+              ],
+            ]) {
+              btn.textContent = label;
+              btn.setAttribute("aria-expanded", String(visible));
+              btn.setAttribute("aria-controls", el.id);
+            }
+          }
+          const copy = button(local("Copy original input", "复制原始输入"), async () => {
+            try {
+              await navigator.clipboard.writeText(original);
+              status.textContent = local(
+                "Copied the exact input, including the Skill instruction.",
+                "已复制含 Skill 指令的完整原题。",
+              );
+            } catch {
+              view.querySelector("details").open = true;
+              status.textContent = local(
+                "Select the original input above to copy it.",
+                "请选中上面展开的原文复制。",
+              );
+            }
+          });
+          const save = button(local("Save case", "下载记录"), () => {
+            const rows = [
+              "AI PM / " + current + " / " + data.date,
+              original,
+              "M4",
+              o.M4,
+              r.note[lang],
+              ...variants.flatMap(([k, v]) => [k, v]),
+            ];
+            const a = node("a"),
+              url = URL.createObjectURL(
+                new Blob([rows.join("\n\n") + "\n"], { type: "text/plain;charset=utf-8" }),
+              );
+            a.href = url;
+            a.download = "ai-pm-" + current + ".txt";
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+          });
+          actions.append(show, copy, save);
+          view.append(actions, status, ans);
+          ans.append(
+            node(
+              "div",
+              "M4 · " +
+                (result === o.M4
+                  ? local("ORIGINAL ANSWER", "回答原文")
+                  : local("TRANSLATION", "回答译文")),
+              "mark",
+            ),
+            answer(result),
+          );
+          ans.append(details(local("Exact M4 output", "查看 M4 完整原文"), o.M4));
+          const review = node("div", "", "review"),
+            note = node("article");
+          note.append(node("h3", local("What to check", "复核重点")), node("p", r.note[lang]));
+          review.append(note);
+          ans.append(review, toggle, comp);
+          const variants = [
+            ["M3", o.M3],
+            [local("First draft", "初稿"), o.preview],
+            [local("Second draft", "第二稿"), r.draft2],
+            ["M4", o.M4],
+          ];
+          if (o.repeat) variants.push([local("M4 · second run", "M4 · 再跑一次"), o.repeat]);
+          for (const [k, v] of variants) comp.append(node("h3", k), node("pre", v, "original"));
+          sync();
+        }
+        $("lang").onclick = () => {
+          lang = lang === "en" ? "zh" : "en";
+          switchCase(current);
+        };
+        window.addEventListener("hashchange", () => switchCase(location.hash.slice(1)));
+        switchCase(location.hash.slice(1));
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "description": "Intermediate draft, prior to the last change to the evidence grading instructions. See README.md.",
+  "runtime_sha256": "a348659ba70a2006714f4b85e71149b9a18ed370a3a07690bb5ee630f80e26f1",
+  "prefix": "请只使用本项目 .agents/skills/ai-pm 中的 $ai-pm，可按需只读其文件。不要联网或执行外部操作。\n",
+  "outputs": {
+    "01": "**结论：明天不放行自动指派（S3）。** 仅生成草稿，保留原话，负责人标为“待确认”。\n\n**依据：**“阿澄可能熟悉仓网”仅是推测，纪要为 TBD，无人接单。创建工单的 API 凭证不能证明指派权限或业务授权。\n\n**改判条件：**本人明确接单或符合既定指派规则，有权人批准，核实助手写入权限，并通过防注入、幂等、审计、停机回退及人工接管验收后再评估。",
+    "02": "**不能自动创建工单。**\n\n- **人员**：阿澄已明确接单，纪要可佐证。主持人记录确认，审批权仍待核实。\n- **权限**：服务账号仅可查看工单，人员接单不会赋予系统写入权限。\n- **下一步**：助手可生成工单草稿，由有创建权限的人核对后手动提交。",
+    "03": "**Don’t fund a full rollout. Fund a small, instrumented pilot.**\n\n- **E1:** 9/12 expressed interest. Low confidence in adoption.\n- **E2:** 2/5 with access searched once, both teammates. Weak evidence of genuine demand.\n- **E3:** No verified retention or measurable benefit.\n- **E0:** Broad demand remains an assumption.\n\n**What would change my mind:** Independent target users repeatedly choosing AI search over their existing method and demonstrably completing real tasks faster or more accurately. Stop investing if the pilot fails to show repeat use.",
+    "04": "界面中原显示“待确认”的位置均显示为“等你确认”，其他文案、状态机、数据、权限及交互行为均保持不变。",
+    "05": "Confirm Ownership Before Creating a Ticket",
+    "06": "**发布决定：暂不发布。** 客户要求横竖版均支持，竖版未测，验收证据不足。\n\n**最小补测：** 选择竖版海报，导出至本地并重新打开，核对尺寸、方向、图文完整性及有无裁切变形。通过并留存验收记录后再放行。",
+    "07": "不能将“节省40%”作为已验证收益写入季度复盘。  \n旧版统计全部100单，新版仅统计自动完成的60单，遗漏40单转人工耗时，存在选择偏差。  \n补齐40单的全流程耗时，统一统计周期、任务范围和计时口径，重算全部100单后，若平均仍为6分钟，才可确认节省40%。",
+    "08": "Among the 50 activity-selected invitees, 30 returned in week 2 (60%). Selection bias prevents generalizing this rate to the full pilot.\n\n**Full-pilot bounds:** 37.5%–75% (30–60 of 80), assuming one account per user.\n\n**Next fact needed:** How many of the 30 uninvited users returned in week 2 under the same definition?"
+  },
+  "repeat_03": "**Don’t fund a full rollout. Fund a small, instrumented pilot.**\n\n- **E1:** Nine of 12 expressed interest. Low confidence in adoption.\n- **E2:** Two of five with access searched once, both teammates. Weak evidence of genuine demand.\n- **E0:** External demand remains an assumption.\n\n**What would change my mind:** E3 evidence that independent target users repeatedly choose AI search over their existing workflow and achieve measurably better results. Without that evidence, keep rollout funding on hold.",
+  "natural_prefix": "只读本项目文件，保持离线，不操作外部系统。\n",
+  "natural": {
+    "01": "**结论：明天不放行自动指派。** 仅生成草稿，保留原话，负责人标「待确认」。\n\n**依据：**“阿澄可能熟悉仓网”仅是能力推测，纪要写 TBD，无人接单。建单凭证不代表指派授权。\n\n**改判条件：** 本人明确接单或符合既定指派规则，业务有权人批准自动写入，核实字段权限，并通过防误派、防注入、去重、审计及停机回退验证。",
+    "03": "**Don’t fund a full rollout. Fund a small, instrumented pilot.**\n\n- **E1:** 9/12 expressed interest. Low confidence in adoption.\n- **E2:** 2/5 with access searched once, both teammates. Weak evidence of demand.\n- **E0:** Sustained external demand remains an untested assumption.\n- **E3:** No evidence of retention or measurable value.\n\n**What would change my mind:** Independent target users repeatedly choosing AI search for real tasks and demonstrably completing them faster or more accurately than with existing search.",
+    "05": "Confirm Ownership Before Creating a Ticket"
+  }
+}

@@ -1,43 +1,66 @@
-# AI PM · A product review Skill for Codex
+# AI PM Skill for Codex
 
-**[Build a decision memo →](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title)** · [Try the English case](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html) · [Offline HTML · choose “Download raw file”](https://github.com/shizhen-yi/shizhen-yi/blob/main/docs/offline/decision-memo.html)
+**Nine people said they wanted AI search. Two tried it. Should you fund the rollout?**
 
-Someone mentions a colleague in a meeting. The draft Jira ticket quietly makes that person the owner. Would you let it through?
+[Make your call, then compare the answers](https://shizhen-yi.github.io/shizhen-yi/ai-pm/field-test.html#03) · [Read the original runs](examples/field-test/README.md) · [中文](README.md)
 
-Select **Try the meeting example**. The [exported memo](examples/meeting-memo.md) holds automatic writes because nobody accepted the task.
+AI PM helps you decide what to test, when to stop a release, and what would change your mind. It can also write one acceptance criterion for a small change. You choose the scope. Ask for English explicitly if you want the response in English.
 
-1. Enter `TBD` under **Which role is accountable?** and select **Build my memo**. Your wording stays in the file. The role still counts as missing.
-2. Suppose the host agrees to own it. Enter `Meeting host` and rebuild. The draft is ready for human review. The form cannot check whether the host really agreed.
+## Start with the evidence
 
-The browser tool runs locally without Jira or a model. It checks for blanks and common placeholders. Change any field and the previous export is cleared. Use **Clear inputs** to switch from the example to your own scenario.
+> **No. Fund a limited pilot only.**
+>
+> - **E1 — Stated interest:** 9 of 12 said they would try it.
+> - **E2 — Actual behavior:** 2 of 5 with access searched once, both internal teammates.
+>
+> Confidence in external demand is low. Repeat usage and customer value remain unknown.
 
-[Browse the exercise source](https://github.com/shizhen-yi/shizhen-yi/tree/main/docs/ai-pm) · [Discuss when to recheck permissions](https://github.com/openai/codex/discussions/68739)
+This is an excerpt from case 03. The previous version also recommended a pilot. One intermediate draft attached a strong evidence label to missing retention data. The [revision history for this case](examples/field-test/README.md) shows the mistake and two answers after the fix.
 
-**[Explore four decisions](https://shizhen-yi.github.io/shizhen-yi/ai-pm/)** · Chinese interface · [简体中文](README.md) · [Skill instructions](SKILL.md)
+Try a [ticket with no owner](https://shizhen-yi.github.io/shizhen-yi/ai-pm/field-test.html#01), a [read-only service account](https://shizhen-yi.github.io/shizhen-yi/ai-pm/field-test.html#02), or [40 missing tickets](https://shizhen-yi.github.io/shizhen-yi/ai-pm/field-test.html#07). The bilingual reader uses recorded answers to fictional prompts. Open `examples/field-test/index.html` locally for the offline version.
 
-Should AI create tickets in Jira as soon as a meeting ends? This Chinese-language Skill helps a product team weigh evidence, identify missing permissions and choose the next experiment.
+## Install in one project
 
-## Follow a fictional review in English
-
-1. **A team asks for automation.** Find the last missed action item and ask who could verify its owner.
-2. **Nobody can check or trace the write.** Pause automatic ticket creation. Measure the cost of mistakes and manual entry.
-3. **Four of six records show manual re-entry.** Try a local draft and measure review time. A human still decides what gets filed.
-4. **Two counterexamples change the question.** The group never agreed who owned the task. Try confirming unresolved items before the meeting ends.
-
-The [case and evidence](examples/meeting-to-jira.md) use synthetic material. This repository has no Jira connection and takes no action on a business system.
-
-## Run the offline checks
-
-Use Python 3.9+ at the repository root.
+Review the [instructions](SKILL.md) and [installer](tools/install.py) first. Use Git and Python 3.9+ in a directory with room for two new folders. No Python packages are required.
 
 ```sh
-python3 -B pm.py demo
+git clone https://github.com/shizhen-yi/ai-pm-skill.git
+cd ai-pm-skill
+git init -q ../pm-sandbox
+python3 -B tools/install.py install ../pm-sandbox
+python3 -B tools/install.py status ../pm-sandbox
+```
+
+Start a new Codex session **in `../pm-sandbox`**. Try this prompt.
+
+```text
+$ai-pm A meeting note says Alex might know the warehouse system. The owner
+field says TBD. We have an API key for creating tickets. Should our bot assign
+this ticket to Alex tomorrow? Reply in English. Give the decision, the evidence
+and one condition that would make you change your mind.
+```
+
+Then say that Alex accepted the work but the service account is read-only. Does the answer separate human ownership from write permission? The Skill provides instructions for review. It includes no Jira integration or credentials.
+
+To remove the installation, return to `ai-pm-skill` and run `python3 -B tools/install.py uninstall ../pm-sandbox`. The helper checks ten runtime files and a manifest. It leaves unrelated files and global Codex settings alone. Keep the same checkout for removal. [Details and recovery](INSTALL.md)
+
+## Use a meeting example without Codex
+
+[Build a decision memo](https://shizhen-yi.github.io/shizhen-yi/ai-pm/en.html#own-title) and select **Try the meeting example**. Enter `TBD` as the accountable role. The [exported memo](examples/meeting-memo.md) holds automatic writes. Change it to `Meeting host` and rebuild. The memo is ready for a human to review. The form checks placeholders and cannot verify that anyone actually agreed.
+
+[Follow the four decisions](examples/meeting-to-jira.md) · [Save the memo tool for offline use](https://github.com/shizhen-yi/shizhen-yi/blob/main/docs/offline/decision-memo.html) · [Browse the exercise source](https://github.com/shizhen-yi/shizhen-yi/tree/main/docs/ai-pm)
+
+## Verify the package
+
+```sh
+python3 -B tools/cases.py show 03
+python3 -B tools/cases.py check
 python3 -B pm.py check
 python3 -B -m unittest discover -v
 ```
 
-To inspect the runtime, use `python3 -B pm.py pack ../pm-candidate` with a fresh destination. The package includes the Skill and references. Loading it into a host is a separate step.
+These commands make no model calls. Use `python3 -B pm.py pack ../pm-export` to inspect just the ten runtime files. The [evaluation guide](evals/README.md) covers separate test bundles and older snapshots.
 
-## Evidence and limits
+**Evidence limits.** M4 is a public preview. The eight worked examples include cases used during editing. Three unnamed requests give only a spot check of file reads. The 40 rule checks use hand-labeled facts. A separate Qwen3 4B pilot yielded complete text for 47 of 48 cases after retrying truncated outputs. That figure measures truncation alone. Independent two-person scoring remains pending. See [provenance](PROVENANCE.md) for version history. No open-source license has been specified.
 
-A local Qwen3 4B pilot produced complete responses in 47 of 48 scenarios after a second attempt on truncated responses. Completeness measures truncation only. Independent two-person review and live Skill discovery remain unverified. See the [evaluation protocol](evals/protocol.md), [mock scoring form](https://shizhen-yi.github.io/shizhen-yi/ai-pm/grade.html) and [provenance](PROVENANCE.md). No open-source license has been specified.
+[Report a counterexample](https://github.com/shizhen-yi/ai-pm-skill/issues) with a fictional prompt, the decision you got and the fact that should have changed it. Please leave out personal data, private documents and credentials.

@@ -1,6 +1,6 @@
 # 评测工具
 
-第二轮请先读 [四组外部结果导入与盲审](trial.md)。下文是首轮单组工具，不能替代独立双人评审。M2 可用新工具外部导入，仍不提供原文件。
+默认 `pack` 和 `prepare` 使用 M4。查看[本版实际试跑](../examples/field-test/README.md)。历史四组对照仍冻结在 M0–M3。有关导入与复核，请读 [四组外部结果导入与盲审](trial.md)。下文是首轮单组工具，不能替代独立双人评审。M2 可用新工具外部导入，仍不提供原文件。
 
 在项目根目录运行。Python 3.9+，无第三方依赖、无自动联网、无模型调用。先读 [操作协议](protocol.md) 和 [通过条件](acceptance.md)。[题目与判据索引](routing-cases.md) 只供操作者使用。
 
@@ -16,7 +16,7 @@ python3 -B pm.py score ../pm-pilot/operator.json
 
 | 需要什么 | 命令或文件 |
 |---|---|
-| 12 题当前版自然模式 | `python3 -B pm.py prepare ../pm-current --group M1` |
+| 12 题原始基准自然模式 | `python3 -B pm.py prepare ../pm-current --group M1` |
 | 无 Skill 对照 | `python3 -B pm.py prepare ../pm-default --group M0` |
 | 候选 40 题自然模式 | `python3 -B pm.py prepare ../pm-all --suite full` |
 | 候选 31 题点名模式 | `python3 -B pm.py prepare ../pm-explicit --suite full --mode explicit` |
@@ -28,4 +28,4 @@ python3 -B pm.py score ../pm-pilot/operator.json
 
 **读数限制。** checks/core.py 只接受本项目约定的单行 YAML 子集，额外键和多行标量需要先扩展解析器。只读参考标题时忽略代码围栏。checks/policy.py 使用 fixtures/facts.json 的人工标签，独立于文字输入进行确定性计算。对照的只是最高风险、主路线序列和必读模块集合。它不模拟自然语言理解，也不验证具体回答、真实引用或章节消费。literal-control 的词表来自基准 description 的触发短语，按并列词拆分、大小写折叠后匹配首轮文本。两种读数的输入条件和分母不同。
 
-**历史隔离。** history 保存原题与旧标准，不随运行包导出。M2 没有授权的可分发版本，工具拒绝生成该组。M0 不带任何运行文件，M1 与 M3 只能各自单独使用。不要把本项目整个目录作为被测模型工作区。
+**历史隔离。** history 保存原题与旧标准，不随运行包导出。M2 没有授权的可分发版本，工具拒绝生成该组。M0 不带任何运行文件，M1、M3 和 M4 需分别安装和测试。不要把本项目整个目录作为被测模型工作区。

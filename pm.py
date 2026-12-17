@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 from evals.checks.core import E, P0, NEG, IDS, PILOT, REF, SHA, get_case, check, data, need
-from evals.checks.blind import pack, prepare, score, runtime_id
+from evals.checks.blind import CURRENT, pack, prepare, score, runtime_id
 from evals.checks.policy import simulation, literal, decide
 from evals.checks import trial
 
@@ -20,12 +20,14 @@ def report():
     need(len(m)==48 and {(r['group'],r['id']) for r in m}==
          {(g,i) for g in ['M0','M1','M2','M3'] for i in PILOT},'小测矩阵缺失')
     need(all(r['status']=='NOT_RUN' and r['output'] is None and r['trace'] is None for r in m),'未测快照有误')
-    return dict(baseline=SHA,baseline_files=14,candidate_sha256=runtime_id('M3'),
+    return dict(baseline=SHA,baseline_files=14,candidate_group=CURRENT,candidate_sha256=runtime_id(CURRENT),
                 refs=len(REF),sections=sum(map(len,heads.values())),
                 inputs=len(IDS),positive=len(IDS)-len(NEG),negative=len(NEG),p0=len(P0),
                 literal_agreement=sum(r['agrees'] for r in control),literal_n=len(control),
                 rules_agreement=len(sim),rules_n=len(sim),pilot_rules=simulation(True),
-                real_model_runs=0,real_model_status='NOT_RUN')
+                real_model_runs=0,real_model_status='NOT_RUN',real_model_scope='original frozen pilot only',
+                historical_matrix={'groups':['M0','M1','M2','M3'],'total':48,'runs':0,'status':'NOT_RUN'},
+                field_examples='examples/field-test/runs.json')
 
 def demo():
     print('AI PM  /  合成推演 · 无模型、无真实写入\n')
@@ -44,10 +46,10 @@ def main():
     cmd.add_parser('demo',help='六个合成场景的规则推演')
     p=cmd.add_parser('pack',help='导出运行文件到新的项目外目录')
     p.add_argument('out')
-    p.add_argument('--group',choices=['M1','M3'],default='M3')
+    p.add_argument('--group',choices=['M1','M3',CURRENT],default=CURRENT)
     b=cmd.add_parser('prepare',help='导出独立随机盲题和单独的评审记录')
     b.add_argument('out')
-    b.add_argument('--group',choices=['M0','M1','M3'],default='M3')
+    b.add_argument('--group',choices=['M0','M1','M3',CURRENT],default=CURRENT)
     b.add_argument('--mode',choices=['natural','explicit'],default='natural')
     b.add_argument('--suite',choices=['pilot','full'],default='pilot')
     s=cmd.add_parser('score',help='汇总已人工填写的记录。缺测时返回 2')
@@ -64,8 +66,8 @@ def main():
         else:
             print('PASS · 基线 14/14 · 8 份参考 · 40 题 / 31 正 / 9 反 / 21 P0')
             print('离线标注事实与规则一致 40/40 · 关键词对照 %s/12'%r['literal_agreement'])
-            print('首轮固定记录 NOT_RUN · 0/48。外部批次另用 trial report 查询。')
-            print('候选运行文件 SHA-256',r['candidate_sha256'])
+            print('历史四组固定记录 NOT_RUN · 0/48。新试跑见 examples/field-test/README.md。')
+            print(CURRENT,'候选运行文件 SHA-256',r['candidate_sha256'])
     if args.cmd=='demo':
         check()
         demo()

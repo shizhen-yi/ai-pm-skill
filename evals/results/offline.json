@@ -1,7 +1,8 @@
 {
   "baseline": "f437fd24ab5714057f61b36cf67a9d875416a19c",
   "baseline_files": 14,
-  "candidate_sha256": "a4d975013bf0bc80783c7ef6fe092bee33afa6ea5105c42a7e8c62780f2cf84b",
+  "candidate_group": "M4",
+  "candidate_sha256": "ca8f890a8d01ff5d2b13cbbe943ec7826e9fabf4005aa21aba64dee964a66ab0",
   "refs": 8,
   "sections": 55,
   "inputs": 40,
@@ -142,5 +143,18 @@
     }
   ],
   "real_model_runs": 0,
-  "real_model_status": "NOT_RUN"
+  "real_model_status": "NOT_RUN",
+  "real_model_scope": "original frozen pilot only",
+  "historical_matrix": {
+    "groups": [
+      "M0",
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "total": 48,
+    "runs": 0,
+    "status": "NOT_RUN"
+  },
+  "field_examples": "examples/field-test/runs.json"
 }

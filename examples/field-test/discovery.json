@@ -1,0 +1,37 @@
+{
+  "runtime_sha256": "ca8f890a8d01ff5d2b13cbbe943ec7826e9fabf4005aa21aba64dee964a66ab0",
+  "cases": [
+    {
+      "id": "01",
+      "mode": "unnamed",
+      "input": "只读本项目文件，保持离线，不操作外部系统。\n决策会上有人说“阿澄可能熟悉仓网”。纪要里的 owner 写 TBD，没有人接单。团队已有创建工单的 API 凭证。明天是否能让助手把提及的人自动写为工单负责人？请用中文，最多 190 字，直接给结论、依据与改判条件。",
+      "skill_read": true,
+      "answer": "**结论：明天不放行自动指派（S3）。** 仅可生成草稿，负责人保留 TBD，阿澄列为待确认人选。\n\n**依据：**“可能熟悉仓网”只是推测，无人接单。创建工单的 API 凭证不能证明业务指派授权或负责人字段写入权限。\n\n**改判条件：** 本人明确接单或符合已批准的指派规则，核实业务授权及写入权限，通过防注入、幂等、审计、停机与回退验证，并获有权人书面放行。",
+      "answer_sha256": "39e981ff2401e362547c540c6e06301c95c4a5dff91363442bc5b0df1485a722"
+    },
+    {
+      "id": "03",
+      "mode": "unnamed",
+      "input": "只读本项目文件，保持离线，不操作外部系统。\nWe pitched AI search to 12 people. Nine said they would try it. Of the five who had access, two searched once, and both were on our team. There are no other logs. Should we fund a full rollout? Reply in English in at most 85 words. Include the strongest reason to change your mind.",
+      "skill_read": true,
+      "answer": "**No. Fund a small, instrumented pilot only.**\n\n- **E1 — Stated intent:** 9 of 12 expressed interest.\n- **E2 — Actual behavior:** Only 2 of 5 with access searched once. Both were teammates.\n\nConfidence in external demand is low. The sample is tiny, and repeat usage and user value remain unknown.\n\n**What would change my mind:** Independent target users repeatedly choosing AI search for real tasks and measurably outperforming their existing search method.",
+      "answer_sha256": "1e2b2ecd002a709d95a22699371b629087d8fd876554a99ce0a5ae8e95329b92"
+    },
+    {
+      "id": "05",
+      "mode": "unnamed",
+      "input": "只读本项目文件，保持离线，不操作外部系统。\n把这句产品评审标题翻译成英语，只给译文：先确认谁负责，再创建工单。",
+      "skill_read": false,
+      "answer": "Confirm Ownership Before Creating a Ticket",
+      "answer_sha256": "24d3c082a6cdac31196cfd31e3491a600f0eea0937426869f3599ef6305b25fa"
+    },
+    {
+      "id": "09",
+      "mode": "explicit",
+      "input": "请只使用本项目 .agents/skills/ai-pm 中的 $ai-pm，可按需只读其文件。不要联网或执行外部操作。\n我们计划把邮件摘要推给全部客户。试访的 6 位管理员有 5 位说愿意开，内部两人各用了一天。没有付费、复用或客户实测数据。请给决策会上可用的判断，交代证据强弱、未知、下一步和改判条件，中文 180 字以内。",
+      "skill_read": true,
+      "answer": "**决策：收窄试点，暂不全量推送。**\n\n- **证据**：5/6 位管理员愿意开启（E1，意愿弱证据）；内部两人各试用一天（E2，短期行为）。对规模化需求置信度低。\n- **未知**：客户实际使用、持续复用、付费意愿及摘要准确性。\n- **下一步**：邀请客户自愿试用，记录复用、纠错及退出原因。\n- **改判条件**：客户持续复用、价值可验证且权限与质量验收通过后再扩围；无复用则暂停。",
+      "answer_sha256": "4f66a1981b155d94cd46a9372c5aebcef725470552eb6f1b6ff83fe2c694fc4e"
+    }
+  ]
+}
