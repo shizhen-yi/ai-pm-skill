@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 from evals.checks.core import E, P0, NEG, IDS, PILOT, REF, SHA, get_case, check, data, need
-from evals.checks.blind import CURRENT, pack, prepare, score, runtime_id
+from evals.checks.blind import AVAILABLE, CURRENT, pack, prepare, score, runtime_id
 from evals.checks.policy import simulation, literal, decide
 from evals.checks import trial
 
@@ -46,10 +46,10 @@ def main():
     cmd.add_parser('demo',help='六个合成场景的规则推演')
     p=cmd.add_parser('pack',help='导出运行文件到新的项目外目录')
     p.add_argument('out')
-    p.add_argument('--group',choices=['M1','M3',CURRENT],default=CURRENT)
+    p.add_argument('--group',choices=['M1','M3',*AVAILABLE],default=CURRENT)
     b=cmd.add_parser('prepare',help='导出独立随机盲题和单独的评审记录')
     b.add_argument('out')
-    b.add_argument('--group',choices=['M0','M1','M3',CURRENT],default=CURRENT)
+    b.add_argument('--group',choices=['M0','M1','M3',*AVAILABLE],default=CURRENT)
     b.add_argument('--mode',choices=['natural','explicit'],default='natural')
     b.add_argument('--suite',choices=['pilot','full'],default='pilot')
     s=cmd.add_parser('score',help='汇总已人工填写的记录。缺测时返回 2')

@@ -1,5 +1,6 @@
 # 来源、版本与回退
 
+- [三组研究](evals/triad/README.md)保留 [M4 对照版本](https://github.com/shizhen-yi/ai-pm-skill/commit/7dd4f99b555898ce1511efd56a45b3e42622fef9)的十个运行文件。M5 修改入口的目标反推、事故补救和授权复核。M5.1 在主测揭盲后精简入口。两个实验版均复用 M4 的八份参考和界面配置，入口与校验清单分别归档于 `evals/history/m5`、`evals/history/m5.1`，默认不加载。题面均为合成，作答和评分来自模型。两项比较的原始评语、分歧和负结果均保留。
 - 当前公开预览为 M4。上一版 M3 的候选标识 `0.1.0-rc.1-local`，用于标识受测运行文件，仓库快照标签单独管理。
 - 基于 [公开项目的一次固定提交](https://github.com/shizhen-yi/ai-pm-skill/commit/f437fd24ab5714057f61b36cf67a9d875416a19c)。[基准清单](evals/history/f437fd24/manifest.json) 记录提交、树、14 个相对路径、Git blob 和 SHA-256。本地材料均来自该提交的 Git 对象，基准文件统一附加 .txt 后缀以防宿主二次发现。校验器从原始字节重建 blob 与目录树。未导入其他本地变体、账号、会话或私有记录。
 - 修改入口、界面提示和七份配套参考。保留 language.md。明确意图排除、S0、授权边界、风险升级、切换条件、跨路线交付节、证据绑定和原范围阻断。未变更宿主隐式启用策略。

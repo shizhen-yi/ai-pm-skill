@@ -1,0 +1,15 @@
+{
+  "version": "M5",
+  "files": {
+    "SKILL.md": "f5e8f9c1555792703921cfc247646c262ccdc404cfbfaae96ec04154222b5d91",
+    "agents/openai.yaml": "81f4a96f14699dc0ffb19824e34f6590b655bb09bffd8eede64fc3a9981a4690",
+    "references/product-decision.md": "e9183b4e7c5638452ae1339ea93ea5eedc28a40a296251af6d1032d800b70680",
+    "references/requirements-prd.md": "8eb165b2371cd77e902c12760bf34ffc09723da461802748b4adcb3ab431f1bc",
+    "references/delivery-checklist.md": "4d8f2c8b571f96846eb0c741f928265895aa5e547c4859bdc4e576fd5f6f3017",
+    "references/ai-production-readiness.md": "9acbb5922fb9ecc5c5307a9c77a552277f137833c8877378cf0720a7cc60288a",
+    "references/validation.md": "930ba05d2fdbe83a59ea0d49f1ce9375a92e9e15cc1ca83d17db22b58f19a80b",
+    "references/templates.md": "a5e926b832371da663935d36b7a28576e1358e3886b764cc4e793ec9685535da",
+    "references/review-formats.md": "ada0cf2c0cfe73e69129b0477a142f5d8868d838310dba2130ffd9851f8b1f68",
+    "references/language.md": "0e21fde83b054940cf41f926322155ec95005b6de235d55beecb77e981315fbb"
+  }
+}

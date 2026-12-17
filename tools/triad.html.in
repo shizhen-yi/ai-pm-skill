@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>AI PM · Plain / M4 / M5</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #192e34;
+        --teal: #12585b;
+        --muted: #4f6165;
+        --rust: #963f27;
+        --line: #cbd1ca;
+        --paper: #f7f6f0;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.58 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1240px;
+        margin: auto;
+        padding: 25px 4.5% 50px;
+      }
+      nav,
+      .flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      nav {
+        border-bottom: 2px solid;
+        padding-bottom: 13px;
+        font-size: 14px;
+      }
+      nav b,
+      .kicker,
+      .label,
+      small {
+        font:
+          600 12px/1.6 ui-monospace,
+          monospace;
+        letter-spacing: 0.05em;
+      }
+      nav b {
+        margin-right: auto;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Songti SC", serif;
+        line-height: 1.23;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(34px, 4.5vw, 58px);
+        letter-spacing: -0.025em;
+        margin: 31px 0 12px;
+      }
+      h2 {
+        font-size: clamp(23px, 3vw, 32px);
+      }
+      h3 {
+        font-size: 22px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      a,
+      summary {
+        color: var(--teal);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      button,
+      select {
+        border: 1px solid #a6b5ae;
+        color: var(--teal);
+        font:
+          500 15px system-ui,
+          sans-serif;
+        padding: 10px 13px;
+        background: transparent;
+        max-width: 100%;
+        border-radius: 3px;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button:hover,
+      button[aria-pressed="true"] {
+        border-color: var(--teal);
+        background: #e0ebe4;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--rust);
+        outline-offset: 3px;
+      }
+      #intro {
+        max-width: 860px;
+        font-size: 17px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      #metrics {
+        margin: 26px 0 12px;
+      }
+      .score {
+        border-top: 2px solid;
+        padding-top: 12px;
+      }
+      .score > strong {
+        font:
+          600 clamp(30px, 3.7vw, 46px) / 1.3 Georgia,
+          serif;
+        display: block;
+      }
+      .score strong span {
+        font:
+          500 16px/1 system-ui,
+          sans-serif;
+      }
+      .score:nth-child(2) {
+        color: var(--teal);
+      }
+      .score:nth-child(3) {
+        color: var(--rust);
+      }
+      .score .rail {
+        height: 5px;
+        background: #e2e4dc;
+        margin: 8px 0;
+      }
+      .rail div {
+        height: 5px;
+        background: currentColor;
+      }
+      .label {
+        font-size: 14px;
+      }
+      .muted,
+      footer {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      #takeaway {
+        max-width: 920px;
+        margin: 18px 0 12px;
+      }
+      #table-wrap {
+        margin-top: 15px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        padding: 8px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      td button {
+        border: 0;
+        text-decoration: underline;
+        text-align: left;
+        text-underline-offset: 3px;
+        padding: 3px;
+      }
+      section {
+        margin-top: 26px;
+        padding-top: 22px;
+        border-top: 2px solid;
+        scroll-margin-top: 6px;
+      }
+      .controls {
+        margin: 18px 0;
+      }
+      .tabs {
+        display: flex;
+        gap: 5px;
+      }
+      #question {
+        border-left: 3px solid var(--rust);
+        padding: 1px 0 1px 16px;
+        margin: 16px 0 22px;
+        max-width: 990px;
+        font:
+          19px/1.65 Georgia,
+          "Songti SC",
+          serif;
+      }
+      article {
+        border: 1px solid var(--line);
+        background: #fffef9;
+        padding: 16px 18px;
+        min-width: 0;
+      }
+      .raw {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        margin: 16px 0 3px;
+      }
+      article aside {
+        font-size: 14px;
+        border-top: 1px solid var(--line);
+        margin-top: 16px;
+        padding-top: 10px;
+      }
+      mark {
+        background: #e0ebe4;
+        padding: 2px 6px;
+        font: 600 14px monospace;
+        color: #14494a;
+        letter-spacing: 0.12em;
+      }
+      #checklist {
+        background: #edeee7;
+        padding: 16px 20px;
+        margin-top: 15px;
+      }
+      ol {
+        margin: 8px 0 0;
+        padding-left: 23px;
+      }
+      #reveal {
+        background: var(--teal);
+        color: white;
+        border-color: var(--teal);
+      }
+      #reveal:hover {
+        background: #0c393d;
+      }
+      footer {
+        margin-top: 30px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+      #again {
+        margin-top: 16px;
+      }
+      #again summary {
+        margin: 12px 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 840px) {
+        #answers {
+          grid-template-columns: 1fr;
+        }
+        .grid {
+          gap: 11px;
+        }
+        .score .muted {
+          font-size: 13px;
+        }
+        .score strong span {
+          font-size: 13px;
+        }
+        article {
+          padding: 14px;
+        }
+        #question {
+          font-size: 17px;
+        }
+        #intro {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 620px) {
+        main {
+          padding: 14px 5% 36px;
+        }
+        nav b {
+          font-size: 11px;
+        }
+        nav {
+          gap: 9px;
+          font-size: 13px;
+        }
+        .label {
+          font-size: 12px;
+        }
+        .score > strong {
+          font-size: 26px;
+        }
+        .score > strong span {
+          display: block;
+          margin-top: 2px;
+          font-size: 12px;
+        }
+        .score .muted {
+          font-size: 12px;
+        }
+        button,
+        select {
+          padding: 9px;
+          font-size: 14px;
+        }
+        select {
+          width: 100%;
+        }
+        #metrics {
+          margin-top: 16px;
+        }
+        th,
+        td,
+        td button {
+          font-size: 13px;
+        }
+        #summary {
+          font-size: 14px;
+        }
+        .score {
+          padding-top: 6px;
+        }
+      }
+      #retest {
+        margin-top: 18px;
+        padding: 13px 16px;
+        background: #e5efea;
+      }
+      #retest .raw {
+        margin: 12px 0;
+      }
+      #brief { scroll-margin-top: 20px }
+      #brief .raw { border-left: 2px solid var(--teal); padding-left: 14px }
+      #brief-list details,
+      #again details {
+        border-bottom: 1px solid var(--line);
+      }
+      #again p {
+        margin: 8px 0 17px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <b>AI PM　/　FIELD NOTES　03</b
+        ><a id="data" href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/evals/triad"></a
+        ><button id="lang"></button>
+      </nav>
+      <h1 id="title"></h1>
+      <p id="intro"></p>
+      <div class="grid" id="metrics"></div>
+      <p id="takeaway"></p>
+      <details id="table-wrap">
+        <summary id="summary"></summary>
+        <table>
+          <thead id="cols"></thead>
+          <tbody id="scores"></tbody>
+        </table>
+      </details>
+      <p><a id="jump" href="#brief"></a></p>
+      <section id="case">
+        <h2 id="compare"></h2>
+        <div class="flex controls">
+          <select aria-label="题目 / Question" id="select"></select>
+          <div class="tabs" id="round"></div>
+        </div>
+        <p id="question"></p>
+        <div id="answers" class="grid"></div>
+        <div class="flex controls">
+          <button id="reveal" aria-expanded="false"></button><button id="next"></button>
+        </div>
+        <div id="checklist" hidden></div>
+        <details id="retest" hidden>
+          <summary id="retest-title"></summary>
+          <p id="change" class="muted"></p>
+          <p id="new-text" class="raw"></p>
+        </details>
+      </section>
+      <section>
+        <h2 id="retry"></h2>
+        <p id="separate" class="muted"></p>
+        <div id="again"></div>
+      </section>
+      <section id="brief">
+        <h2 id="short-title"></h2>
+        <p id="short-score"></p>
+        <p id="short-caution" class="muted"></p>
+        <div id="brief-list"></div>
+      </section>
+      <footer>
+        <p id="notes"></p>
+        <a id="method" href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/evals/triad"></a>
+      </footer>
+    </main>
+    <script id="payload" type="application/json">
+      __TRIAD_DATA__
+    </script>
+    <script>
+      (() => {
+        const get = (id) => document.getElementById(id);
+        const { tasks, rows, extra, totals, diagnostics, prior, brief } = JSON.parse(
+          get("payload").textContent,
+        );
+        let zh = navigator.language.startsWith("zh"),
+          round = 1,
+          revealed = false;
+        let id = tasks.find((q) => q.id === location.hash.slice(1))?.id || (zh ? "01" : "04");
+        const L = (cn, en) => (zh ? cn : en);
+        const label = (q) => q.id + " · " + L(q.title, q.en);
+        const arm = (k) => (k === "plain" ? L("普通组", "Plain") : k);
+        function set(k, t) {
+          get(k).textContent = t;
+        }
+        function node(tag, text, cls = "") {
+          const e = document.createElement(tag);
+          e.textContent = text;
+          e.className = cls;
+          return e;
+        }
+        function button(title, run) {
+          const b = node("button", title);
+          b.onclick = run;
+          return b;
+        }
+        function choose(code) {
+          id = code;
+          round = 1;
+          revealed = false;
+          render();
+          try {
+            history.replaceState(null, "", "#" + id);
+          } catch {}
+        }
+        function frame() {
+          document.documentElement.lang = L("zh-CN", "en");
+          set("lang", L("English", "中文"));
+          set("data", L("原始数据 ↗", "Data ↗"));
+          set("title", L("同一道题，三种回答", "One task, three answers"));
+          set(
+            "intro",
+            L(
+              "同一模型直接作答，或使用 AI PM 的 M4、M5 版。12 道新题，每组各答两次。两名 AI 评审看不到组别，按预先固定的五条标准独立打分。",
+              "One model answered 12 new prompts twice per condition, directly or with AI PM M4 or M5. Two AI judges independently checked five predefined criteria without seeing the labels.",
+            ),
+          );
+          const metrics = get("metrics");
+          metrics.replaceChildren();
+          for (const k of ["plain", "M4", "M5"]) {
+            const a = totals.arms[k],
+              d = node("div", "", "score"),
+              n = node("strong", String(a.points)),
+              rail = node("div", "", "rail"),
+              fill = node("div", "");
+            fill.style.width = (100 * a.points) / a.maximum + "%";
+            rail.append(fill);
+            n.append(node("span", " / " + a.maximum));
+            d.append(
+              node("div", arm(k), "label"),
+              n,
+              rail,
+              node(
+                "div",
+                L("限长达标 " + a.within_limit + "/24", "Within limit " + a.within_limit + "/24"),
+                "muted",
+              ),
+              node("div", L("耗时中位数 ", "Median ") + a.median_seconds + "s", "muted"),
+            );
+            metrics.append(d);
+          }
+          const comp = (k) => {
+            const v = totals.versus[k];
+            return L(
+              "对" + arm(k) + " " + v.wins + " 胜 " + v.ties + " 平 " + v.losses + " 负",
+              "vs " + arm(k) + " " + v.wins + " W / " + v.ties + " T / " + v.losses + " L",
+            );
+          };
+          set(
+            "takeaway",
+            L("按题均分比较，M5 ", "By question, M5 ") +
+              comp("plain") +
+              L("。对照旧版，M5 ", " · M5 ") +
+              comp("M4") +
+              L("。", "."),
+          );
+          set("summary", L("查看各题均分 · 满分 5 分", "See all question means · out of 5"));
+          const head = node("tr", "");
+          for (const text of [L("题目", "Task"), arm("plain"), "M4", "M5"])
+            head.append(node("th", text));
+          get("cols").replaceChildren(head);
+          get("scores").replaceChildren();
+          get("select").replaceChildren();
+          for (const q of tasks) {
+            get("select").append(new Option(label(q), q.id));
+            const tr = node("tr", ""),
+              name = node("td", "");
+            name.append(
+              button(label(q), () => {
+                choose(q.id);
+                get("case").scrollIntoView();
+              }),
+            );
+            tr.append(name);
+            for (const k of ["plain", "M4", "M5"]) tr.append(node("td", totals.questions[q.id][k]));
+            get("scores").append(tr);
+          }
+          set("compare", L("先选你愿意交给团队的那一份", "Which would you give your team?"));
+          set("jump", L("另看 M5.1 在六道新题上的表现 ↓", "Separate M5.1 test on six new tasks ↓"));
+          set("short-title", L("短任务补测 · M5.1", "Six fresh tasks · M5.1"));
+          const parts = Object.entries(brief.totals.arms).map(([k, r]) =>
+            arm(k) + "　" + r.points + " / " + r.maximum + "　" +
+            L("限长达标 ", "Within limit ") + r.within_limit + " / 12"
+          );
+          set("short-score", parts.join("　·　"));
+          set("short-caution", L(
+            "两胜、两平、两负。去掉第 04 题，领先就会反转。这批题单独匿名评审，得分与上方主测分开。展开可看原答和逐项评分。",
+            "Two wins, two ties and two losses. Omitting task 04 reverses the lead. This separate blind test has its own scores. Expand a task for responses and marks."
+          ));
+          const names = ["Double bookings", "Scheduled exports", "Warehouse capacity",
+                         "Missing order", "Image rejections", "Export shortcut"];
+          const list = get("brief-list");
+          list.replaceChildren();
+          brief.tasks.forEach((q, i) => {
+            const detail = node("details", "");
+            const rubric = node("ol", "");
+            for (const c of q.criteria) rubric.append(node("li", c));
+            detail.append(node("summary", q.id + " · " + L(q.title, names[i])),
+                          node("p", q.prompt), rubric);
+            for (const r of brief.rows.filter((x) => x.id === q.id)) {
+              detail.append(node("b", arm(r.arm) + " · " + L("第 " + r.attempt + " 次", "Run " + r.attempt) +
+                                 "　" + r.value + " / 5"), node("p", r.text, "raw"));
+              for (const [key, score] of Object.entries(r.scores)) {
+                const line = node("p", key + " ", "muted");
+                line.append(node("mark", score.bits), " " + score.note);
+                detail.append(line);
+              }
+            }
+            list.append(detail);
+          });
+          set("retry", L("旧题回归 · 不计分", "Previously seen tasks · unscored"));
+          set(
+            "separate",
+            L(
+              "以下三题用于改稿，M5 与揭盲后修订的 M5.1 各答两次。两版都不计入本次盲测分数。",
+              "These tasks informed the revision. M5 and the later M5.1 revision each answered twice. All reruns are unscored.",
+            ),
+          );
+          get("again").replaceChildren();
+          for (const [i, title] of [
+            ["14", L("跨日重发", "Midnight retry")],
+            ["16", L("权限撤回", "Revoking access")],
+            ["17", L("预算临界值", "Budget threshold")],
+          ]) {
+            const detail = node("details", "");
+            detail.append(node("summary", i + " · " + title));
+            detail.append(node("p", prior.find((q) => q.id === i).prompt, "muted"));
+            for (const r of extra.filter((x) => x.id === i)) {
+              detail.append(
+                node("b", "M5 · " + L("第 " + r.attempt + " 次", "Run " + r.attempt)),
+                node("p", r.text, "raw"),
+              );
+            }
+            detail.append(
+              ...diagnostics
+                .filter((r) => r.id === i)
+                .flatMap((r) => [
+                  node("b", retestLabel(r) + " · " + r.attempt),
+                  node("p", r.text, "raw"),
+                ]),
+            );
+            detail.append(
+              Object.assign(node("a", L("上轮原题 ↗", "Earlier question ↗")), {
+                href: "https://shizhen-yi.github.io/shizhen-yi/ai-pm/paired.html#" + i,
+              }),
+            );
+            get("again").append(detail);
+          }
+          set(
+            "notes",
+            L(
+              "评审在 " +
+                totals.checks +
+                " 项判断中有 " +
+                totals.agreed +
+                " 项一致。每项取两位评审均分，时间和篇幅单列。合成任务、单一模型、AI 评分，文风仍可能提示组别。离线可用，无模型调用。",
+              "Reviewers agreed on " +
+                totals.agreed +
+                " of " +
+                totals.checks +
+                " checks. Ratings are averaged. Time and length are reported separately. One model, synthetic tasks and AI judges limit generalization. Style can reveal the condition. Original texts are preserved. English prompts are 04, 08 and 11.",
+            ),
+          );
+          set(
+            "method",
+            L("查看提问、判据、记录与复算命令 ↗", "Read the method and reproduce the scores ↗"),
+          );
+        }
+        function retestLabel(r) {
+          const task = tasks.concat(prior).find((q) => q.id === r.id);
+          return (
+            L("M5.1 修订后复测 · 不计分", "M5.1 retest · unscored") +
+            " · " +
+            r.length +
+            " / " +
+            task.limit +
+            L(task.unit === "words" ? " 词" : " 字符", task.unit === "words" ? " words" : " chars")
+          );
+        }
+        function render() {
+          const q = tasks.find((q) => q.id === id);
+          get("select").value = id;
+          set("question", q.prompt);
+          get("round").replaceChildren(
+            ...[1, 2].map((n) => {
+              const b = button(L("第 " + n + " 次", "Run " + n), () => {
+                round = n;
+                revealed = false;
+                render();
+              });
+              b.setAttribute("aria-pressed", String(n === round));
+              return b;
+            }),
+          );
+          const host = get("answers");
+          host.replaceChildren();
+          rows
+            .filter((r) => r.id === id && r.attempt === round)
+            .forEach((r, i) => {
+              const card = node("article", ""),
+                line = node("div", "", "flex");
+              line.append(node("h3", "ABC"[i] + (revealed ? " · " + arm(r.arm) : "")));
+              if (revealed) line.append(node("b", r.value + " / 5"));
+              card.append(line, node("p", r.text, "raw"));
+              if (revealed) {
+                const a = node("aside", "");
+                a.append(
+                  node(
+                    "span",
+                    r.length +
+                      " / " +
+                      q.limit +
+                      L(q.unit === "words" ? " 词" : " 字符", q.unit === "words" ? " words" : " chars") +
+                      " · " +
+                      r.seconds +
+                      "s",
+                    "muted",
+                  ),
+                );
+                for (const [key, s] of Object.entries(r.scores)) {
+                  const note = node("p", L("评审 ", "Judge ") + key + " ");
+                  note.append(node("mark", s.bits), " " + s.note);
+                  a.append(note);
+                }
+                card.append(a);
+              }
+              host.append(card);
+            });
+          set(
+            "reveal",
+            revealed ? L("隐藏评分", "Hide scores") : L("揭晓版本与评分", "Reveal labels and scores"),
+          );
+          get("reveal").setAttribute("aria-expanded", String(revealed));
+          set("next", L("下一题 →", "Next →"));
+          const ol = node("ol", "");
+          for (const c of q.criteria) ol.append(node("li", c));
+          get("retest").hidden = !revealed;
+          get("retest").open = false;
+          const retest = diagnostics.find((r) => r.id === id && r.attempt === round);
+          set("retest-title", retestLabel(retest));
+          set(
+            "change",
+            L(
+              "M5.1 在揭盲之后修订。此处只供检查，未做独立盲评。",
+              "M5.1 was revised after the scores were known. These answers were not independently graded.",
+            ),
+          );
+          set("new-text", retest.text);
+          get("checklist").hidden = !revealed;
+          get("checklist").replaceChildren(
+            node("b", L("判分顺序 · 1 满足，0 未满足", "Rubric order · 1 met, 0 missed")),
+            ol,
+          );
+        }
+        get("select").onchange = (e) => choose(e.target.value);
+        get("next").onclick = () => {
+          choose(tasks[Number(id) % tasks.length].id);
+          get("case").scrollIntoView();
+        };
+        get("reveal").onclick = () => {
+          revealed = !revealed;
+          render();
+        };
+        get("lang").onclick = () => {
+          zh = !zh;
+          frame();
+          render();
+        };
+        frame();
+        render();
+      })();
+    </script>
+  </body>
+</html>

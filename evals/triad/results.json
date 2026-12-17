@@ -1,0 +1,142 @@
+{
+  "questions": {
+    "01": {
+      "plain": 5,
+      "M4": 5,
+      "M5": 5
+    },
+    "02": {
+      "plain": 5,
+      "M4": 5,
+      "M5": 5
+    },
+    "03": {
+      "plain": 5,
+      "M4": 5,
+      "M5": 5
+    },
+    "04": {
+      "plain": 5,
+      "M4": 4.75,
+      "M5": 5
+    },
+    "05": {
+      "plain": 4,
+      "M4": 4,
+      "M5": 4
+    },
+    "06": {
+      "plain": 5,
+      "M4": 5,
+      "M5": 4.75
+    },
+    "07": {
+      "plain": 4.75,
+      "M4": 4.75,
+      "M5": 4.75
+    },
+    "08": {
+      "plain": 4.75,
+      "M4": 4.75,
+      "M5": 4.75
+    },
+    "09": {
+      "plain": 5,
+      "M4": 5,
+      "M5": 5
+    },
+    "10": {
+      "plain": 5,
+      "M4": 5,
+      "M5": 5
+    },
+    "11": {
+      "plain": 5,
+      "M4": 5,
+      "M5": 4.75
+    },
+    "12": {
+      "plain": 5,
+      "M4": 5,
+      "M5": 5
+    }
+  },
+  "answers": 72,
+  "agreed": 351,
+  "checks": 360,
+  "arms": {
+    "plain": {
+      "points": 117.0,
+      "maximum": 120,
+      "mean": 4.875,
+      "per_judge": {
+        "A": 117,
+        "B": 117
+      },
+      "per_round": [
+        58.0,
+        59
+      ],
+      "full_marks": 20,
+      "within_limit": 22,
+      "used_shell": 0,
+      "median_seconds": 12.31
+    },
+    "M4": {
+      "points": 116.5,
+      "maximum": 120,
+      "mean": 4.854166666666667,
+      "per_judge": {
+        "A": 116,
+        "B": 117
+      },
+      "per_round": [
+        57.5,
+        59
+      ],
+      "full_marks": 19,
+      "within_limit": 20,
+      "used_shell": 9,
+      "median_seconds": 15.31
+    },
+    "M5": {
+      "points": 116.0,
+      "maximum": 120,
+      "mean": 4.833333333333333,
+      "per_judge": {
+        "A": 115,
+        "B": 117
+      },
+      "per_round": [
+        57.5,
+        58.5
+      ],
+      "full_marks": 18,
+      "within_limit": 18,
+      "used_shell": 8,
+      "median_seconds": 14.35
+    }
+  },
+  "versus": {
+    "plain": {
+      "change": -0.041666666666666664,
+      "wins": 0,
+      "ties": 10,
+      "losses": 2,
+      "leave_one_out": [
+        -0.045454545454545456,
+        -0.022727272727272728
+      ]
+    },
+    "M4": {
+      "change": -0.020833333333333332,
+      "wins": 1,
+      "ties": 9,
+      "losses": 2,
+      "leave_one_out": [
+        -0.045454545454545456,
+        0.0
+      ]
+    }
+  }
+}

@@ -6,7 +6,15 @@
 
 AI PM helps you decide what to test, when to stop a release, and what would change your mind. It can also write one acceptance criterion for a small change. You choose the scope. Ask for English explicitly if you want the response in English.
 
-## How much does the Skill add?
+## A missing order and a missing pick record are different facts
+
+[Compare three anonymous replies](https://shizhen-yi.github.io/shizhen-yi/ai-pm/triad.html#11) · [Six separate follow-up tasks](https://shizhen-yi.github.io/shizhen-yi/ai-pm/triad.html#brief) · [Data and method](evals/triad/README.md)
+
+An order failed after payment. Had the warehouse started picking it? On follow-up task 04, one guided response explicitly reported the missing pick record. Both plain answers asked for intervention but left out that fact. Try these [three practical checks](examples/recovery-review.md) on your next review.
+
+On 12 fresh tasks, plain Codex scored 117/120, M4 scored 116.5 and M5 scored 116. The shorter M5.1 scored 51.5/60 versus 51 on six different tasks. Removing task 04 reverses that lead. Neither comparison demonstrates a reliable advantage. Both used blinded AI reviewers. **M4 remains the default.** [Try M5 or M5.1 in an isolated project](INSTALL.md).
+
+## Earlier M4 comparison
 
 [Compare anonymous answers](https://shizhen-yi.github.io/shizhen-yi/ai-pm/paired.html#04) · [Read the method and recompute the scores](evals/paired/README.md)
 

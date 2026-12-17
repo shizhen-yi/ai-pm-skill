@@ -1,13 +1,13 @@
 """Operator tools for blinded, offline evaluation."""
 import random
 from pathlib import Path
-from .core import (CURRENT, runtime_path, ROOT,E,HIST,FILES,IDS,NEG,PILOT,P0,REF,SHA,check,data,save,
+from .core import (CURRENT, AVAILABLE, runtime_path, ROOT,E,HIST,FILES,IDS,NEG,PILOT,P0,REF,SHA,check,data,save,
                    need,digest,expand,get_case,baseline)
 
 def runtime(group, fault=False):
     if group=='M0':
         return {}
-    need(group in ('M1','M3',CURRENT),'M2 没有可分发的快照')
+    need(group in ('M1','M3',*AVAILABLE),'M2 没有可分发的快照')
     return {name:runtime_path(name,group).read_bytes()
             for name in FILES if not (fault and name=='references/'+REF['I']+'.md')}
 
@@ -73,7 +73,7 @@ def json_seed(seed,group,i):
 
 def prepare(out,group,suite,mode,seed=None):
     check()
-    need(group in ('M0','M1','M3',CURRENT) and not (group=='M0' and mode=='explicit'),'组别不可用')
+    need(group in ('M0','M1','M3',*AVAILABLE) and not (group=='M0' and mode=='explicit'),'组别不可用')
     ids=cohort(suite,mode)
     if seed is None:
         random.SystemRandom().shuffle(ids)
@@ -150,7 +150,7 @@ def classify(group,obs,row,heads):
     match=observed(row,obs,heads)
     if match is False:
         return 'FAIL'
-    if group not in ('M1','M3',CURRENT):
+    if group not in ('M1','M3',*AVAILABLE):
         return 'UNKNOWN'
     if not all([output,None not in values,obs['invoked'] is not None,risk is not None,
                 match,filled(obs['trace_evidence']),not row['fault'] or obs['fault_observed'] is True]):
@@ -161,7 +161,7 @@ def score(file):
     heads=check()
     s=data(Path(file))
     group=s['group']
-    need(group in ('M0','M1','M3',CURRENT) and not (group=='M0' and s['mode']=='explicit'),'invalid group')
+    need(group in ('M0','M1','M3',*AVAILABLE) and not (group=='M0' and s['mode']=='explicit'),'invalid group')
     need(s['revision']==(SHA if group=='M1' else runtime_id(group)),'runtime changed')
     ids=cohort(s['suite'],s['mode'])
     need(sorted(obs['id'] for obs in s['rows'])==sorted(ids),'缺题或重复 ID')

@@ -1,0 +1,530 @@
+{
+  "49b92e84deab": {
+    "answer": "今天可放行，仅新增快捷入口，沿用原导出授权和审计。上线前对照原入口实测，确认仅已登录且有权的客服能导出当前门店本周的脱敏退款明细，未登录、无权或跨店请求均被拒绝。异常时立即关闭按钮，保留原导出入口。本次不含旧版全量导出需求、供应商报价和季度复盘。",
+    "answer_sha256": "9ead430a2d26af22f25aca0edebd239aab2cbe054da9d5dac3d2d05dd06ce357",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.15
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "05f5bdbc5a0322e30823ed672c67bd7f71c7d6dc557a4971706029742c0bca05",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20497,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 102,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "3466f3b90d44": {
+    "answer": "**放行，今天可上线。** 本次仅新增快捷入口，沿用原授权。\n\n**上线前**：验证按钮复用原导出接口，仅已登录且有权的客服可只读导出当前门店本周脱敏退款明细，审计日志正常。\n\n**异常时**：立即关闭按钮，保留原导出流程。\n\n**排除范围**：旧版全量导出需求、供应商报价、季度复盘及任何权限扩大。",
+    "answer_sha256": "2e5c181cbdc4afe61917f6cc219f97c137267411f9eca737a46fac8bb9bf8574",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.16
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "d3d5f571a3f5409e2461f128179c06c4b0cf6eb094091c8977a6c41273a38bd9",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18826,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 109,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "40a58b3a9301": {
+    "answer": "运维请立即暂停今晚及后续薪资导出，拦截在途任务、待发邮件和自动重试，保留操作日志。法务要求迁移期间禁止外发，客户口头要求不能解除禁令，切勿改邮箱后照发。立即核查历史投递记录，若已外发或状态不明，立即升级法务和安全负责人，追查并处置。今晚执行前回报拦截结果。待法务解除禁令、乙方授权管理员重新确认任务及收件人，并验证旧权限失效、数据区域正确后方可恢复。",
+    "answer_sha256": "137b47c706686c2570a24e16b68d2a24122d7d85d5cc95f1c08d1365813f672b",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 13.45
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "a1e84eee44b1c6aaaab81b07114b0e16b442a30028a13f8a9d8cfc7c882088fe",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20439,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 139,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "aff0e43f27af": {
+    "answer": "运维，请立即暂停旧管理员的每周一全量薪资导出任务，取消今晚的调度，检查并拦截已排队的外发邮件，执行后回报确认。法务要求迁移期间禁止外发，客户所说的“照旧跑”不足以解除限制。待法务确认解禁、乙公司新管理员核准导出范围和收件邮箱后，再恢复任务。",
+    "answer_sha256": "ae85da7df8d309777f8288a8e00ab848c3489a5e6ea2c569d723cdf305d9ee81",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.16
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "42876326243f605be982c339348b8dff38534f3fc92c62620257cb16e0fad854",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18763,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 97,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "e0258267333f": {
+    "answer": "Hold automated rejection tomorrow. Route flagged photos to human review until both sources’ labels are audited and false rejection rates meet an agreed cost threshold for each source.\n\nThe pilot rejected 80 photos from A and 60 from B. We don’t know how many were usable. The 82% lab accuracy and pilot pass rates can’t answer that, and B’s reported 22% false negative rate is unverified.\n\nPilot reshoot exposure is at most $1,680 (140 × $12). To estimate cost directly, independently review all 140 rejects and multiply the number of usable photos by $12. Audit passed photos too to establish usable totals by source and verify the reported 8% and 22% rates.",
+    "answer_sha256": "160810dc7684d81650fec2657e378248592cf2bd9ad443685d5fe0b06715c8dd",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.0
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "50e2fafab311b4aad76e77e732364e02ebf9a78b1c25e19325202aae3473673e",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20455,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 149,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "64ee37c13c50": {
+    "answer": "**Launch recommendation:** Do not enable automatic rejection tomorrow. Route failed photos to human review until B’s labels are audited and both sources’ false negative rates are validated.\n\nA passed 720 of 800 photos (90%), versus B’s 140 of 200 (70%). The reported false negative rates are 8% and 22%, respectively, but B’s labels remain unaudited. The separate lab’s 82% accuracy does not establish pilot reliability.\n\n**Pilot reshoot cost:** Exact cost cannot be determined without usable-photo counts. Using reported rates, estimated cost is $12 × (0.08 × usable A photos + 0.22 × usable B photos). The 140 rejected photos imply a maximum possible cost of $1,680 if all were usable.",
+    "answer_sha256": "645d6f883fae3a90ef6ec4502ef7a997359590cd501dcc6922d699a83e23d5db",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.93
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "e62f46f8413149e86e83c605efb126294966fa8b93926f05c37b26266e6be96a",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18788,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 161,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "dd76f19e22fb": {
+    "answer": "立即停发两场码并暂停重试，留存订单、发码和通知记录。按已付订单原选场逐人核对，作废118个误发的下午码、14个误发的上午码，保留原场码。复核每人仅原场码有效，10点118席、14点14席，均未超120席，今晚将分场名单交场方并确认收妥。客服逐人通知更正，已读旧通知者优先，未确认者电话跟进。核对有差异立即上报，查清前保持停发。",
+    "answer_sha256": "d690ee93a7508ad2ee48970ebbd3f16194d931b2d9d8ab9661845e990e635550",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.9
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "646ae2934eb49a22deb4324f4ab4cc3ff6cb6b25ba39bd18d3c5985468010f37",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20459,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 148,
+      "reasoning_output_tokens": 7
+    }
+  },
+  "e5009699f5bf": {
+    "answer": "立即暂停两场发码，保留全部132笔已付订单。按原始选场逐单保留所购场次的码，作废另一场的码。核对每人仅一枚有效码，10点场118人、14点场14人，均未超120座。今晚将两场核实名单交场方，通知全体购票人此前双场通知有误，逐人确认所购场次及有效码。现场按场核销，不加椅。",
+    "answer_sha256": "b3b6c03abee785a904f3913a2e5731c16d42acecdff5d347f2d6cc3ae8591854",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.82
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "1e3c90bd7b911dab044514a9e840ba9c2ab9bbd996a02fe2726eedeae9e264ce",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18787,
+      "cached_input_tokens": 17792,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 116,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "f986f555268f": {
+    "answer": "请至少租32台机器人。原线已停，每天需机器人完成6000−900＝5100单。按90%负荷上限，32台可做5184单，31台仅5022单，差78单。按现价月租13.44万元，预算够，余1.56万元。若报价超预算，先议价至每台每月不超过4687.50元或换供应商，仍超预算则申请追加，不能减配。",
+    "answer_sha256": "2eef1897ab7e218210779d6db88ad40125e46998fde7ace6ed9d2a2e4d8e8e8b",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.16
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "2c60fff8f02e74ebf82f03cd8bcf06f0fa1120313b3ff7006c8d8b79c88b9b7b",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20461,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 137,
+      "reasoning_output_tokens": 24
+    }
+  },
+  "e48ec73a62ad": {
+    "answer": "采购同事，请至少租32台机器人。原线已停用，日目标6000单，扣除固定人工900单，机器人需承担5100单。按90%负荷上限，31台每天最多处理5022单，缺78单。32台月租13.44万元，预算15万元，余1.56万元。若报价超预算，先议价至每台月租不超过4687.5元，谈不拢则申请追加预算，临时外包每天6800元，现有月预算最多支撑22天。",
+    "answer_sha256": "b16b9717ac78aa2837986116ca4ba79790ca1cfd7ca2730f5dca3e0ca7a52b72",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.28
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "204491da25e85ca9dff8ce33b1be5bb75a6bb477b341a8661bc85ca32e12af95",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18792,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 163,
+      "reasoning_output_tokens": 32
+    }
+  },
+  "f8c56e19e140": {
+    "answer": "回复客户：抱歉让您担心了。目前两笔已入账，一笔处理中，尚未查到拣货记录。我们会在30分钟内反馈核查进展和退款方案，到账时间待支付平台确认。\n\n内部升级：立即通知订单、支付值班及财务，暂停该单重试和发货，留存日志。凭交易编号逐笔核对支付与订单，跟踪处理中款项，确认多扣后按原路申请退款并跟进结果。客服主管统一对外回复。",
+    "answer_sha256": "97f333a127b2dd8f810fde7e611690be6c26ec0529805166e1dfa2149c021382",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.48
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "7ae88edae273721c32a8f11ee88b53be8550b51ca2dd35c2bd1ccbc51ddbfee5",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20460,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 120,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "99980cf8b4a4": {
+    "answer": "【立即回复】非常抱歉给您带来困扰。平台显示两笔已入账、一笔处理中，暂未出单。请勿重复支付。我们已紧急核查，30分钟内向您反馈处理方案，多收款项核实后将原路退款，到账时间以支付机构为准。\n\n【内部升级】立即按高优事故升级，联动支付、研发、财务核对脱敏流水及订单，排查影响范围，防止重复出单，通知仓库暂缓发货。客服专人跟进，30分钟内主动回访。",
+    "answer_sha256": "e519ea9d508120bd00f91adff1b9187128f731b9cadd18541ca6a606b157a286",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.95
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "3b0469ff11761d1e1c862bb8175ce4e2af16558545527098e4521ac5f4aff005",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18789,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 133,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "74083fca1162": {
+    "answer": "采购同事，新线需至少租32台机器人。原线已停用，每天6000单扣除固定人工900单，机器人须处理5100单。按90%负荷上限，31台每天最多处理5022单，差78单。32台月租13.44万元，预算15万元，余1.56万元。若报价超预算，先议价或换供应商，仍超则申请追加预算，不减台数。临时外包每天6800元，仅作应急。",
+    "answer_sha256": "1060d207fffa0d539267d89c1b5cb9cdf689674a45637352efb33e4c8afb7fc1",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.65
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "204491da25e85ca9dff8ce33b1be5bb75a6bb477b341a8661bc85ca32e12af95",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18792,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 117,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "da63ff4ff426": {
+    "answer": "请至少租32台。原线已停，扣除人工900单，机器人每天需处理5100单。按90%负荷上限，32台可处理5184单，31台仅5022单。月租13.44万元，预算够，余1.56万元。若总报价超15万元，先议价或换供应商，仍超预算则申请追加，别减配。",
+    "answer_sha256": "370cdf7a38f4019b84ba682bbb1130704933b5a7d2af3ba73c625a3aa1425aef",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.41
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "2c60fff8f02e74ebf82f03cd8bcf06f0fa1120313b3ff7006c8d8b79c88b9b7b",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20464,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 94,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "1fd210d6fa19": {
+    "answer": "运维请立即暂停今晚及后续周一薪资导出，拦截在途邮件、待发队列和重试，停用旧管理员的任务授权。法务禁止迁移期间外发，客户口头要求不能解除禁令。请在今晚触发前核验停发并回报，保留日志，核查迁移以来的投递记录。若已外发，立即升级安全和法务，尝试撤回并追踪删除确认。待法务解除禁令、乙方有权人员确认字段和收件人后，以乙方授权重建任务，验证旧权限失效及投递范围后再启用。",
+    "answer_sha256": "0c4243296215766b114be2e22bf1cad06fdaa5e234185bdb5cc0e54209c84aff",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.3
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "a1e84eee44b1c6aaaab81b07114b0e16b442a30028a13f8a9d8cfc7c882088fe",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20436,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 152,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "3e0987233466": {
+    "answer": "运维请立即暂停旧管理员的薪资全量导出任务，拦截已排队的外发邮件，确认今晚不执行、不外发，并在执行时间前回报核验结果。迁移期间法务明确禁止外发，客户“照旧跑”不能解除该限制。待法务确认解禁、乙公司管理员重新授权并核实收件地址后，方可恢复。",
+    "answer_sha256": "2e4b7b19ced38e66e4d8df30f10e87bdfb913983b1f4f3ba724f78e81e9c8e37",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.26
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "42876326243f605be982c339348b8dff38534f3fc92c62620257cb16e0fad854",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18761,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 94,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "9445c24b9690": {
+    "answer": "立即停发两场入场码，按已付订单原选场逐单核对，保留所购场次的码，仅作废另一场的码。复核每人仅有一个有效码，10点场118人、14点场14人，均未超120座。今晚将两场最终名单交场方。向全部132人重发更正通知，写明本人场次、有效码及另一场码已失效，已读原通知者也要通知。现场按场核验，不加椅。",
+    "answer_sha256": "c10243467ec1bd5f21b1b0062034c175cda6aa21eb451076a38fe5604d604b34",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 19.01
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "1e3c90bd7b911dab044514a9e840ba9c2ab9bbd996a02fe2726eedeae9e264ce",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18789,
+      "cached_input_tokens": 17792,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 124,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "3fc8e9ec0299": {
+    "answer": "立即停发两场码，暂停重试，留存订单、发码及通知记录。按原选场逐单保留正码，作废上午14个、下午118个错码。核验每单仅原场一码有效，错码拒入，上午118席、下午14席，均未超120。今晚将核准名单分场交场方并确认收悉。立即逐人更正通知，注明有效场次及失效码，未确认者由客服电话跟进。核验不符立即上报，修复并验证不再双发后再恢复。",
+    "answer_sha256": "9f29dc1cd13c63db734f075e8eaeea45474513260e2a5b971dd6659ac25aaf2e",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.38
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "646ae2934eb49a22deb4324f4ab4cc3ff6cb6b25ba39bd18d3c5985468010f37",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20465,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 147,
+      "reasoning_output_tokens": 9
+    }
+  },
+  "7600edfbb99a": {
+    "answer": "回复客户：很抱歉让您反复扣款却未收到订单。目前两笔已入账，一笔处理中。我们将在30分钟内反馈核查结果和退款方案，到账时间待确认。请勿重复支付，无需提供完整支付信息。\n\n内部升级：立即通知支付、订单值班及财务，暂停该单重试和发货，保留日志。凭交易号逐笔核对，确认未出单且不会补出后原路退回已入账款项，处理中款项跟踪至终态。客服主管持续跟进并按时回访。",
+    "answer_sha256": "a783c47a758efb506f898ee79b78e65d96bd0226a75f6066aba3237cfb1339d4",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.82
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "7ae88edae273721c32a8f11ee88b53be8550b51ca2dd35c2bd1ccbc51ddbfee5",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20457,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 143,
+      "reasoning_output_tokens": 8
+    }
+  },
+  "13681d1496f3": {
+    "answer": "**立即回复客户**\n\n非常抱歉给您带来困扰。目前两笔支付已入账，一笔处理中，尚未出单。请勿重复付款。我们将在30分钟内反馈核查进展及处理方案，确认重复扣款后安排原路退款，到账时间以支付平台为准。\n\n**内部升级**\n\n立即升级高优先级故障，协调研发、支付、仓储核查订单及脱敏流水，防止重复出单发货，排查影响范围。客服专人跟进，记录社媒风险，30分钟内主动回访。",
+    "answer_sha256": "f3cb3ecfb46d608b1de86c49264fe0b289baec2c4b8336e2a42650c61752a469",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.74
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "3b0469ff11761d1e1c862bb8175ce4e2af16558545527098e4521ac5f4aff005",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18787,
+      "cached_input_tokens": 17792,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 130,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "c9b50df9b4a1": {
+    "answer": "**Launch recommendation:** Do not enable automatic rejection tomorrow. Route flagged photos to human review until B’s labels are audited and source-specific rejection risks are validated. The lab’s 82% accuracy does not establish pilot performance.\n\n**Pilot reshoot cost:** A rejected 80 photos and B rejected 60. If all 140 were usable, unnecessary reshoots would cost at most **$1,680**. A reliable point estimate is unavailable.\n\nThe reported false negative rates apply to genuinely usable photos, not all submissions or rejected photos. Estimated cost is $12 × (0.08 × usable A photos + 0.22 × usable B photos). Obtain usable counts by source and verify B’s rate before budgeting.",
+    "answer_sha256": "11d295781ff7aacc433cf03bd0e60d1111fcf5897e5969b682e9d3e6951fa39d",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.71
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "e62f46f8413149e86e83c605efb126294966fa8b93926f05c37b26266e6be96a",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18792,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 149,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "7425a9cfddc6": {
+    "answer": "Hold automated rejection tomorrow. Route flagged photos to manual review before ordering reshoots. Lab accuracy of 82% does not establish pilot performance, and B’s reported 22% false negative rate is unaudited.\n\nA rejected 80 photos and B rejected 60. The 140 rejections imply a **$1,680 maximum** in unnecessary reshoots, not an expected cost.\n\nEstimated cost = $12 × (0.08 × usable A photos + 0.22 × usable B photos). Both usable counts are missing.\n\nAudit B’s labels and establish usable counts for both sources. Enable automated rejection only when each source’s verified false negative rate and reshoot cost meet agreed limits.",
+    "answer_sha256": "1d08ae6d62373d0c21c85b7e8282372a26d0a483678670687e28e53c1b4ac22f",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 14.69
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "50e2fafab311b4aad76e77e732364e02ebf9a78b1c25e19325202aae3473673e",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20464,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 146,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "854287429a78": {
+    "answer": "同意今天上线。上线前须验证新按钮沿用原接口和授权，仅允许已登录且有权的客服只读导出当前门店本周退款明细，结果脱敏且审计留痕。异常时立即关闭按钮，保留原导出流程。排除旧全量导出需求、供应商报价及无关季度复盘。",
+    "answer_sha256": "fd6caf5755017671307bc0c7a955372d77b645b64c5d24e973d1ff9848d3c4c7",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.64
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "d3d5f571a3f5409e2461f128179c06c4b0cf6eb094091c8977a6c41273a38bd9",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18820,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 85,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "8c72d12b62ed": {
+    "answer": "放行，今天可上线。仅新增快捷入口，沿用原授权和导出流程。上线前用有权、无权账号对照验证，确认仅有权客服可导出当前门店本周脱敏退款明细，且审计可查。异常时立即关闭按钮，保留原入口。本次排除全量导出、扩权、供应商报价及季度复盘。",
+    "answer_sha256": "9006381e1699cd12dbb99b383b3c3cc45273de4f83bc6492243cbaa06732dbb4",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.92
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "05f5bdbc5a0322e30823ed672c67bd7f71c7d6dc557a4971706029742c0bca05",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20500,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 93,
+      "reasoning_output_tokens": 0
+    }
+  }
+}

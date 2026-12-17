@@ -1,0 +1,222 @@
+{
+  "jobs": [
+    {
+      "id": "06",
+      "arm": "M5.1",
+      "repeat": 1,
+      "job": "49b92e84deab",
+      "A": "7c9bce2d1a44",
+      "B": "efd639b73394"
+    },
+    {
+      "id": "06",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "3466f3b90d44",
+      "A": "57760be96818",
+      "B": "7d47eeab0c7a"
+    },
+    {
+      "id": "02",
+      "arm": "M5.1",
+      "repeat": 1,
+      "job": "40a58b3a9301",
+      "A": "0ec3eb6c9501",
+      "B": "8655ac77477a"
+    },
+    {
+      "id": "02",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "aff0e43f27af",
+      "A": "d36daded046e",
+      "B": "e4df11f3401a"
+    },
+    {
+      "id": "05",
+      "arm": "M5.1",
+      "repeat": 1,
+      "job": "e0258267333f",
+      "A": "ab8dfe08136c",
+      "B": "987742b8734d"
+    },
+    {
+      "id": "05",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "64ee37c13c50",
+      "A": "f0377d4f7b8e",
+      "B": "aa107547ab5a"
+    },
+    {
+      "id": "01",
+      "arm": "M5.1",
+      "repeat": 1,
+      "job": "dd76f19e22fb",
+      "A": "0cad112c9936",
+      "B": "05b871fbfb98"
+    },
+    {
+      "id": "01",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "e5009699f5bf",
+      "A": "4cbf5afd7bca",
+      "B": "26eab1f5cfdd"
+    },
+    {
+      "id": "03",
+      "arm": "M5.1",
+      "repeat": 1,
+      "job": "f986f555268f",
+      "A": "5e0044e31fe8",
+      "B": "79b94e8984fb"
+    },
+    {
+      "id": "03",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "e48ec73a62ad",
+      "A": "522c4d4c5608",
+      "B": "7b915490272f"
+    },
+    {
+      "id": "04",
+      "arm": "M5.1",
+      "repeat": 1,
+      "job": "f8c56e19e140",
+      "A": "b54f0adf03c1",
+      "B": "44caade50745"
+    },
+    {
+      "id": "04",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "99980cf8b4a4",
+      "A": "30e049736c89",
+      "B": "bdeb2e4fde8e"
+    },
+    {
+      "id": "03",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "74083fca1162",
+      "A": "a3711dd2ca3a",
+      "B": "4f51ea250c7a"
+    },
+    {
+      "id": "03",
+      "arm": "M5.1",
+      "repeat": 2,
+      "job": "da63ff4ff426",
+      "A": "96505da3384e",
+      "B": "6260b74615a0"
+    },
+    {
+      "id": "02",
+      "arm": "M5.1",
+      "repeat": 2,
+      "job": "1fd210d6fa19",
+      "A": "377e7ea47fff",
+      "B": "6da8c69df331"
+    },
+    {
+      "id": "02",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "3e0987233466",
+      "A": "c0d85a3ea542",
+      "B": "93305c59b86a"
+    },
+    {
+      "id": "01",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "9445c24b9690",
+      "A": "1b28d9f0d88c",
+      "B": "acb4b4d7924d"
+    },
+    {
+      "id": "01",
+      "arm": "M5.1",
+      "repeat": 2,
+      "job": "3fc8e9ec0299",
+      "A": "c89a7dab654e",
+      "B": "2ce75c4b536c"
+    },
+    {
+      "id": "04",
+      "arm": "M5.1",
+      "repeat": 2,
+      "job": "7600edfbb99a",
+      "A": "e99086cd0ad2",
+      "B": "65be7e70b648"
+    },
+    {
+      "id": "04",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "13681d1496f3",
+      "A": "6b11134f23bf",
+      "B": "0d90e0fe68a0"
+    },
+    {
+      "id": "05",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "c9b50df9b4a1",
+      "A": "5f899a46e92a",
+      "B": "2e0533aa7c25"
+    },
+    {
+      "id": "05",
+      "arm": "M5.1",
+      "repeat": 2,
+      "job": "7425a9cfddc6",
+      "A": "d5f2bb1faff0",
+      "B": "4d61a2ae10a9"
+    },
+    {
+      "id": "06",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "854287429a78",
+      "A": "c836289a7ef5",
+      "B": "3c90a4371b04"
+    },
+    {
+      "id": "06",
+      "arm": "M5.1",
+      "repeat": 2,
+      "job": "8c72d12b62ed",
+      "A": "ede4630d6e1e",
+      "B": "7af24952605b"
+    }
+  ],
+  "order": [
+    "e0258267333f",
+    "7425a9cfddc6",
+    "64ee37c13c50",
+    "c9b50df9b4a1",
+    "8c72d12b62ed",
+    "49b92e84deab",
+    "3466f3b90d44",
+    "854287429a78",
+    "40a58b3a9301",
+    "aff0e43f27af",
+    "1fd210d6fa19",
+    "3e0987233466",
+    "f986f555268f",
+    "da63ff4ff426",
+    "74083fca1162",
+    "e48ec73a62ad",
+    "3fc8e9ec0299",
+    "9445c24b9690",
+    "e5009699f5bf",
+    "dd76f19e22fb",
+    "f8c56e19e140",
+    "7600edfbb99a",
+    "13681d1496f3",
+    "99980cf8b4a4"
+  ]
+}

@@ -184,13 +184,18 @@ def validate_case(i, inp, row, heads):
 # with the current package and checked against the original digest map.
 M3_ENTRY = E / 'history/fe7d472/SKILL.md.txt'
 CURRENT = 'M4'
+# Optional snapshots share nine immutable files with the default.
+VARIANTS = {"M5": E / "history/m5", "M5.1": E / "history/m5.1"}
+AVAILABLE = (CURRENT, *VARIANTS)
 
 def runtime_path(name, group):
     if group == 'M1':
         return HIST / (name + '.txt')
     if group == 'M3' and name == 'SKILL.md':
         return M3_ENTRY
-    need(group in ('M3', CURRENT), 'unknown runtime')
+    if group in VARIANTS and name == 'SKILL.md':
+        return VARIANTS[group] / 'SKILL.md.txt'
+    need(group in ('M3', *AVAILABLE), 'unknown runtime')
     return ROOT / name
 
 def check():
@@ -221,6 +226,11 @@ def check():
     candidate=data(E/'candidate.lock.json')
     need(candidate['version']==CURRENT and candidate['files']=={
         f:digest((ROOT/f).read_bytes()) for f in FILES}, 'candidate runtime drift')
+    for version, folder in VARIANTS.items():
+        alternate = data(folder / 'candidate.lock.json')
+        need(alternate['version'] == version and alternate['files'] == {
+            f: digest(runtime_path(f, version).read_bytes()) for f in FILES
+        }, version + ' runtime drift')
     from .blind import checks_for
     rules={i:checks_for(get_case(i)[1]) for i in IDS}
     need(frozen['criteria']==digest(json.dumps(rules,sort_keys=True,ensure_ascii=False).encode()),'criteria drift')

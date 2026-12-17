@@ -6,7 +6,15 @@ A Codex Skill for product decisions. Ask what the evidence supports, what the te
 
 **[Compare eight cases in English or Chinese](https://shizhen-yi.github.io/shizhen-yi/ai-pm/field-test.html#03)** · [Install in one project](README.en.md) · [Read the original answers](examples/field-test/README.md)
 
-## 同一个模型，加了这个 Skill 有用吗？
+## 订单没生成，仓库真的没发货吗？
+
+[先读三份匿名回答](https://shizhen-yi.github.io/shizhen-yi/ai-pm/triad.html#06) · [看扣款未出单这道补测题，展开 04](https://shizhen-yi.github.io/shizhen-yi/ai-pm/triad.html#brief) · [原始记录和复算方法](evals/triad/README.md)
+
+普通组说“尚未出单”，M5.1 有一次多说了“尚未查到拣货记录”。两句话反映不同系统的状态。联系仓库暂停发货仍然有必要。试着用[三条追问](examples/recovery-review.md)查一份上线建议里的遗漏。
+
+同一模型做 12 道新题，普通组 117/120、M4 116.5、M5 116。精简后的 M5.1 另做 6 道新题，51.5/60 对 51/60。去掉扣款题就会反转。两批均由 AI 匿名评审，未显示稳定优势。**默认保留 M4**，M5 和 M5.1 可[在独立项目试用](INSTALL.md)。
+
+## 上一轮对照 · M4
 
 **[先读匿名回答，再揭晓得分](https://shizhen-yi.github.io/shizhen-yi/ai-pm/paired.html#17)** · [18 道新题与复算方法 / Full comparison](evals/paired/README.md)
 

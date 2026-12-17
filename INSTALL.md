@@ -1,11 +1,11 @@
 # Project-local install / 项目内安装
 
-This helper puts the checked and current `ai-pm` runtime under one project
+This helper puts the selected and verified `ai-pm` runtime under one project
 directory at `.agents/skills/ai-pm`. It reads the runtime from this repository
 only. It does not accept a package path or edit global Codex settings, package
 managers, or another project.
 
-这个工具只把本仓库经过校验的当前 `ai-pm` 运行包放进一个项目的
+这个工具只把本仓库选定并经过校验的 `ai-pm` 运行包放进一个项目的
 `.agents/skills/ai-pm`。它不接受外部运行包路径，也不会修改全局 Codex 配置、
 包管理器或其他项目。
 
@@ -20,10 +20,23 @@ python3 -B pm.py pack ../ai-pm-export --group M4
 
 The existing pack command remains available for evaluation exports. The
 installer does not consume that directory. It performs its own integrity check
-and reads the current runtime directly from this repository.
+and reads the selected runtime directly from this repository.
 
 `pack` 仍可用于评测导出，但安装器不会读取这个目录。安装器自己执行完整性
-检查，只从本仓库读取当前运行包。
+检查，只从本仓库读取选定的运行包。
+
+## Optional experiments / 可选实验版
+
+The default is M4. To try the shorter M5.1 in a separate, empty test project, run these commands from the repository root. Choose a fresh directory name. Use `--group M5` instead to reproduce the candidate from the [three-way study](evals/triad/README.md). The [M5](evals/history/m5/SKILL.md.txt) and [M5.1](evals/history/m5.1/SKILL.md.txt) entries are experimental.
+
+默认安装 M4。下面在新的空项目中试用精简版 M5.1，最后一条用于撤回。原三组盲测用 `--group M5`。切换版本不会覆盖已装文件。`status` 和 `uninstall` 会校验清单并识别版本。
+
+```sh
+git init -q ../ai-pm-experiment
+python3 -B tools/install.py install ../ai-pm-experiment --group M5.1
+python3 -B tools/install.py status ../ai-pm-experiment
+python3 -B tools/install.py uninstall ../ai-pm-experiment
+```
 
 ## Install / 安装
 

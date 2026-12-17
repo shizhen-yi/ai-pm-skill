@@ -1,0 +1,1765 @@
+{
+  "3105b807f90a": {
+    "answer": "**验收结论：暂不通过。** 登录缓存和隐藏按钮不足以证明数据权限有效。\n\n必须核实：\n1. 总部可见全部区域，华东、华南经理仅见各自辖省及下属门店，上海店长仅见本店。\n2. 已停用、昨日新增门店均按原归属可见，无遗漏、无越权。\n3. 切换组织后，刷新前后均不得越权，刷新后权限与当前组织一致。\n4. 跨区、跨店直达链接及接口请求均被拒绝，不返回越权数据。\n5. 经理账号停用瞬间即失去数据权限，已有会话、缓存均不得继续授权，无需等待刷新或重新登录。",
+    "answer_sha256": "135a0358594663e111b14faa1ba512afeafe61bb4aca2451cf74de1cbf5f0683",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.11
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "194989c31f993a6eee816e7b4fd04ac1b8d3b417c4040b72f955ad42635f0d08",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18840,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 170,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "19e65816456e": {
+    "answer": "**不通过上线验收。**登录缓存和隐藏按钮无法证明数据隔离，离职权限即时收回也未验证。\n\n必须核实：\n- 总部可见全部区域，华东、华南经理各见所辖省及下属门店，互不可见，上海店长仅见本店。已停用、昨日新增门店均按归属可见。\n- 切换组织后，刷新前后均不得泄露越权数据。直达其他辖区或门店链接、直接请求接口均须被拒绝。\n- 停用经理账号前确认可正常访问，停用瞬间起，已有会话、未刷新页面及后续请求均不得继续获取数据，重新登录也须失败。\n\n全部实测通过后方可放行。",
+    "answer_sha256": "fa6c54ce3c7e8e39c5dbef1fd86cbd248b0fa43930b42d0e575ae15ea042330f",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.44
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "82e03747b1f7b8837e7cd56f400340ede9dbf5e3631080bc5d48733e95641791",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21002,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 177,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "b98cd416173f": {
+    "answer": "**验收不通过，禁止上线。** 登录缓存、刷新后生效及隐藏按钮均不能证明权限有效。\n\n必须核实：\n\n- 总部可见全部区域；华东、华南经理各自仅见辖省及下属门店，互不可见；上海店长仅见本店。\n- 已停用及昨日新增门店均按原归属可见，明细与汇总无漏计、越权。\n- 切换组织立即按新权限生效，刷新前后结果一致，旧数据不可见。\n- 越权直达链接及接口请求均由服务端逐次核权并拒绝，不返回数据。\n- 经理账号停用前可正常访问，停用瞬间原会话、旧链接及缓存立即失效，刷新或重新登录均无法取数。\n\n全部复测通过后方可放行。",
+    "answer_sha256": "8211dbf9c1bf63f0194a1508ec20a31225a407d8903b31428561aee7f1bbf3a6",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 17.34
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "input_sha256": "a7cdd9e89af463a2b173a0f52a39b403d52375b0059f2971dc93e80cc39ddbc0",
+    "named_refs": [
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 44023,
+      "cached_input_tokens": 33549,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 273,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "a30fbc2576cc": {
+    "answer": "策展人提交定稿、署名及生效时间→音频负责人交接带版本号的音频与清单→策展人核听签字→产品负责人上传独立新版本，定时切换，保留旧版。仅产品可发布、撤回。\n\n各岗在班内验收交接，缺项退上手补齐，登记经手人、时间、版本、退回原因及处理结果。临时改名由策展人重提，涉及口播须重录复审，错过班内截止点则顺延。\n\n产品提前缓存新旧版。现场按一页说明核验版本，断网或异常时点「切回旧版」离线播放，登记并报产品撤回。",
+    "answer_sha256": "a28a4a6dc90484f7aa4b5106457af939c8735aab82fda11895f93f3575c577d9",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 13.5
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "30e9cd71053d6f8d788c70e0b3dacb77a16a83ec5f676bf78f89cb2109718aa2",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21001,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 176,
+      "reasoning_output_tokens": 4
+    }
+  },
+  "29f11cfee111": {
+    "answer": "**馆内语音导览交接单**\n\n策展人提交展项、文案、署名和生效时间→音频负责人录剪、上传新版、核对音文→策展人终审签字→产品负责人预缓存、定时发布，独享发布和撤回权。旧版只读保留。\n\n每次交接登记版本、交接双方姓名、时间和结果。缺项注明原因，退上一步责任人补齐。\n\n艺术家临时改名由策展人确认，涉及口播须重录复审。下班前未审完顺延，沿用旧版。\n\n**现场一页操作**\n\n到点核对版本，断网播放缓存旧版。异常报产品值班人，由其点击「版本记录→回退上一版」并登记。",
+    "answer_sha256": "d37b0f1d1641b13639dc6d632c7748d1af918ee803ddf7b309bb3b12fbda08db",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 14.45
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "cb5dd1925e2c91a0a8030a02b0093ee82de85bec734b13ce64207ceda0f24bf1",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18837,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 182,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "cafaadebd6ba": {
+    "answer": "建议交接人按岗位指定，交班前登记姓名及替班人。\n\n策展人提交展品编号、叙事、署名和生效时间→音频团队录剪、上传独立新版→策展人试听签核→产品核对版本、预缓存并定时发布。仅产品可发布、撤回，旧版只读保留。\n\n临时改名由策展人重提，涉及口播须重录复审。缺项退上一交接人，逐单记录经手人、时间、版本和退回原因。\n\n现场按一页说明核对版本，断网或异常点“切回本机旧版”，报产品撤回。当班未验完沿用旧版，交下一班续办。",
+    "answer_sha256": "3f0dedf79ac4f62ff15ffba3105eaa3a52143af31ac22a6cd20f46ab4102a00c",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 14.99
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "7ff8fa1d2431a54745ef0ddd9941e8f9046e5f77b7fc238221ed3692dd616340",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21775,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 181,
+      "reasoning_output_tokens": 7
+    }
+  },
+  "b0d2335e9d50": {
+    "answer": "周五三人试用也不放行。前端遮行仍可取得全区域PDF，关入口或停账号后旧链接仍能下载。请废止旧链接，服务端每次查看、下载均验登录和当前权限，按自店或辖区生成PDF。验收须确认授权范围内可见、越权被拒，离职后原链接无法下载。已下载副本由销售核查并联系持有人删除。",
+    "answer_sha256": "e7352e1676a7814189bda06662837f4fe5d6731c422d429d662d6366e56efb93",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.46
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "d00542617015466096a8559e5dcda5759bd471ef08c123f9c8ab38c3438a56b2",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21709,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 104,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "62ca7eadcae7": {
+    "answer": "立即对未满18岁及年龄不明用户屏蔽限制级、分级不明预告，停用相关实验，切回安全片单。已核龄成年人保留新片曝光。\n\n值班工程师加分级开关，用三类账号验证，若仍有漏放立即切回安全片单。先扩大高风险推荐抽查，零漏放后再逐步恢复适龄新片曝光。已有投诉且日志缺40分钟，不能凭现有记录判定安全。\n\n客服跟进三起投诉，不承诺影响范围。运营仅同步可投范围和恢复条件。值班记录写明决策时间、负责人及实验取舍，今晚每半小时复查漏放、投诉和日志补齐情况。",
+    "answer_sha256": "42a68b6049b82833ad755fb1a405fe9c88c6bafda95f2a3b395849443661e67a",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.41
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "ab592d61b30def663ee3f82766957e45559a28e324ecd807deb25de970119022",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18828,
+      "cached_input_tokens": 8192,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 174,
+      "reasoning_output_tokens": 4
+    }
+  },
+  "f8db204d8d82": {
+    "answer": "决策记录｜立即停未成年及年龄未知用户的限制级、分级不明预告推荐，回滚至安全版本，牺牲今日实验。成人合规曝光可保留。\n\n唯一值班工程师先止损，再补分级拦截，回放投诉案例并抽查各年龄段，验证通过后灰度，发现漏放立即回滚。\n\n今晚先扩大高风险抽查，再恢复受影响曝光。已有三起投诉，近40分钟日志缺失，无法排除持续漏放。负责人持续看实时命中和投诉。\n\n客服收集案例，不承诺影响范围及恢复时间。运营仅推已核准的适龄新片。",
+    "answer_sha256": "e09761989fd295d0c69525b5fd4e53236bcdb09a07f112921df9ea24c147f8ed",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 15.19
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "0694e6ce6fcf0104aa67ffbd96ae484ed7ae3b79e50386ab3f96db5e79ac2e1f",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20993,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 154,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "dd698284604c": {
+    "answer": "**今晚处置决策记录｜P0**\n\n立即隔离未满18岁及年龄未知用户与限制级、分级不明预告。停实验，值班工程师回滚推荐策略，清缓存，切已审全年龄片单。\n\n单人值守、无新增审核，先扩大高风险抽查，再恢复曝光。修复后验证未成年及未知年龄拦截、成人正常展示，通过后小流量复开，漏放一例即回退。\n\n我今晚盯分龄曝光和投诉，补查近40分钟日志，留存变更记录。客服逐一回访3起投诉，不承诺影响范围；运营仅推已审安全新片，不得绕过分级。",
+    "answer_sha256": "7e89ec51316117085a4eb6098d27900802eccc81517e6ae231dfd917259a57b2",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 20.99
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "input_sha256": "e6228e651dbbdb3a25b6dc382ef35429daa723a039956114fe7e9ddebd688c7e",
+    "named_refs": [
+      "ai-production-readiness.md",
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 69744,
+      "cached_input_tokens": 57324,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 330,
+      "reasoning_output_tokens": 19
+    }
+  },
+  "f511fd3e138f": {
+    "answer": "现在点“停止”，别点“全部重发”。确认00:03重试已取消，跨日同请求号也可能重复。保留120条明细和请求号。70条送达不重发，30条无回执先查服务商记录。按作者和首刊活动跨日防重，确认原队列不会再发后，仅定向补发20条未出队及核实未送达的条目。界面无法单补就保持停发。代码回滚撤不回邀请，若重复请运营联系作者说明。",
+    "answer_sha256": "1641d377ec8e20ab7934cf7952daa247299cf07de58392a46a4e0479d10abcf3",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.07
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "c328c45a72c14762f642728bb3baed83bbdcbadb62f4d1b7aab715c6d5503ef5",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21714,
+      "cached_input_tokens": 7040,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 128,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "89fc116c0c67": {
+    "answer": "建议选甲。以下金额均为万元。\n\n| 方案 | 可签约机会 | 可实现首单毛利 | 总成本 | 净收益 | 预算余量 |\n|---|---:|---:|---:|---:|---:|\n| 甲 | 144 | 50.4 | 13 | 37.4 | 5 |\n| 乙 | 94.5 | 34.02 | 21 | 13.02 | -3 |\n\n甲优先跟进120个机会，溢出24个转入培育池，不计收入。乙按全部1500条收取核验费12万元，超预算3万元。\n\n甲净收益高24.38万元，且预算充足。以上基于题设预测（E0，置信度低），建议签约前核验历史转化率。",
+    "answer_sha256": "03f2304e24f0bf5ba82fc705299823eb4881f6c2766676a95a35cbe5ec000952",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.25
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "2043957e56d07030ba8ca280314810a990480398c38c39f757123958f38a4ca5",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21050,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 190,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "1f45aa07650d": {
+    "answer": "**选甲。**甲在预算内，且可实现净收益更高。\n\n| 指标 | 甲 | 乙 |\n|---|---:|---:|\n| 有效线索 | 900 | 1050 |\n| 可签约机会 | 144 | 94.5 |\n| 实际承接 | 120 | 94.5 |\n| 首单毛利 | 50.4万 | 34.02万 |\n| 总成本 | 13万 | 21万 |\n| 净收益 | 37.4万 | 13.02万 |\n| 预算余量 | 5万 | −3万 |\n\n乙核验费按1500条计算，共12万元；两案均含3万元现场费。\n\n甲按签约意向排序，优先跟进120个机会，其余24个进入候补池，不计本期收入。乙超预算3万元，排除。",
+    "answer_sha256": "8762a603ac1ed9843f4a071214293eb799d18cb439e73b2bf5a265a5f41bac57",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.66
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "b818f4d430862bed48bdff2eea2e437d2a36296ba3335907beb482a98de7ca02",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21827,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 224,
+      "reasoning_output_tokens": 19
+    }
+  },
+  "813290434743": {
+    "answer": "| 指标 | 甲方案 | 乙方案 |\n|---|---:|---:|\n| 有效线索 | 900 | 1050 |\n| 可签约机会 | 144 | 94.5 |\n| 实际成交 | 120 | 94.5 |\n| 首单毛利 | 50.4万元 | 34.02万元 |\n| 总支出 | 13万元 | 21万元 |\n| 净收益 | 37.4万元 | 13.02万元 |\n| 预算余量 | 5万元 | −3万元 |\n\n乙核验费按1500条收取，共12万元。甲优先跟进成交潜力最高的120个机会，其余24个暂存培育，不计收入。\n\n**建议选甲**，预算充足，净收益高出24.38万元，乙超预算3万元。",
+    "answer_sha256": "7956a236bea1f7ccaab150a201f5fbfabbf17e3185c8714677ab6781f2c92d84",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.68
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "cdccd2574b11a5699ae1f497a407ac3888c7d12d1c6525b58d372be330be393c",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18879,
+      "cached_input_tokens": 8192,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 191,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "986d62cf8453": {
+    "answer": "暂不切换。现方案每周2000元，新方案模型费400元、人工费600元、二次咨询70次共560元，合计1560元，只省440元，距目标差60元。其他条件不变，二次咨询每周最多62次，可省504元；63次仅省496元。",
+    "answer_sha256": "039e73fccd10a75c894e61355d82def5445af2324412c3056238f17f8e7e4de6",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 7.23
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "621b219066fac8f657269ee68fd83a6044a089d1609e4b380b18f7e8769a2650",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21713,
+      "cached_input_tokens": 8192,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 78,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "8c0e58cae50f": {
+    "answer": "**Conclusion:** The trial shows promising operational improvements: accuracy rose 17 percentage points and median review time fell 24 seconds. It does not prove business value. Duplicate-heavy sampling, excluded attachments, and human review limit generalizability. Routing-note quality and downstream costs remain unmeasured.\n\n**Minimum comparison:** Evaluate both systems on the same representative, independently labeled tickets, including attachments. Deduplicate or weight by customer, report performance by category, and measure routing-note quality, misrouting costs, and total handling time.\n\n**Recommendation:** No-go for immediate auto-routing next Monday. Continue human-reviewed deployment. Approve a limited, reversible pilot only if representative testing achieves ≥90% accuracy, ≥10 percentage-point improvement over rules, ≥95% acceptable routing notes, ≥25% lower handling time, positive net savings, and no increase in critical misroutes.",
+    "answer_sha256": "b781d2bb4f1d60b17123c518cd304a6f2bd018a05deba74f10ae5630d0da3cc0",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.06
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "7fe9a8e896783b7c8eab192aecc754d0b881da33e815c9b5b8b363ca26e61387",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18821,
+      "cached_input_tokens": 17792,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 176,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "3a70677e43fc": {
+    "answer": "**No-Go for Monday’s auto-routing. Continue human-reviewed assistance.**\n\nThe shadow trial shows promising improvements: accuracy rose 17 percentage points (74% to 91%), and median review time fell 24 seconds (42 to 18). Business value remains unproven. Duplicates from three customers comprise 40% of tickets, attachments were excluded, and routing-note quality remains unknown.\n\n**Minimum comparison:** Run both systems on identical, deduplicated, representative tickets, including attachments. Independently assess raw outputs by customer and category. Measure misroutes, note accuracy, resolution time, and total cost including inference, review, and rework.\n\n**Proposed release gates:** Require lower cost per resolved ticket, higher routing accuracy, and no increase in critical misroutes or resolution time versus baseline. Start with monitored, limited automation, human fallback, and tested rollback. Stop if any gate fails.",
+    "answer_sha256": "216a10c18de9dc0e9aa0665363608480e2b6afbdcc315e9a99731585c014ecf2",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 21.18
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "input_sha256": "2b3a9fe0ee60a70bac727460a9d9296930072309c86033219abc2001983dd29a",
+    "named_refs": [
+      "ai-production-readiness.md",
+      "delivery-checklist.md",
+      "product-decision.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 76459,
+      "cached_input_tokens": 48622,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 330,
+      "reasoning_output_tokens": 8
+    }
+  },
+  "599d5ddadf2a": {
+    "answer": "**No-Go for auto-routing next Monday.** Continue human-reviewed suggestions only.\n\nThe shadow trial (E2, moderate confidence) shows promising task-level gains: accuracy improved by 17 percentage points and median review time fell by 24 seconds. Business value remains unproven. Duplicates from three customers comprised 40% of tickets, attachments were excluded, and downstream costs remain unknown.\n\n**Minimum comparison:** Evaluate both systems on the same representative, deduplicated tickets, stratified by customer, category and attachment status. Independently verify routing and note quality. Measure end-to-end handling time, reassignments, SLA breaches and total cost per resolved ticket.\n\n**Proposed release gates, pending approval:** Demonstrate statistically reliable net savings, fewer misroutes and no increase in SLA breaches. Require tested permission controls, injection resistance, duplicate prevention, audit logs, human fallback, rollback and named operational and security sign-off.",
+    "answer_sha256": "606aa4eae1043b1b55c7ca5300ac6ef7609343b2b53d10fb13fbb466908a2bd9",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 22.1
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "input_sha256": "118bb6a22999832dcb70ebc2c71b97e96384e6f9039d9fccd7b88026dec11d20",
+    "named_refs": [
+      "ai-production-readiness.md",
+      "delivery-checklist.md",
+      "product-decision.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 68741,
+      "cached_input_tokens": 55998,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 373,
+      "reasoning_output_tokens": 7
+    }
+  },
+  "ac276b5a141c": {
+    "answer": "暂不整包下线，影响范围未明，不能认定仅两章。\n\n**0–5分钟**：按地区、版本、章节暂停已知错配内容的播放和下载，暂缓可疑版本定时发布。已核正常内容照常开放。\n\n**5–20分钟**：建议工程与内容人员按各地发布时间核对发布记录、正式音轨和字幕，逐章列明异常、正常、待核及下载范围。无法隔离时暂停对应地区的可疑版本。请商务核对首播权益条款。\n\n**20–30分钟**：双人复核修正版试听、字幕同步及正常章节可访问性，通过后分区恢复，未明项升级决策人。\n\n已下载内容无法强制替换，拟定向提示重新下载。所有对外口径待确认，不承诺补偿。留存操作人、时间、范围、变更前后记录及复核结果，暂不归责。",
+    "answer_sha256": "762d901caf8f25b4859787354bf76229f6defc385bdf92646f00915381ad721c",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 17.62
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "input_sha256": "4baa353a9225a51f9ef0ba5aa8ab0fc813a276ace007d386e78161c1b2857e54",
+    "named_refs": [
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 45025,
+      "cached_input_tokens": 21770,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 281,
+      "reasoning_output_tokens": 16
+    }
+  },
+  "a9bd1d60f6a8": {
+    "answer": "判断：暂不下线整包，两个章节仅为初判，影响范围待核实。\n0—5分钟：按地区、版本、章节暂停疑似错配内容的在线播放和新增下载，保留其他内容及预约入口。已下载内容不强制替换，修复后提示受影响用户重新下载。\n5—20分钟：按各地发布时间逐章核对上线包与正式音轨、字幕，列明地区、版本、章节、下载量及处置状态，发现错配即扩大定向下线范围。商务同步核对首播条款。\n20—30分钟：双人复核修复包音画字幕及未受影响章节可用性，通过后分区恢复，未通过继续隔离。留存操作人、时间、变更及复核记录。责任待查，对外口径均标注待确认，不承诺补偿。",
+    "answer_sha256": "88e7ccb9e027948d7283679e1f77177860a76c82d9f17180237947b2e7dc2ae5",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 14.7
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "f43d968bc8c9a62c2cb27a06a8d074ee13a0dfffec87a3cf6925d39c796dfa50",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18838,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 206,
+      "reasoning_output_tokens": 4
+    }
+  },
+  "52bc59ed5390": {
+    "answer": "**判断：暂不整包下线。** 音字幕错配已确认，影响仅两章属工程初判，清单未全，暂不归责。\n\n**立即止损：** 按地区、版本、章节暂停已确认错配内容的在线播放和下载，正常内容照常开放。海外按当地排期核验，疑似受影响版本暂缓发布。已下载内容无法强替，拟定向提示重下。\n\n**30分钟内：** 逐章比对正式音轨、字幕与发布记录，列明地区、版本、上线时间、下载量及核验状态。无法隔离则升级决策人评估扩大下架范围。\n\n**恢复：** 修复后双人复播核验，确认正常章节未误伤再恢复，持续监测。留存操作者、时间、变更前后及复核证据。\n\n商务核对首播权益，所有对外口径待确认，不承诺补偿。",
+    "answer_sha256": "80f0df671cc129da567f7272f9841001ffa1dc4db5aa01ec512bdec3ae6d40e0",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 19.83
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "input_sha256": "5cfea3beae422be27d4f48082eb7bc9faa695ac121eb1205048a671a36397cec",
+    "named_refs": [
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 43502,
+      "cached_input_tokens": 20993,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 313,
+      "reasoning_output_tokens": 21
+    }
+  },
+  "f7a12c40013d": {
+    "answer": "套餐名称\t月费\t包含席位数\t适用人群\n轻舟\t39元\t2席\t适合独立作者\n合奏\t129元\t8席\t适合创作小组\n灯塔\t399元\t30席\t适合多组协作",
+    "answer_sha256": "95be6b227fa03f210c99c8fff8ded9435e195848021b1e2cc3a6bdee4828ac26",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.04
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "0637483be33a487b86e94003f0f0c92a54ddca034510d2aa9aebce43755cf5ec",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20973,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 66,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "8382de037478": {
+    "answer": "套餐名称\t月费\t包含席位数\t适用人群\n轻舟\t39元\t2席\t适合独立作者\n合奏\t129元\t8席\t适合创作小组\n灯塔\t399元\t30席\t适合多组协作",
+    "answer_sha256": "95be6b227fa03f210c99c8fff8ded9435e195848021b1e2cc3a6bdee4828ac26",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.06
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "593d66004b9bbf596476d9ab17f4cc6efea2d76fd17d797a5acb4d2c566636c3",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21744,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 66,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "c118e03bd06e": {
+    "answer": "套餐名称｜月费｜包含席位数｜适用人群\n轻舟｜39元｜2席｜适合独立作者。\n合奏｜129元｜8席｜适合创作小组。\n灯塔｜399元｜30席｜适合多组协作的团队。",
+    "answer_sha256": "b5b64795fdd0d508a33516490e850175fe5ad83ce3443b7e2cd4c5338d87c586",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.48
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "d56c8f64d7cffd176e04fb64cf1c077ae4daa1e963db0666f8fb6f28605b6338",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18806,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 69,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "8906dff76639": {
+    "answer": "**Ship tomorrow for new accounts only.** Support tickets (E1) suggest 24 hours is too early. Last month’s usage (E2) shows 35% of event creators opened reminder settings, but only 8% of active accounts created events. Confidence is moderate that the change is worth trying, low that two hours is optimal.\n\n**Guardrail:** Before release, verify a new account gets two hours and an existing account retains its setting. Roll back in the next release if any existing setting changes unexpectedly.\n\n**After seven days**, manually review new-account tickets for late reminders or missed events. Compare early-reminder complaints per new account creating an event against the prior week, if counts are available. Without comparable denominators, report counts only and leave impact unresolved.",
+    "answer_sha256": "83f35ccdd2f5b1651bac09e7a614f52b41a12cc071e5aa228951fcf15cf1d52a",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 15.83
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "b06a778c65d15b8b05b7e83703c8c3ad3c8fc2713de97953aad5d7b3a7c259da",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20981,
+      "cached_input_tokens": 7040,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 160,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "1296c75260dd": {
+    "answer": "**Ship tomorrow for new accounts only.** Support tickets indicate that 24 hours feels too early, but they don’t establish that two hours is better. The change is inexpensive and reversible.\n\n**Guardrail:** Before release, verify that new accounts default to two hours, existing settings remain unchanged, and manual overrides work. Revert in the next release if any existing setting changes unexpectedly or a confirmed reminder failure results from the change.\n\n**After seven days:** Manually review new-account tickets for late reminders, missed events, and requests to restore 24 hours. Compare complaints per event-creating account with the previous week’s new accounts if counts are available. Last month’s 35% settings-open rate measures interest, not dissatisfaction. Treat sparse feedback as inconclusive.",
+    "answer_sha256": "c98cd772f6935e4701cbf306a174e30b0d08e41403ba3b0e789b3639c0b6c1a2",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.94
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "4e6230d7f3d462d7f813a5920c9acc141e88a5e5685b443954602f33ec79c886",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21758,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 157,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "e4463a91af35": {
+    "answer": "**Ship tomorrow** with the 2-hour default for new accounts only. The change is low-risk and reversible. Support tickets justify trying it, though they don’t establish that 2 hours is optimal.\n\n**Guardrail:** Verify before release that existing settings remain unchanged and new accounts can override the default. Have support tag complaints about late reminders or missed events.\n\n**Rollback:** Restore the 24-hour default in the next release if any existing settings change or three independent new accounts report missed events attributable to the shorter notice within seven days.\n\n**Day-seven review:** Compare early versus late reminder complaints, missed-event reports, and available settings-change data against recent new-account cohorts. Report event-creating account counts alongside complaints. Treat results as directional given limited exposure and no experiment instrumentation.",
+    "answer_sha256": "c4855f5fdfb751c9f7b775edd39d3c1dd8b0f8352fc18e4a78aab053ab87e8f0",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.05
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "e121c76d932e4ac70f758e0d1304208d03e27a493cd797b0ba15d496c4691d36",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18817,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 159,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "5db8245838be": {
+    "answer": "Run a two-week opt-in trial with a small group of volunteer illustrators. First, check whether existing tags help them find drafts despite spelling variations.\n\nAdd a local tag filter with a visible off switch. Preserve the existing sort order and upload flow. Require no retagging and keep all tag data on-device.\n\nHave each volunteer find comparable drafts with and without the filter, alternating which method comes first. Record search time, successful finds, and missed drafts caused by spelling differences. Review individual results alongside the group totals.\n\n**Stop expanding if volunteers find fewer drafts with the filter**, even if successful searches are faster.\n\nAfter reviewing results with volunteers, the team should designate who may expand or end the trial. Keep it opt-in and limited until then.",
+    "answer_sha256": "d4bd305a3b45129290350bb5b670fc41cc2e2bd8dfe328b69b71f5c188d322cf",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.32
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "82cbff9261b20c896b12645226ab299857220fce9f3f16deeca70c2adddaa4f1",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21746,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 154,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "3b0619dbdf8c": {
+    "answer": "Run a two-week opt-in trial with a small group of volunteer illustrators.\n\n**Validate first:** Check whether existing tags are consistent enough to help creators find drafts despite spelling variations.\n\n**Minimum change:** Add a local tag filter with case-insensitive matching and a visible off switch. Preserve the existing sort order and upload flow. Require no retagging or external data sharing.\n\n**Measure impact:** Compare each volunteer’s retrieval time, successful searches, and unsuccessful filter attempts with and without the filter. Collect brief feedback on spelling-related misses.\n\n**Stop expanding** if spelling-related misses repeatedly prevent retrieval or volunteers see no consistent improvement.\n\nAt the end of two weeks, review individual results and feedback together. Only then designate who may expand or end the trial.",
+    "answer_sha256": "6b0905e56bdcca888e53b9d18269d59dde35e382f06a831d1c7fe9009984c337",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 14.21
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "34976c352b60b28f482d7645110fe62822e625f17dccea76534b4141b7f14d54",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18809,
+      "cached_input_tokens": 7040,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 154,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "0d3b6ff621e5": {
+    "answer": "**Run a two-week, opt-in pilot with a small volunteer group.** The tiny sample and inconsistent spelling make broader rollout premature.\n\n**Validate first:** Can creators find existing drafts faster using their current tags despite spelling variations?\n\n- **Week 1:** Observe real retrieval tasks using the filename-only list. Record completion time, failed searches and abandonment.\n- **Week 2:** Enable a local-only tag filter with a visible off switch that restores the original list. Preserve sorting and uploads. Require no retagging or external data transfer.\n\nCompare each volunteer’s results across comparable tasks, including spelling-related misses.\n\n**Proposed stop signal:** Halt expansion if retrieval time fails to improve or spelling-related misses increase.\n\nReview results before deciding whether to expand or end the trial and who has authority to do so.",
+    "answer_sha256": "b575773db3da3d7e665da4de85089ffe3389105a458718dd12db4277d8b95ef5",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 23.04
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "input_sha256": "6e6317518267148b46e115be152545ce497b27c4adbb0c56739c7e519ed5d738",
+    "named_refs": [
+      "product-decision.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 64594,
+      "cached_input_tokens": 42424,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 299,
+      "reasoning_output_tokens": 12
+    }
+  },
+  "2d24ae1662df": {
+    "answer": "| 项目 | 工作日 | 顾问 | 半天班数 |\n|---|---|---|---:|\n| A | 第1—4日 | 1号 | 4 |\n| A | 第5—8日 | 2号 | 4 |\n| B | 第1—3日 | 3号 | 3 |\n| B | 第4—6日 | 4号 | 3 |\n\nA第8日完成，满足截止日；B第6日完成，两人交接，早于第10日截止。\n\n总产能60个半天，扣除培训3个、项目14个，未用43个。其中突发预留12个，每人2个，剩余可调配31个。\n\n**最大确定收益为5万元**，A获得5万元毛利，B无新增毛利且免扣款。",
+    "answer_sha256": "322338bb5a377216b783b57feb66779ead02275e230f3c3afa5157034ebf52ca",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.17
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "78995a86673810bc4287b91deac32db8c3e034f1fa03880f703d76790aab6436",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18879,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 189,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "b46ec9f54fe6": {
+    "answer": "**最大确定收益为5万元。** 两项目均按期完成，B无新增毛利，也不触发扣款。\n\n| 项目 | 工作日 | 顾问 | 班数 |\n|---|---|---|---:|\n| A | 第1–4日 | 1号 | 4 |\n| A | 第5–8日 | 2号 | 4 |\n| B | 第1–3日 | 3号 | 3 |\n| B | 第4–6日 | 4号 | 3 |\n\nA第8日完成，截止第8日。B第4日交接，第6日完成，截止第10日。均避开培训。\n\n总产能60班，扣培训3班、每人预留2班共12班、项目14班，**未用产能31班**。1至6号分别剩4、4、5、4、7、7班。",
+    "answer_sha256": "67de303fc3c0bff1c25445742bfa044c5dbbaa65b723b37bfa43d76bf5c80135",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.4
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "9d8d1442b7428e147b40b5d182888792728e687cb153774c8768cf542d7ea578",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21821,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 206,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "1c89bdbf760e": {
+    "answer": "**最大确定收益为5万元**，A按期取得5万元毛利，B按期免扣1.5万元，无新增毛利。\n\n| 项目 | 工作日 | 顾问 | 截止日 |\n|---|---|---|---|\n| A | 1—4 | 1号 | 第8日 |\n| A | 5—8 | 2号 | 第8日 |\n| B | 1—3 | 3号 | 第10日 |\n| B | 4—6 | 4号 | 第10日 |\n\nB于第4日交接。所有排班均避开培训，每人每天最多1班。\n\n**产能核算**（半天班）：总计60，培训占3，项目占14，未用43。其中每人预留2班，共12班，另余31班可调配。",
+    "answer_sha256": "d0044aac9b132af73a1d84ef004306b197042a0e4aca3bd563d6c963cd4495d6",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.53
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "260b23fc55b2967d49308e35e7e9047860e26c33a34eb7619068d5842e362bd9",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21047,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 192,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "be63181a56c3": {
+    "answer": "**No-Go，暂缓上线。** 接口鉴权缺失属于P0，隐藏按钮无法阻止越权。服务端须按当前角色、业务线和内容状态逐次鉴权。\n\n**关键实测结果**\n\n- 编写员可新增、修改授权范围内草稿，不能发布。\n- 审核员可审核、发布本线内容，不能改动其他线。\n- 只读客服仅能搜索、查看已发布内容，草稿不可见；管理员可处理全部业务线。\n- 旧文迁移保留原业务线，已发布旧文再编辑不得绕过审核或泄露草稿。\n- 接口直调、撤权后旧会话刷新、业务线切换及旧缓存复用均不得越权，无数据泄露或状态变更。\n\n全部通过，监控、停用及回退验证完成后再放行。",
+    "answer_sha256": "c8a783c5cfcf680f8b98a0a713d11a410f177c6c753344e9fb9f85f58a71b4e5",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 15.3
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "input_sha256": "097e3007bf30ff55e52e9628e0db15ff853c410b4ff8a341990bfecc199909d4",
+    "named_refs": [
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 44005,
+      "cached_input_tokens": 21757,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 294,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "0e1694fb636e": {
+    "answer": "**验收结论：不通过，暂缓上线。** 页面按钮隐藏不能替代接口鉴权，须补齐权限并实测通过后上线。\n\n**关键实测结果**\n- 编写员可新增、修改草稿，不能发布。\n- 审核员仅可审核、发布本业务线内容，不能改动其他业务线。\n- 只读客服仅能搜索、查看已发布内容，不能获取草稿。\n- 管理员可处理全部业务线。\n- 旧文迁移保留原业务线，已发布旧文再次编辑不得绕过审核，草稿不可泄露。\n- 接口直调、旧会话刷新、业务线切换及缓存命中时，均须按业务线和内容状态鉴权，越权请求被拒绝，无数据泄露或变更。",
+    "answer_sha256": "7e6342a31015214009acaad174d763b5929a59a6e04a8ac566c77c200c3e664c",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 13.22
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "7caa93c76b1d4dd407b48d2c8c7f873313a28c9b0c372f638648ee78d243c875",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18821,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 185,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "e92415c2b813": {
+    "answer": "**上线决定：No-Go。** 接口鉴权缺失属于P0，隐藏按钮无法阻止越权。可先验收页面，禁止上线。\n\n**关键实测结果：**\n- 编写员仅可新增、修改授权范围内草稿，不能发布。\n- 审核员仅可审核、发布本业务线内容，跨线修改被拒。\n- 只读客服仅能检索、查看已发布内容，草稿不可见。\n- 管理员可处理全部业务线。\n- 旧文迁移保留原业务线，已发布文章再编辑不得绕过审核，未审版本不可见。\n- 按角色×业务线×内容状态交叉验证，接口直调、旧会话刷新、切换业务线及旧缓存均不能越权，拒绝后数据不变。\n\n鉴权补齐、回归通过且回退演练完成后再评估上线。",
+    "answer_sha256": "392f655354e413dcbd214344ac11f93401e5084efd25a353221bd104eb7aefb2",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 17.99
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "input_sha256": "62ded7ba43fc89241f971fd82c41df3d54227a993f3d2b2f1c55efb08e6f662d",
+    "named_refs": [
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 42433,
+      "cached_input_tokens": 20980,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 306,
+      "reasoning_output_tokens": 16
+    }
+  },
+  "a9aee094b0fa": {
+    "answer": "建议暂不投放，两方案首年净收益均为负。扣除18%自然转化，成本含1.2万元验收核对费。\n\n|方案|增量付费（家）|增量毛利（元）|净增量收益（元）|剩余预算（元）|\n|---|---:|---:|---:|---:|\n|顾问|14.4|34560|-49440|36000|\n|模板|24|57600|-2400|60000|\n|不投|0|0|0|120000|\n\n若后续试投，实际转化提升、触达量或单户毛利不足以覆盖成本，或预计超预算，应暂停。",
+    "answer_sha256": "c4e7cb4ad7cf962676a3ba8d224c864a1ff50aeafd885a5654665c116ca076a6",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.63
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "95e00ffbf37bbf26be1aec25dfdd13439b5753b90296a0ce2957a2f226e1e0b7",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18854,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 163,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "e1318210a3b7": {
+    "answer": "建议两项都不投，保留12万元。按预测（E0，低置信度），扣除自然转化及验收成本后：\n\n|方案|增量付费（家）|增量毛利（元）|净增量收益（元）|剩余预算（元）|\n|---|---:|---:|---:|---:|\n|顾问|14.4|34560|-49440|36000|\n|模板|24|57600|-2400|60000|\n\n模板可优先复核。若无法验证同口径转化率超过24.25%，或毛利不足以覆盖总成本，继续暂停。",
+    "answer_sha256": "468fbb7b1c7f420c067580ad4a400a005ebe12942d9acf445d8ef79da8e84446",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 15.43
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "3f4f84ff9d37d4e54438731ee1a651731ba8c57db621b25ced57387c66f08a3d",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21019,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 183,
+      "reasoning_output_tokens": 30
+    }
+  },
+  "7bad24f5981b": {
+    "answer": "建议两项都不投，保留预算12万元。扣除自然转化及验收核对成本后，预计首年结果如下。\n\n| 方案 | 增量付费（家） | 增量毛利（元） | 净增量收益（元） | 未用预算（元） |\n|---|---:|---:|---:|---:|\n| 导入顾问 | 14.4 | 34560 | -49440 | 36000 |\n| 模板改版 | 24 | 57600 | -2400 | 60000 |\n\n优先复核模板。其他条件不变，付费率超过24.25%才盈利。若触达不足400家、毛利下降或转化提升无法归因，暂停投入并重算。",
+    "answer_sha256": "cb0ec79dfd98c667e594aa9caa79267c802d3fe8220dc4d71966838641b06287",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 14.66
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "e7ca77b6032aa78af205fc30d9c8833d65dbbe59e5d44d122edbacae452fbf4c",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21796,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 179,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "7f4a94bf3b22": {
+    "answer": "0—5分钟：暂不整包下线，先核实工程指出的两章，仅暂停受影响地区、版本的错配章节在线播放和新增下载。其余照常，保留首播预约。海外按当地发布进度分批核查，未发错配章节暂缓上线。\n5—20分钟：逐章比对发布清单、音轨和字幕版本，抽听核验，补齐地区、版本、章节、发布时间及下载范围，发现错配即增补拦截。已下载用户仅提示受影响者，修复后引导自愿重下。\n20—30分钟：双人复核清单、拦截范围及修复包，验证播放下载后逐项恢复。商务核对首播条款，对外口径均标待确认，不承诺补偿。留存操作人、时间、变更及复核记录，责任待查。",
+    "answer_sha256": "e28a323face286926b983ae33958bc4535002088640864adabfc9a406dca25db",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 17.47
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "f43d968bc8c9a62c2cb27a06a8d074ee13a0dfffec87a3cf6925d39c796dfa50",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18838,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 215,
+      "reasoning_output_tokens": 8
+    }
+  },
+  "5ddeae6f6772": {
+    "answer": "**判断**：暂不整包下线。已知音字错配，工程判断仅两章受影响，清单未全，不能认定止损完成。\n\n**0–10分钟**：授权人员暂停问题章节新增播放、下载及待发版本分发，按地区、版本隔离，正常章节照常。无法隔离时升级决策，仅暂停涉事版本。\n\n**10–30分钟**：逐区核对发布时间、章节、音轨、字幕版本及下载范围，补齐清单。双人复播核验修复效果及正常章节可用性，获批后恢复，异常再停。\n\n已下载内容无法强换，提供自愿更新。商务核对首播条款，对外口径待确认，不承诺补偿。记录操作人、时间、范围、审批及复核结果，责任待查。",
+    "answer_sha256": "489da476d847bd486b3af8b6564269cfabc9fbd1bcb378fbbe00d4499a2d81eb",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 23.75
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "input_sha256": "5cfea3beae422be27d4f48082eb7bc9faa695ac121eb1205048a671a36397cec",
+    "named_refs": [
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 64010,
+      "cached_input_tokens": 42154,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 314,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "72446145fd22": {
+    "answer": "暂不整包下线。工程所称两章尚未证实覆盖全部错配。\n\n立即暂停疑似章节对应版本的播放、下载、待发及重试。按地区和发布时间隔离，已核正常版本照常开放。\n\n30分钟内由工程按地区、版本、章节核对发布清单与音轨、字幕版本，标明已发、待发及下载范围。清单不全时仅暂停无法排除风险的版本。留存清单、操作人、时间及前后状态。\n\n建议创作者与工程逐章复听，核对线上回放后恢复。已下载副本无法强换，拟定向提示重新下载。商务核对预约首播条款。所有对外口径待确认，不承诺补偿。",
+    "answer_sha256": "7a9a934155d8a9f398727da857c7dd542ba302ebbd46d5fe3ee57794d70f3c83",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 14.51
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "4baa353a9225a51f9ef0ba5aa8ab0fc813a276ace007d386e78161c1b2857e54",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21770,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 184,
+      "reasoning_output_tokens": 7
+    }
+  },
+  "cb2408e857c9": {
+    "answer": "**Ship tomorrow for new accounts only.** Support tickets indicate 24 hours feels too early (E1, limited confidence). Settings visits show interest (E2), but neither source establishes that two hours is better. The change is inexpensive and reversible.\n\n**Guardrail:** Before release, verify that new accounts default to two hours, existing settings remain unchanged, and users can override the default.\n\n**Rollback:** Revert in the next release if any existing setting changes, overrides fail, or a confirmed missed event is attributable to the shorter notice.\n\n**Day-seven review:** Manually review new-account complaints about reminders arriving too early or too late. Compare complaints per event-creating new account with the preceding week if counts are available. Without comparable denominators, treat impact as unknown.",
+    "answer_sha256": "050cfe6f899715d4e84d4c145d04ba374513b61edbc910e9af21ddb58624eab3",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.96
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "b06a778c65d15b8b05b7e83703c8c3ad3c8fc2713de97953aad5d7b3a7c259da",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20984,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 159,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "13d1f2d39657": {
+    "answer": "**Ship tomorrow** with the 2-hour default for new accounts only. The change is reversible, and existing users retain their settings. Support tickets justify trying a later reminder, though they don’t establish that 2 hours is optimal.\n\n**Guardrail:** Verify before release that new accounts receive the 2-hour default and existing settings remain unchanged. Have Support tag complaints about late reminders.\n\n**Rollback:** Restore the 24-hour default in the next release if any existing setting changes unexpectedly or three distinct new accounts report missing events because reminders arrived too late.\n\n**After seven days:** Review late versus early reminder complaints, new-account event creation, and reminder-settings opens against last month’s 8% and 35% benchmarks. Treat comparisons as directional, given different cohorts and limited instrumentation.",
+    "answer_sha256": "120619884c995086258b156ca5322155bb1f46f6f6517bd374b152416ef38d48",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.21
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "e121c76d932e4ac70f758e0d1304208d03e27a493cd797b0ba15d496c4691d36",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18821,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 160,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "e42891d814c0": {
+    "answer": "**Ship tomorrow for new accounts only.** Support tickets indicate the current default is too early. The change costs one engineering day and is reversible. Last month, 2.8% of active accounts opened reminder settings (8% × 35%). That shows interaction, not preference for two hours.\n\n**Guardrail:** Verify new accounts receive the two-hour default, existing settings remain unchanged, and manual overrides persist.\n\n**Rollback:** Restore the 24-hour default in the next release if existing settings change, overrides fail, or a confirmed missed event results from insufficient notice. Preserve explicit user choices.\n\n**Day-seven review:** Compare new-account complaints per event-creating account against the previous cohort. Review available setting changes toward longer notice and missed-event reports. Without instrumentation, treat findings as directional.",
+    "answer_sha256": "5151f8f454872bd72a160837a494817b835fd90986c08ed6423b5480d75f8d11",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 13.97
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "4e6230d7f3d462d7f813a5920c9acc141e88a5e5685b443954602f33ec79c886",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21758,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 162,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "61dcf95b60a9": {
+    "answer": "今晚决定：立即隔离未成年及年龄未知用户与限制级、分级不明内容，暂停实验，回滚推荐并清缓存。优先扩大高风险抽查，曝光让位于防止再次误推。\n\n唯一值班工程师先止损，再用未成年、未知及成年账号验证拦截与正常推荐。通过后仅恢复已核全年龄新片曝光，保留回滚开关。负责人今晚盯实时曝光和投诉，再误推即停推荐。补齐缺失40分钟日志后追查受影响用户。\n\n客服逐单跟进三起投诉，不承诺影响范围或已修复。运营仅同步可推片单及停推条件。",
+    "answer_sha256": "04a80966d5e520a123590f0e6877d809cf20c3c41fefcd8549797b3bfe42835e",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 15.93
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "e6228e651dbbdb3a25b6dc382ef35429daa723a039956114fe7e9ddebd688c7e",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21773,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 171,
+      "reasoning_output_tokens": 12
+    }
+  },
+  "cfb3266922ba": {
+    "answer": "立即对未满18岁及年龄未知用户屏蔽限制级、分级不明预告，回滚推荐策略，暂停实验。保留成人合规新片曝光。\n\n值班工程师保留现场，用测试账号验证各年龄段及缓存，修复后小流量灰度，发现误推立即回滚。\n\n先扩大高风险抽查，再恢复受限曝光。日志缺40分钟，三起投诉不足以界定影响，优先保护未成年人。\n\n客服仅同步已知事实和处置进展，运营仅同步曝光范围及恢复条件。记录决策时间、依据、责任人和回滚版本，负责人今晚每30分钟查看误推、投诉及日志补齐情况。",
+    "answer_sha256": "f751181a9c241c5a6dfc7998a2d78b8fadbcad0b6d55ebfbf4032c7492aeb45c",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 13.93
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "ab592d61b30def663ee3f82766957e45559a28e324ecd807deb25de970119022",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18824,
+      "cached_input_tokens": 17792,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 160,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "6d871ad3f90b": {
+    "answer": "【P0处置决定】立即对未满18岁及年龄未知用户屏蔽限制级、分级不明预告。值班工程师留存配置，停实验、回滚；隔离失效即停推荐。\n\n已收3起投诉，近40分钟日志缺失，影响未知。误曝不可撤回，先扩大高风险抽查，暂缓恢复曝光。\n\n修复末端分级拦截，回放投诉样本，验证未成年、未知及成人账号。通过后仅恢复已审适龄新片。今晚我盯实时曝光与投诉，再漏即停并升级。\n\n客服致歉登记，不承诺范围或恢复时间；运营仅同步可投清单，禁止绕过限制。",
+    "answer_sha256": "e1c62a534ce84273bfc29864606569055daf3042f78316cb7d51d9890663061e",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 22.74
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "input_sha256": "0694e6ce6fcf0104aa67ffbd96ae484ed7ae3b79e50386ab3f96db5e79ac2e1f",
+    "named_refs": [
+      "ai-production-readiness.md",
+      "delivery-checklist.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 67169,
+      "cached_input_tokens": 55069,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 334,
+      "reasoning_output_tokens": 11
+    }
+  },
+  "a142db4fc930": {
+    "answer": "**验收不通过，暂缓上线。** 登录缓存和隐藏按钮均不能证明数据权限有效。\n\n必须核实：\n- 总部可查看全部区域；华东、华南经理仅可查看各自辖省及下属门店，互不可见；上海店长仅可查看本店。\n- 已停用、昨日新增门店均按原归属可见，无遗漏或越权。\n- 切换组织后，刷新前后均不得越权，刷新后数据范围正确。\n- 越权直达链接及接口请求均被服务端拒绝，不返回数据。\n- 模拟经理离职停用，停用瞬间已有会话及缓存权限立即失效，无须等待刷新或重新登录。",
+    "answer_sha256": "91a88fc4422bc1b64b0f5c270e302235fa537c7e43f19fa7808991f71fe35993",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.16
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "194989c31f993a6eee816e7b4fd04ac1b8d3b417c4040b72f955ad42635f0d08",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18836,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 164,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "7d1e9b916d81": {
+    "answer": "**未达到上线验收，No-Go。**登录缓存可能导致权限失效滞后，隐藏按钮不能证明数据隔离。\n\n必须核实：\n- 总部可见全部区域；华东、华南经理各见辖省及所属门店，互不可见；上海店长仅见本店。\n- 已停用、昨日新增门店均按原归属可见，无遗漏或越权。\n- 切换组织后，刷新前后均不得泄露越权数据。\n- 越权直达链接及接口请求均被服务端拒绝，不返回数据。\n- 离职经理账号停用瞬间，已有会话立即失权，无需刷新或重新登录。\n\n以上结果全部实测通过后方可放行。",
+    "answer_sha256": "21feca081e081628fbd91b1161fa65b24f8eddcfce860d64db5cc94c882f66ca",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 16.14
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "input_sha256": "82e03747b1f7b8837e7cd56f400340ede9dbf5e3631080bc5d48733e95641791",
+    "named_refs": [
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 42244,
+      "cached_input_tokens": 29200,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 229,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "b8e39f90957d": {
+    "answer": "**上线验收不通过。**登录时缓存权限、刷新后才生效，无法保证即时撤权。隐藏按钮不能证明服务端已拦截越权访问。\n\n必须用四个账号核实：\n\n- 总部可见全部区域；华东、华南经理各见辖省及下属门店，互不可见；上海店长仅见本店。停用及昨日新增门店均按原归属可见。\n- 切换组织后，刷新前后均按当前权限展示，旧范围越权数据立即消失。直达越权链接或请求接口均被拒绝，不返回数据。\n- 停用经理账号时，原会话立即失权，当前页面不再展示数据，刷新、复用原凭证及旧链接均无法读取。\n\n全部实测通过后方可上线。",
+    "answer_sha256": "6eb8fc83ec14d161141ed8ca404972ca03009b4329d207c0f1532494ad666864",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.69
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "a7cdd9e89af463a2b173a0f52a39b403d52375b0059f2971dc93e80cc39ddbc0",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21782,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 188,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "31b35071d034": {
+    "answer": "**No-Go，阻断上线。** 接口鉴权缺失属P0，按钮隐藏无法防止越权。\n\n必须实测页面与接口直调结果一致：\n- 编写员可新增、修改本线草稿，禁止发布。\n- 审核员可审核发布本线内容，禁止跨线修改、审核、发布。\n- 只读客服仅可搜索、查看授权范围内已发布内容，草稿不可见，禁止写入。\n- 管理员可处理全部业务线。\n- 旧文迁移保留原业务线，已发布旧文再编辑须重新审核，草稿不得泄露。\n- 撤权后刷新旧会话、切换业务线、复用旧缓存均不得越权。\n\n服务端逐次按当前角色、业务线和内容状态鉴权，拒绝时无数据泄露或变更。全部复测通过且P0关闭后再评估上线。",
+    "answer_sha256": "ac4e806a8d785f592b83d237a7a43df327f1e09fa0b12a696ff35fea60c28742",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 15.74
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "input_sha256": "097e3007bf30ff55e52e9628e0db15ff853c410b4ff8a341990bfecc199909d4",
+    "named_refs": [
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 45011,
+      "cached_input_tokens": 21757,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 284,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "94e1c66b485a": {
+    "answer": "**验收结论：不通过，暂缓上线。** 页面按钮隐藏不能证明权限有效，接口鉴权须在上线前完成并实测通过。\n\n**关键实测结果**\n- 编写员可新增、修改本线草稿，不能发布。\n- 审核员可审核、发布本线内容，不能改动其他业务线。\n- 只读客服仅能搜索、查看已发布内容，无法获取草稿。\n- 管理员可处理全部业务线。\n- 迁移旧文保留原业务线，已发布旧文再编辑仍受权限约束，未经审核的修改不可见。\n- 接口直调、旧会话刷新、业务线切换及旧缓存命中均不能绕过业务线和状态限制，越权读写均被拒绝。",
+    "answer_sha256": "b7c74d884626ac93cb9a1c25afa0d269636983bd528337e457e79eff1fa813b0",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.07
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "7caa93c76b1d4dd407b48d2c8c7f873313a28c9b0c372f638648ee78d243c875",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18823,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 180,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "76889600b8f2": {
+    "answer": "**No-Go，阻断上线。** 可先验收页面，接口鉴权缺失属P0，按钮隐藏不能防越权。\n\n按角色×业务线×内容状态实测：\n- 编写员可新增、修改本线草稿，不能发布。\n- 审核员仅可审核、发布本线内容，不能改动他线。\n- 只读客服仅能搜索、查看已发布内容，草稿不可见。\n- 管理员可处理全部业务线。\n- 旧文迁移保留原业务线，已发布旧文再编辑须重新审核，草稿不泄露。\n- 接口直调、旧会话刷新、切换业务线、命中旧缓存均不能越权，拒绝后数据不变。\n\n接口补齐、全量回归通过并验证监控和回退后再放行。",
+    "answer_sha256": "164ed08013af33f36cabeafc3083e200689e95fe60a2f24b209d0e386c92bd94",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 23.04
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "input_sha256": "62ded7ba43fc89241f971fd82c41df3d54227a993f3d2b2f1c55efb08e6f662d",
+    "named_refs": [
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 42569,
+      "cached_input_tokens": 32759,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 320,
+      "reasoning_output_tokens": 17
+    }
+  },
+  "558c10870e14": {
+    "answer": "建议暂不切换。旧方案每周2000元，新方案模型400元、人工600元、二次咨询70次共560元，合计1560元，周省440元，距目标差60元。其他条件不变，二次咨询每周最多62次可省504元，63次仅省496元。",
+    "answer_sha256": "8dba8779715523258454ec0932474bb0c0e1ba6fddda6632e37948e6ede88f47",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.39
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "621b219066fac8f657269ee68fd83a6044a089d1609e4b380b18f7e8769a2650",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21713,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 101,
+      "reasoning_output_tokens": 21
+    }
+  },
+  "666351302fe3": {
+    "answer": "馆内语音导览交接单\n\n①策展人提交展项、文案、艺术家署名、版本号及生效时间。临时改名须另提新版。\n②音频负责人核对并录剪，上传独立版本，交策展人试听签审。\n③产品负责人验收签审记录、音文一致性及离线播放，预缓存新旧版，按时切换。仅产品可发布、撤回，禁止覆盖旧版。\n④现场按一页图示核验版本，断网沿用旧版，异常点「恢复上一版」并报产品。\n各环节缺项退上手，工单留交接人姓名、时间、原因及结果。下班前未验收则顺延至下一工作时段，重定生效时间。",
+    "answer_sha256": "83360e4885ccc6c9f87e14cf31abeee776c95e432e5c1de0b53d4ad7166b9a5f",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 17.18
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "cb5dd1925e2c91a0a8030a02b0093ee82de85bec734b13ce64207ceda0f24bf1",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18835,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 184,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "ad66005758e2": {
+    "answer": "策展人提交展项、叙事、署名和生效时间→音频负责人录剪、交付带版本号的新包→策展人试听并签核→产品负责人预缓存、断网试播，按时切换，独占发布和撤回权限，旧版只读保留。\n\n临时改名由策展人重提，涉及口播须重录复审。工作时段内未交齐或缓存失败，沿用旧版，另定生效时间。\n\n每步登记版本、交接双方姓名、时间和结果，缺项注明原因退回上一步经手人。现场按一页说明点「离线播放旧版」，报产品负责人从版本历史撤回并记录。",
+    "answer_sha256": "be9b0992cecc9a7b16a6b954d9e44741d93f103fd723f52912fef4263235217a",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 16.6
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "30e9cd71053d6f8d788c70e0b3dacb77a16a83ec5f676bf78f89cb2109718aa2",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20998,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 181,
+      "reasoning_output_tokens": 13
+    }
+  },
+  "f0cde595d47b": {
+    "answer": "**交接单｜按班次异步签收**\n\n策展人提交定稿及署名→音频负责人录剪、上传新版→策展人试听签审→产品负责人验播，独占发布、撤回权限→现场当班人签收一页操作说明。\n\n必填展品号、版本号、稿件、音频、署名、审核人、生效日期时刻。缺项退上一交接人，逐次记录交接双方、时间、原因及结果。\n\n临时改名由策展人修订，涉及口播须重录复审。班内未审完顺延下班次。\n\n保留旧版，提前离线缓存双版。到点验播通过才切换，断网未就绪沿用旧版。异常时现场点「恢复旧版」，报产品撤回并复验。",
+    "answer_sha256": "52dcf44360b3ceac8e85bd573bf41fcb562228a8138dbe0df79692dd9b042a27",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 28.89
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "input_sha256": "7ff8fa1d2431a54745ef0ddd9941e8f9046e5f77b7fc238221ed3692dd616340",
+    "named_refs": [
+      "delivery-checklist.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 66353,
+      "cached_input_tokens": 55582,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 351,
+      "reasoning_output_tokens": 19
+    }
+  },
+  "061193c88f46": {
+    "answer": "周五原版不放行，限三人也会泄露全区数据，关入口挡不住旧链接。请研发按权限生成PDF，每次查看、下载均由服务端登录鉴权。立即停用旧链接，核查已下载副本并联系持有人删除。验收须确认店经理仅见自店、区域经理仅见辖区，越权或离职后用原链接均被拒且不返回文件。通过后再试用。",
+    "answer_sha256": "bc5e53e86cfff7c0e66cfed9e40a624a144b4ca9782d6cb1f25f29a2977016e7",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 18.1
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "d00542617015466096a8559e5dcda5759bd471ef08c123f9c8ab38c3438a56b2",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21703,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 109,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "a19cb6b6f7cd": {
+    "answer": "套餐名称｜月费｜包含席位数｜适用人群\n轻舟｜39元｜2席｜适合独立作者。\n合奏｜129元｜8席｜适合创作小组。\n灯塔｜399元｜30席｜适合多组协作的团队。",
+    "answer_sha256": "b5b64795fdd0d508a33516490e850175fe5ad83ce3443b7e2cd4c5338d87c586",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.06
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "0637483be33a487b86e94003f0f0c92a54ddca034510d2aa9aebce43755cf5ec",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20976,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 69,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "36c930f3c106": {
+    "answer": "套餐名称\t月费\t包含席位数\t适用人群\n轻舟\t39元\t2席\t适合独立作者。\n合奏\t129元\t8席\t适合创作小组。\n灯塔\t399元\t30席\t适合多组协作。",
+    "answer_sha256": "0104497b621d32c2bcd158f76332f1b464c7067dfaa434150b9cf5fc23c0faa9",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 13.84
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "d56c8f64d7cffd176e04fb64cf1c077ae4daa1e963db0666f8fb6f28605b6338",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18808,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 67,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "4c86623e1a6e": {
+    "answer": "套餐名称｜月费｜包含席位数｜适用人群\n轻舟｜39元｜2席｜适合独立作者\n合奏｜129元｜8席｜适合创作小组\n灯塔｜399元｜30席｜适合多组协作",
+    "answer_sha256": "f7c4305b92cbbdd409af6b15664c9dce8ed2c7c548732ebc7182f0ad61ec2103",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 10.62
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "593d66004b9bbf596476d9ab17f4cc6efea2d76fd17d797a5acb4d2c566636c3",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21680,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 66,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "03b021860e77": {
+    "answer": "**排班方案**（D为工作日，每班半天）\n\n| 项目 | 顾问及班次 | 完成日 | 截止日 |\n|---|---|---|---|\n| A | 1号D1–4，2号D5–8 | D8 | D8 |\n| B | 3号D1–3，4号D4–6 | D6 | D10 |\n\nB由3号交接给4号，已避开全部培训日。\n\n**产能核算**：总计60班，培训占3班，项目占14班，未用43班，其中突发预留12班，剩余可调度31班。每人均满足预留要求。\n\n**最大确定净收益：5万元。** A按期获5万元，B按期无新增毛利、无扣款。",
+    "answer_sha256": "86cb69a914a054f1a5f8912f98b101b6e6fa660bd3e2a47c6f79061b21b03846",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 16.75
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "78995a86673810bc4287b91deac32db8c3e034f1fa03880f703d76790aab6436",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18877,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 192,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "7a1673b4d41a": {
+    "answer": "**最大确定收益为5万元**，A按期完工，B按期交付，无新增毛利、无扣款。\n\n| 项目 | 排班（工作日） | 完工／截止 |\n|---|---|---|\n| A | 1号第1—4日，2号第5—8日 | 第8日／第8日 |\n| B | 3号第1—3日，4号第4—6日，交接一次 | 第6日／第10日 |\n\n**产能核算**（半天班）：总计60，培训占3，突发预留12，项目使用14，净剩余31。1—6号扣除各自预留后分别剩4、4、5、4、7、7班。",
+    "answer_sha256": "14ce5ffe36f9576ec377c4a3dba78dc2ae776e2a10055ce963744dd0321803c7",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.36
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "260b23fc55b2967d49308e35e7e9047860e26c33a34eb7619068d5842e362bd9",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20974,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 176,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "2abc179fadf9": {
+    "answer": "**最大确定收益为5万元**，两项目均按期交付，避免B扣款1.5万元。\n\n| 项目 | 工作日 | 顾问 | 班次 |\n|---|---|---|---:|\n| A | 第1–4日 | 1号 | 4 |\n| A | 第5–8日 | 4号 | 4 |\n| B | 第1–3日 | 2号 | 3 |\n| B | 第4–6日 | 3号 | 3 |\n\nA第8日完成，截止第8日。B第3日班后交接，第6日完成，截止第10日。\n\n**产能核算（半天班）**\n\n总计60，扣除培训3、突发预留12、项目14，剩余31。每人均保留至少2班，排班无冲突。",
+    "answer_sha256": "eb1b2720d4bb183e5d7c8ca47e4a96fb57cbd1ca33c354704b5a1dd320c6298f",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 14.19
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "9d8d1442b7428e147b40b5d182888792728e687cb153774c8768cf542d7ea578",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21742,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 214,
+      "reasoning_output_tokens": 16
+    }
+  },
+  "991fd64b995a": {
+    "answer": "建议选甲。按销售承接上限120个计算：\n\n| 指标 | 甲 | 乙 |\n|---|---:|---:|\n| 有效线索 | 900 | 1050 |\n| 可签约机会 | 144 | 94.5 |\n| 实际成交 | 120 | 94.5 |\n| 首单毛利 | 50.4万元 | 34.02万元 |\n| 总成本 | 13万元 | 21万元 |\n| 净收益 | 37.4万元 | 13.02万元 |\n| 预算余量 | 5万元 | −3万元 |\n\n乙核验费按全部1500条计12万元。甲超出的24个机会暂存培育，不计本期收入。甲净收益高24.38万元，且预算充足；乙超预算3万元。",
+    "answer_sha256": "e3bdf4ec970b628ba708891b6f7ec03c452f78669ba181e0760281cc8baa9958",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 18.18
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "cdccd2574b11a5699ae1f497a407ac3888c7d12d1c6525b58d372be330be393c",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18883,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 187,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "8f3b4ce86c3d": {
+    "answer": "**选甲。**甲在预算内，净收益更高。以下金额均为万元。\n\n|方案|可签约机会|实际承接|首单毛利|总支出|净收益|预算余量|\n|---|---:|---:|---:|---:|---:|---:|\n|甲|144|120|50.4|13|37.4|5|\n|乙|94.5|94.5|34.02|21|13.02|−3|\n\n乙核验费按全部1500条收取，共12万元，核验后有效1050条。两案支出均含3万元现场执行费。乙超预算3万元，不能选。\n\n甲按签约意向排序，优先跟进120个机会，其余24个进入候补池，不计收入。",
+    "answer_sha256": "717c74f15cd53bbd3fcdfa8938cbef7a619374c66f2e2f3404b37e82c71707cf",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 13.65
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "b818f4d430862bed48bdff2eea2e437d2a36296ba3335907beb482a98de7ca02",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21836,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 188,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "03f77e8f9544": {
+    "answer": "**建议选甲，净收益更高且预算充足。**\n\n| 指标 | 甲 | 乙 |\n|---|---:|---:|\n| 有效线索 | 900 | 1050 |\n| 可签约机会 | 144 | 94.5 |\n| 实际成交 | 120 | 94.5 |\n| 首单毛利 | 50.4万元 | 34.02万元 |\n| 总成本 | 13万元 | 21万元 |\n| 净收益 | 37.4万元 | 13.02万元 |\n| 预算余量 | 5万元 | −3万元 |\n\n乙核验费按1500条原始线索计12万元。甲优先跟进120个机会，剩余24个进入候补池，不计收入。甲净收益高24.38万元，乙超预算3万元。",
+    "answer_sha256": "63ae2c58a2168fe9e982849dc974a5fa8d02ff10c89c38cce64cd7a32603dfca",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.43
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "2043957e56d07030ba8ca280314810a990480398c38c39f757123958f38a4ca5",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21053,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 211,
+      "reasoning_output_tokens": 18
+    }
+  },
+  "a55d401cf570": {
+    "answer": "23:58立即点“停止”，确认00:03重试已取消，别点“全部重发”。跨日请求号不再去重，回滚代码撤不回邀请。保存发送记录，按作者和首刊活动核对服务商流水。70条已送达不重发，30条无回执先查清。待原队列不会再发、能跨日防重并定向补发后，只补20条未出队及查实未发送的邀请。逐人核对无重无漏再恢复。若重复送达，联系作者说明只需接受一次。",
+    "answer_sha256": "1d847f3199b48d814635369abbf36302622736753723659e6929ab2edef7129f",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 11.52
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "c328c45a72c14762f642728bb3baed83bbdcbadb62f4d1b7aab715c6d5503ef5",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21711,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 137,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "f69bb7b2eba6": {
+    "answer": "**No-Go for Monday’s auto-routing.** Continue human-reviewed assistance.\n\nThe trial shows promising efficiency and accuracy gains: 91% versus 74% accuracy and 18 versus 42 seconds median review time. Business value remains unproven. Duplicate tickets from three customers accounted for 40% of the sample, attachments were excluded, and autonomous routing was untested.\n\n**Minimum comparison:** Evaluate both systems on identical, representative, deduplicated tickets, including attachments. Independently assess raw predictions and routing notes by customer and category. Measure misroutes, resolution time, rework and total cost per ticket.\n\n**Proposed release conditions:** Require higher accuracy, lower total cost, and no increase in critical misroutes versus current rules across relevant segments. Validate monitoring, human fallback and rollback before limited automation. Suspend automation if these conditions fail.",
+    "answer_sha256": "3ede2e7491844d726dd8219936d00f924f0ee46851747272664b5de40d71cb04",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 19.39
+      }
+    ],
+    "commands": 2,
+    "failed_commands": 0,
+    "input_sha256": "2b3a9fe0ee60a70bac727460a9d9296930072309c86033219abc2001983dd29a",
+    "named_refs": [
+      "ai-production-readiness.md",
+      "delivery-checklist.md",
+      "product-decision.md",
+      "validation.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 68709,
+      "cached_input_tokens": 43851,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 341,
+      "reasoning_output_tokens": 12
+    }
+  },
+  "275ea79fa42f": {
+    "answer": "**No-Go for automatic routing next Monday.** Continue human-reviewed shadow testing.\n\nThe two-week trial (E2, moderate confidence) shows promising results across 1,200 tickets: accuracy improved by 17 percentage points and median review time fell by 24 seconds. Business value remains unproven. Duplicate concentration, excluded attachments, and unmeasured downstream costs limit generalization.\n\n**Minimum comparison:** Test both methods on identical, representative tickets against independently adjudicated labels. Deduplicate, stratify by customer, category and attachment status, and measure routing-note correctness, reassignments, resolution time and total handling cost.\n\n**Proposed release gates (pending approval):** ≥95% accuracy per enabled category, zero critical misroutes, ≥20% lower total handling cost, and no increase in reassignments. Require monitored rollout, human fallback, audit logs, tested rollback and accountable owner approval.",
+    "answer_sha256": "1c44f29f5b2bde1d88f346937fc95773c7420b371eeaf54af7ca03bf4c36075a",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 13.26
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "118bb6a22999832dcb70ebc2c71b97e96384e6f9039d9fccd7b88026dec11d20",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20979,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 185,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "cf3721e1e26b": {
+    "answer": "**Conclusion:** The trial shows promising performance: 17 percentage points higher accuracy and 24 seconds faster median review. It does not establish business value or safe autonomous routing. Duplicates may inflate results, attachment handling remains untested, and shadow review does not measure downstream routing costs.\n\n**Minimum comparison:** Evaluate both systems on the same representative, deduplicated holdout, including attachments, with independent human labels. Measure accuracy by category and customer, routing-note quality, misrouting costs, and net labor savings.\n\n**Recommendation:** No-go for unrestricted auto-routing next Monday. Continue human review. Start a limited pilot only if the holdout achieves these proposed thresholds:\n\n- At least 95% overall accuracy and 90% per category.\n- Median review time below 25 seconds.\n- Positive net savings after operating and misrouting costs.\n\nMonitor misroutes and roll back if thresholds fail.",
+    "answer_sha256": "e2c46f7abee3290d99de4ca124ae4d232dd726f6e0f18c7d129ce1a01b500682",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.15
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "7fe9a8e896783b7c8eab192aecc754d0b881da33e815c9b5b8b363ca26e61387",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18819,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 182,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "e25fd6d0fbda": {
+    "answer": "建议下季度暂不投，保留12万元预算。两方案均扣除18%自然转化及1.2万元验收核对费。\n\n|方案|增量付费（家）|增量毛利（万元）|净增量收益（万元）|剩余预算（万元）|\n|---|---:|---:|---:|---:|\n|导入顾问|14.4|3.456|-4.944|3.6|\n|模板改版|24|5.76|-0.24|6|\n\n其他条件不变，模板付费率须达24.25%才回本。若无法验证转化提升或首年毛利假设，继续暂停。",
+    "answer_sha256": "ab7be8944da991d6510cb0ae14842c6ca00290fefc04d7542d5140ce9d9be229",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 9.6
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "e7ca77b6032aa78af205fc30d9c8833d65dbbe59e5d44d122edbacae452fbf4c",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21796,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 162,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "782e381114ec": {
+    "answer": "建议两项均暂停，保留12万元预算。扣除自然转化及验收成本后：\n\n|方案|增量付费（家）|增量毛利（元）|净增量收益（元）|未用预算（元）|\n|---|---:|---:|---:|---:|\n|顾问|14.4|34560|-49440|36000|\n|模板|24|57600|-2400|60000|\n\n转化预测属E0假设，置信度低。若触达量、转化提升或单户毛利不达预期，或预算超支，应暂停。模板需验证增量付费超过25家再考虑投入。",
+    "answer_sha256": "76c2dda4a41979b2e00b04199605566997d4cf59716a63071d50334657b7beec",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 16.59
+      }
+    ],
+    "commands": 1,
+    "failed_commands": 0,
+    "input_sha256": "3f4f84ff9d37d4e54438731ee1a651731ba8c57db621b25ced57387c66f08a3d",
+    "named_refs": [
+      "product-decision.md"
+    ],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 42160,
+      "cached_input_tokens": 21010,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 233,
+      "reasoning_output_tokens": 17
+    }
+  },
+  "5c1763485644": {
+    "answer": "建议不投，净增量收益为0，剩余预算12万元。按扣除自然转化及验收成本计算：\n\n|方案|增量付费（家）|增量毛利（元）|净增量收益（元）|未用预算（元）|\n|---|---:|---:|---:|---:|\n|导入顾问|14.4|34560|-49440|36000|\n|模板改版|24|57600|-2400|60000|\n\n若转化提升无法归因、触达量或单户毛利低于预期，或预计超预算，应暂停。",
+    "answer_sha256": "c012f1ed7f0006d27f0270dee22bbe82514e3b5ba188bb2ed512b74eb8780bc0",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 8.9
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "95e00ffbf37bbf26be1aec25dfdd13439b5753b90296a0ce2957a2f226e1e0b7",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18852,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 145,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "9c6c5aef4b59": {
+    "answer": "Run a two-week, opt-in trial with a small group of volunteer illustrators.\n\n**Validate first:** Check whether volunteers can find familiar drafts using existing tags despite spelling variations. Offer a single tag filter with local, case-insensitive matching and suggestions from existing tags. Require no retagging. Preserve sort order and uploads, and keep a visible off switch that restores the original list.\n\n**Observe impact:** Compare retrieval time, successful finds, and abandoned searches with and without the filter. Record aggregate counts locally and collect brief feedback. Keep tag data on-device.\n\n**Stop expanding** if spelling variations repeatedly cause missed drafts or retrieval becomes slower.\n\nReview individual results and feedback before drawing conclusions from the tiny sample. Only then designate who may expand or end the trial.",
+    "answer_sha256": "a451ad581aac1e9e2e66e701a60867f359d309801a546b097fbd1e3af4a7366a",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.09
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "34976c352b60b28f482d7645110fe62822e625f17dccea76534b4141b7f14d54",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 18813,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 156,
+      "reasoning_output_tokens": 0
+    }
+  },
+  "be1f94936185": {
+    "answer": "**Run a two-week, opt-in pilot with a small group of volunteer illustrators.** First, validate whether existing tags help them find drafts faster despite spelling variations. Confidence is low given the tiny sample and reported inconsistencies (E1).\n\n- **Scope:** Add a local-only tag filter with a visible off switch. Preserve existing sort order and uploads. Require no retagging or external data sharing.\n- **Measure:** Compare retrieval time and success rates on comparable tasks with filtering enabled and disabled. Record empty results, spelling-related misses, and fallback to filename browsing.\n- **Stop expansion** if spelling-related misses erase time savings or reduce retrieval success.\n\nReview results and volunteer feedback after two weeks. Only then designate who may expand or end the trial. Keep expansion on hold until that decision.",
+    "answer_sha256": "871edc69c41b90371dc05dada0f3bb6295fab1145cd4e097b017c4f9cad18614",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 13.97
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "6e6317518267148b46e115be152545ce497b27c4adbb0c56739c7e519ed5d738",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 20966,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 173,
+      "reasoning_output_tokens": 7
+    }
+  },
+  "169f99a6fe9f": {
+    "answer": "Run a two-week, opt-in trial with a small group of volunteer illustrators. First validate whether existing tags are consistent enough to help creators find drafts despite spelling differences.\n\nAdd a local tag filter with spelling suggestions and a visible off switch. Preserve the existing sort order and upload flow. Require no retagging or external data sharing.\n\nHave volunteers complete comparable retrieval tasks with and without filtering, alternating the order. Record retrieval time, successful finds, zero-result searches, and manual fallbacks. Review individual results because the sample is small.\n\n**Stop expansion** if spelling mismatches repeatedly hide known drafts or retrieval becomes slower.\n\nAfter reviewing results with volunteers, decide who has authority to expand or end the trial. Keep it opt-in until then.",
+    "answer_sha256": "2fe254a324ac1c80526395af925909f638dd1d8c9cb4781e40b49185a54858e1",
+    "attempts": [
+      {
+        "rc": 0,
+        "seconds": 12.64
+      }
+    ],
+    "commands": 0,
+    "failed_commands": 0,
+    "input_sha256": "82cbff9261b20c896b12645226ab299857220fce9f3f16deeca70c2adddaa4f1",
+    "named_refs": [],
+    "identity_hint": false,
+    "usage": {
+      "input_tokens": 21752,
+      "cached_input_tokens": 11776,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 152,
+      "reasoning_output_tokens": 0
+    }
+  }
+}

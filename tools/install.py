@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from evals.checks.blind import CURRENT, runtime, runtime_id  # noqa: E402
+from evals.checks.blind import AVAILABLE, CURRENT, runtime, runtime_id  # noqa: E402
 from evals.checks.core import FILES, check, pairs  # noqa: E402
 
 MANIFEST = ".ai-pm-install.json"
@@ -34,14 +34,14 @@ def digest_bytes(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
-def checked_runtime() -> dict[str, bytes]:
+def checked_runtime(group: str) -> dict[str, bytes]:
     check()
-    files = runtime(CURRENT)
+    files = runtime(group)
     if set(files) != set(FILES):
-        fail("current runtime does not match the fixed FILES list")
+        fail("selected runtime does not match the fixed FILES list")
     joined = b"".join(k.encode() + b"\0" + files[k] + b"\0" for k in sorted(files))
-    if runtime_id(CURRENT) != digest_bytes(joined):
-        fail("current runtime hash could not be verified")
+    if runtime_id(group) != digest_bytes(joined):
+        fail("selected runtime hash could not be verified")
     return files
 
 
@@ -88,7 +88,7 @@ def load_manifest(path: Path) -> dict:
         value = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=pairs)
     except (OSError, ValueError) as exc:
         fail(f"invalid installer manifest: {exc}")
-    if not isinstance(value, dict) or value.get("format") != 2 or value.get("current") != CURRENT:
+    if not isinstance(value, dict) or value.get("format") != 2 or value.get("current") not in AVAILABLE:
         fail("installer manifest is for another runtime version")
     if not isinstance(value.get("files"), dict) or set(value["files"]) != set(FILES):
         fail("installer manifest contains unexpected paths")
@@ -115,8 +115,8 @@ def verify_files(dest: Path, hashes: dict[str, str]) -> None:
             fail(f"installed file is missing or modified: {path}")
 
 
-def install(project: Path) -> None:
-    files = checked_runtime()
+def install(project: Path, group: str) -> None:
+    files = checked_runtime(group)
     hashes = expected(files)
     current = project
     created: list[str] = []
@@ -134,7 +134,8 @@ def install(project: Path) -> None:
         fail(f"destination already exists but is empty: {dest}")
     if (dest / MANIFEST).exists() or any(dest.iterdir()):
         manifest = load_manifest(dest / MANIFEST)
-        if manifest["files"] != hashes or manifest.get("runtime_sha256") != runtime_id(CURRENT):
+        if (manifest["current"] != group or manifest["files"] != hashes or
+                manifest.get("runtime_sha256") != runtime_id(group)):
             fail("existing install differs from this runtime; refusing to overwrite")
         verify_files(dest, hashes)
         print(f"already installed: {dest}")
@@ -161,7 +162,7 @@ def install(project: Path) -> None:
                 fail(f"destination file already exists: {path}")
             write_new(path, files[name])
         write_new(dest / MANIFEST, (json.dumps({
-            "format": 2, "current": CURRENT, "runtime_sha256": runtime_id(CURRENT),
+            "format": 2, "current": group, "runtime_sha256": runtime_id(group),
             "files": hashes, "created_dirs": created,
         }, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     except (Exception, SystemExit):
@@ -177,15 +178,15 @@ def install(project: Path) -> None:
 
 
 def uninstall(project: Path) -> None:
-    files = checked_runtime()
-    hashes = expected(files)
     dest = destination(project)
     if not dest.exists():
         print(f"not installed: {dest}")
         return
     manifest = load_manifest(dest / MANIFEST)
-    if manifest["files"] != hashes or manifest.get("runtime_sha256") != runtime_id(CURRENT):
-        fail("installer manifest does not match the current runtime")
+    group = manifest["current"]
+    hashes = expected(checked_runtime(group))
+    if manifest["files"] != hashes or manifest.get("runtime_sha256") != runtime_id(group):
+        fail("installer manifest does not match the selected runtime")
     verify_files(dest, hashes)
     for name in FILES:
         (dest / name).unlink()
@@ -200,26 +201,28 @@ def uninstall(project: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Install or remove ai-pm in one project")
     sub = parser.add_subparsers(dest="action", required=True)
-    sub.add_parser("install").add_argument("project", type=absolute_project)
+    add = sub.add_parser("install")
+    add.add_argument("project", type=absolute_project)
+    add.add_argument("--group", choices=AVAILABLE, default=CURRENT)
     sub.add_parser("status").add_argument("project", type=absolute_project)
     sub.add_parser("uninstall").add_argument("project", type=absolute_project)
     args = parser.parse_args()
     if args.action == "install":
-        install(args.project)
+        install(args.project, args.group)
     elif args.action == "uninstall":
         uninstall(args.project)
     else:
-        files = checked_runtime()
         dest = destination(args.project)
         if not dest.exists():
             print(f"not installed: {dest}")
         else:
             manifest = load_manifest(dest / MANIFEST)
-            hashes = expected(files)
-            if manifest["files"] != hashes or manifest.get("runtime_sha256") != runtime_id(CURRENT):
-                fail("installer manifest does not match the current runtime")
+            group = manifest["current"]
+            hashes = expected(checked_runtime(group))
+            if manifest["files"] != hashes or manifest.get("runtime_sha256") != runtime_id(group):
+                fail("installer manifest does not match the selected runtime")
             verify_files(dest, hashes)
-            print(f"installed: {dest} ({CURRENT})")
+            print(f"installed: {dest} ({group})")
     return 0
 
 

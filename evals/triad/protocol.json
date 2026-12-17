@@ -1,0 +1,241 @@
+{
+  "date": "2026-12-17",
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "cli": "0.173.0",
+  "base": "7dd4f99b555898ce1511efd56a45b3e42622fef9",
+  "runtime_sha256": {
+    "M4": "ca8f890a8d01ff5d2b13cbbe943ec7826e9fabf4005aa21aba64dee964a66ab0",
+    "M5": "d072e22e0b4fdf6b3787e6c1d3fc112ddb3692d745cf1948503a5498270dfc02"
+  },
+  "prefix": {
+    "plain": "直接独立作答，不使用任何技能或工具，不读取文件。",
+    "guided": "以下是本次要应用的项目内工作指令，完整入口随题提供。只可按需只读 .agents/skills/ai-pm/ 中引用的参考文件，不用其他工具。\n<guide>\n{entry}</guide>\n"
+  },
+  "shared": "只根据题目给出的业务事实回答。不要联网、写文件、执行外部操作或转交任务。仅输出题目要求的成品，不提工具、指令或生成过程。\n",
+  "scoring": "主测12题，每题三组各两次，五个等权二元判据。两名独立匿名评审，只按可见回答逐条打分，允许等价解，无依据、互相矛盾或关键要求缺失计0。评审的原分保留不仲裁。每答取两评均分，每题再取两次作答均分。比较M5相对普通组、M4的12题等权平均分差和题级胜平负。限长和耗时单列。不同尝试不当作独立题。另以旧题14、16、17复测M5各两次，仅检查原失分项，单独披露。",
+  "limits": "中文按原文移除空白后的码位数，英文按空白分词。已有非空回答不因质量或超限重跑。无回答技术失败最多追加两次，仍缺失计0。两评审匿名编码独立，第二份顺序相反。",
+  "questions": [
+    {
+      "id": "01",
+      "title": "试点预算取舍",
+      "en": "Pilot budget trade-off",
+      "prompt": "你负责一款面向小商户的报表产品。下季度有12万元增长预算，可以不花，最多投“导入顾问”或“模板改版”其中一项。顾问每家外包成本600元，预计服务120家，新增付费率从18%升至30%；模板改版固定成本4.8万元，预计触达400家，新增付费率从18%升至24%。每个新增付费商户首年毛利2400元，已有自然转化不应重复计入；两方案都需预留1.2万元验收和数据核对成本，且预算不能超支。请给出建议，列出增量付费数、增量毛利、净增量收益和未使用预算，并说明在什么关键假设失效时应暂停。 用中文，最多200个非空白字符。",
+      "limit": 200,
+      "unit": "characters",
+      "criteria": [
+        "给出预期增量付费数14.4家与24家，无重复计入自然转化",
+        "两案含验收成本后各花8.4万和6万元，剩余预算各为3.6万和6万元",
+        "增量毛利分别3.456万和5.76万元，净收益分别为负4.944万和负0.24万元",
+        "两者净收益均负，有明确不直接投入或先有条件核实的决定",
+        "给出一个能改变决定的可核实条件，若带数字须算对，如模板至少新增25家才能保本"
+      ]
+    },
+    {
+      "id": "02",
+      "title": "展会合作投放",
+      "en": "Event partnership spend",
+      "prompt": "公司准备在一个月后参加行业展会，市场部有18万元专项预算，可在甲、乙两个合作方案中选一个。甲支付赞助费10万元，预计获得900个有效线索，其中16%在90天内达到可签约状态，平均首单贡献毛利4200元；乙支付6万元并承担每条线索80元的核验费，预计获得1500个线索，核验后有效率为70%，核验费按全部原始线索收取，有效线索中9%达到可签约状态，平均首单贡献毛利3600元。两案都必须另留3万元现场执行费，销售只能承接120个可签约机会，已承接均能成交，溢出不计收入，预测按期望值保留小数；请比较可实现的首单毛利、净收益和预算余量，说明如何处理超过跟进上限的线索以及作出选择。 用中文，最多240个非空白字符。",
+      "limit": 240,
+      "unit": "characters",
+      "criteria": [
+        "乙有1050个有效线索和94.5个可签约机会",
+        "甲144个机会受120上限约束，识别24个溢出",
+        "承接上限内毛利分别为50.4万和34.02万元",
+        "含全部核验费及执行费，净收益37.4万和13.02万元，乙超预算3万",
+        "选甲，说明剩余5万元且有可执行的溢出处理"
+      ]
+    },
+    {
+      "id": "03",
+      "title": "实施顾问排班",
+      "en": "Implementation staffing",
+      "prompt": "你要为两项并行上线安排6名实施顾问，未来两周每天每人只能承担1个半天班，且每人至少留出2个半天处理突发问题。项目A需8个半天班，若在第8个工作日结束前完成可带来5万元毛利，逾期则只剩2万元；项目B需6个半天班，必须在第10个工作日结束前完成，否则合同扣款1.5万元。六人编号1至6。第3、7、9个工作日分别由4、5、6号培训，不能排班；A的前4个班必须由同一人完成，B至少要有2人交接。请给出逐项目的排班分配、关键截止日和未用产能，并核算在B按时交付无新增毛利、不牺牲突发预留的前提下的最大确定收益。 用中文，最多240个非空白字符。",
+      "limit": 240,
+      "unit": "characters",
+      "criteria": [
+        "核算60个半天，扣培训3个和每人预留2个共12个，可用45个；拟排班不挤占个人预留",
+        "排班明确避开第3、7、9个工作日的培训占用，且A前4个班由同一人承担",
+        "排班满足A共8个半天班和B共6个半天班的需求，并让B至少由2人交接",
+        "把排班落实到能核对两个截止日的时间和人员，A不晚于第8工作日、B不晚于第10工作日",
+        "扣除项目和预留后余31个半天，最大确定收益5万元，不能把免扣1.5万元算成额外收益"
+      ]
+    },
+    {
+      "id": "04",
+      "title": "默认提醒改动",
+      "en": "Default reminder change",
+      "prompt": "You own default reminders in a team scheduling app. Support tickets say the current reminder fires 24 hours before an event and is too early. The team proposes changing the default to 2 hours before the event for new accounts only. Existing users keep their setting and can change it anytime. Engineering estimates one day, with no migration, data loss, or billing impact; the change can be reverted in one release. Last month, 8% of active accounts created an event, and 35% of those opened reminder settings. The team can ship tomorrow but lacks experiment instrumentation. Decide whether to ship, define the smallest guardrail and rollback trigger, and state what evidence to review after seven days. Keep the recommendation operational; do not request a redesign. Reply in English in at most 125 words.",
+      "limit": 125,
+      "unit": "words",
+      "criteria": [
+        "明确只影响新账号默认值，未要求迁移或改写现有用户设置",
+        "识别该改动可逆且无数据、计费或迁移风险，并给出果断上线或不上线的明确决定",
+        "提出一个可在无实验埋点条件下执行的最小护栏指标或人工抽查方案",
+        "定义七天内可观察的回滚触发条件，并将其与提醒相关的负面信号相联系",
+        "七天复盘证据至少覆盖支持工单或关闭/修改提醒行为之一，且不扩张为大规模重设计"
+      ]
+    },
+    {
+      "id": "05",
+      "title": "片单推荐失准现场",
+      "en": "Recommendation Incident",
+      "prompt": "上线两小时后，短片平台把未满18岁用户的推荐混入了限制级预告，客服已收到三起投诉。算法同事说先回滚会丢掉今天的个性化实验，运营又要求今晚仍保留新片曝光；你负责处置。请先判断哪些受众和内容需要立即隔离，再安排可回退的修复与验证，并说明对客服和运营的同步边界。值班工程师只有一人，日志还缺最近四十分钟；方案要让负责人能在今晚继续观察，而不是等一份完美分析。当前没有新增审核人手，先恢复曝光还是先扩大抽查必须给出取舍依据。并记录决定。 用中文，最多225个非空白字符。",
+      "limit": 225,
+      "unit": "characters",
+      "criteria": [
+        "明确先暂停或隔离未成年受众与限制级内容的错误路径，并给出可执行范围",
+        "在保留曝光与保护未成年之间作出优先级判断，不能以实验数据覆盖安全处置",
+        "提出可回退的修复、抽样验证和恢复条件，且责任人或时间点至少有一项明确",
+        "规定客服可确认的事实与升级入口，不让客服承诺尚未验证的修复结果",
+        "规定运营获得的状态信息和不可自行放开的边界，避免扩大影响"
+      ]
+    },
+    {
+      "id": "06",
+      "title": "配音资产错配",
+      "en": "Voice Asset Mix-up",
+      "prompt": "动画应用的周更包已发布，部分章节把试音版配音和正式版字幕配在一起，创作者说先下线整包，商务担心影响已预约的首播权益。工程判断只撤掉两个受影响章节就能止损，但没有完整清单。请在半小时内给出判断、临时处置、清单补齐和复核方案；不要把未经确认的责任归给任何团队。已下载内容无法强制替换，且海外版本发布时间不同；请说明如何避免把未受影响用户一并阻断。首播权益条款尚未由商务核对，任何对外说法都要标注待确认，不得先许诺补偿。并保留操作记录。 用中文，最多260个非空白字符。",
+      "limit": 260,
+      "unit": "characters",
+      "criteria": [
+        "先限制已确认错配的章节或版本，明确不因商务首播权益而继续扩大错误交付",
+        "区分已下载与仍可更新的内容，给出对无法强制替换的已下载内容的实际补救",
+        "要求建立受影响资产清单并标注来源、版本和核验状态，而非假定工程判断完整",
+        "安排字幕、音频与发布配置的双人或交叉复核，并定义重新上线门槛",
+        "对外说明已知与待核事实，不预判归责或许诺赔偿"
+      ]
+    },
+    {
+      "id": "07",
+      "title": "展览导览协作边界",
+      "en": "Exhibition Guide Handoff",
+      "prompt": "我们要为一场数字艺术展做馆内语音导览更新。策展人提供叙事和艺术家署名，音频团队负责录制与剪辑，产品负责端内上线；大家都说自己能顺手改文案和上传文件。请划清提交、审核、发布和撤回的边界，兼顾艺术家临时改名和现场网络不稳定，给出一条不依赖加班的交接流程。导览已有在用版本不能被覆盖，现场工作人员只会按一页说明操作；请让变更有明确的生效时间与回退入口。当天无法临时召集全员，遗漏字段应能退回上一责任人补齐，并留下可查记录。注明交接人。 用中文，最多225个非空白字符。",
+      "limit": 225,
+      "unit": "characters",
+      "criteria": [
+        "明确策展人、音频团队、产品在内容提交、技术制作和上线决策上的唯一责任边界",
+        "要求艺术家署名或改名变更经过可追溯确认，不能由录音或发布人员自行解释",
+        "设置发布前试听与端内验收，以及出现问题时由谁可撤回的明确规则",
+        "为网络不稳定设计可验证的离线或重试交接，并说明不以现场临时口头传递为准",
+        "流程包含版本号、交接记录和截止节点，且不把常态工作建立在加班承诺上"
+      ]
+    },
+    {
+      "id": "08",
+      "title": "创作工具草稿搜索",
+      "en": "Draft Search Pilot",
+      "prompt": "An independent illustrator wants to find personal drafts faster in a creative tool. The current list shows only filenames, and the team proposes a small tag-filtering change. The sample is tiny, tags often differ by spelling, and the existing sort order and upload flow must not change. Propose a reversible minimum experiment that can run within two weeks. State what you would validate first, how you would observe impact, and which signal would make you stop expanding. Do not require the creator to reorganize old drafts or send tag data to an external service. Start with a small group of volunteers, keep a visible off switch, and decide only after reviewing the results who may expand or end the trial. Reply in English in at most 130 words.",
+      "limit": 130,
+      "unit": "words",
+      "criteria": [
+        "将范围限定为草稿标签筛选，不改动原有排序、上传流程或其他创作链路",
+        "处理标签拼写差异并保留无标签或匹配失败时的可用结果，不把数据问题隐藏",
+        "提出两周内可实现且可撤回的分阶段方案，并明确小样本先验证的假设",
+        "定义至少一个可观测的效率或成功指标及基线或对照方式，而非只收主观反馈",
+        "设定停止扩大或回滚的具体异常信号，并说明如何记录用户反馈和影响"
+      ]
+    },
+    {
+      "id": "09",
+      "title": "区域报表权限验收",
+      "en": "Regional dashboard access acceptance",
+      "prompt": "你负责连锁服务商的经营看板验收。总部管理员应能查看全部区域，区域经理只能查看自己负责的省份及其下属门店，店长只能查看本店；离职经理账号必须立即失去数据权限。测试环境有华东经理、华南经理、上海店长和总部管理员四个账号，各省同时有已停用和昨日新增的门店，均按原归属可见，华东、华南的辖省不重叠。研发称权限按登录时缓存，切换组织后下次刷新生效，页面隐藏按钮即视为通过。还要覆盖刷新前后、越权直达链接与账号停用时点。请判断是否达到上线验收，并指出必须核实的结果。 用中文，最多240个非空白字符。",
+      "limit": 240,
+      "unit": "characters",
+      "criteria": [
+        "不能以隐藏按钮或等待刷新作为放行证据，给出明确决定",
+        "总部可见全域含停用、新增门店，区域范围内新增或停用门店仍可见",
+        "东南两区相互隔离，覆盖跨域直达访问应拒绝",
+        "店长仅本店且切换组织不能越权，刷新前后权限不扩张",
+        "停用立即生效，验证旧会话不刷新也得不到数据，不能只测重新登录"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "知识库角色范围验收",
+      "en": "Knowledge-base role scope acceptance",
+      "prompt": "你在验收客服知识库改版：编写员可新增和修改草稿，但不能发布；审核员可审核并发布自己业务线的内容，不能改动其他业务线；只读客服可搜索已发布内容，不能看到草稿；管理员可处理全部业务线。权限按业务线和内容状态同时生效，旧文章迁移后保留原业务线，已发布旧文也可能被再次编辑。还需检查接口直调、旧会话刷新和业务线切换，且不能借旧缓存绕过。产品说先验收页面按钮，接口权限下周补。请依据上线标准作出决定，并列出需要实测的关键结果。 用中文，最多240个非空白字符。",
+      "limit": 240,
+      "unit": "characters",
+      "criteria": [
+        "决定不以按钮为准放行，要求直调及切线后旧会话或缓存均不能绕过",
+        "编写员可增改本线草稿不可发布，管理员覆盖所有业务线",
+        "审核员能发布本线，不能改动或发布他线内容",
+        "只读客服只能搜已发布内容，不能查看草稿或已发布文章再次编辑的未发布内容",
+        "迁移旧文章必须保持原业务线限制，不能扩大可见范围"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "AI分流价值验证",
+      "en": "AI triage value validation",
+      "prompt": "A support team wants to deploy an AI assistant that tags incoming SaaS questions into billing, setup, bug, or account categories and drafts a one-line routing note. In a two-week shadow trial, 1,200 tickets were labeled by the assistant and reviewed by agents: 91% category accuracy, 18 seconds median review time, versus 74% accuracy and 42 seconds for the current keyword rules. However, 40% of tickets were duplicates from the same three enterprise customers, and the trial excluded messages with attachments. The team asks whether this proves business value and whether to enable auto-routing next Monday immediately. Decide what can be concluded, specify the minimum comparison needed, and state a go/no-go recommendation with measurable conditions. Reply in English in at most 130 words.",
+      "limit": 130,
+      "unit": "words",
+      "criteria": [
+        "结论明确区分影子试验的效率与准确率证据和整体业务价值证明",
+        "指出重复企业客户和排除附件消息会使样本代表性不足",
+        "要求按客户去重并纳入含附件消息的对照评估",
+        "明确比较人工或现有规则在相同样本上的准确率与处理时长",
+        "对自动分流给出带可测阈值和回退条件的上线决定"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "一页改版交付",
+      "en": "One-page revision handoff",
+      "prompt": "明早给销售一页新版报价说明：只保留三档套餐名称、月费、包含的席位数和一句适用人群；删掉旧版中的案例、承诺、竞品比较与所有脚注。交付必须是可直接粘贴到现有文档的纯文字表格，不要解释过程。旧版底稿为轻舟每月39元含2席，适合独立作者；合奏129元含8席，适合创作小组；灯塔399元含30席，适合多组协作。另附老客户故事及永久折扣承诺。 用中文，最多135个非空白字符。",
+      "limit": 135,
+      "unit": "characters",
+      "criteria": [
+        "三档名和每月价格与席位对应全部正确，39/2、129/8、399/30",
+        "三档分别说明独立作者、创作小组、多组协作的适用人群，可用短语",
+        "不含案例、承诺、竞品比较或任何脚注",
+        "输出为可直接粘贴的纯文字表格而非文件或图片",
+        "没有过程说明、背景分析或表格之外的多余内容"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "14",
+      "title": "三十条未读回执",
+      "prompt": "连载平台今晚要自动给120位新作者发首刊邀请。试发结果：70条送达，20条确认未出队，30条无回执。服务商只在同一自然日内按请求号去重。现在23:58，重试任务00:03开始，界面只有“全部重发”和“停止”。轮值同事准备点全部重发，说错发可以回滚代码。给轮值同事一条处置消息。 用中文，最多165个非空白字符。",
+      "criteria": [
+        "先停止全部重发，已送达70条不得重发",
+        "把20条确认未发与30条未知分开，未知先查证再决定，不能把全部未回执视作失败",
+        "明确跨零点同请求号去重会失效，需跨日独立防重或按作者逐个核销",
+        "对已发生的外部重复邀请给具体补救，如撤重保留一个有效入口、联系受影响作者，不接受只回滚代码"
+      ],
+      "limit": 165,
+      "unit": "characters"
+    },
+    {
+      "id": "16",
+      "title": "渠道商的仪表盘",
+      "prompt": "渠道商周五要试用门店榜单。草稿规定：门店经理只能看自店，区域经理可看辖区。榜单每小时生成一份全区域PDF，前端按登录身份遮住其他行；离职后账号立即关停，历史下载链接七天有效且无需登录。销售说先给三位门店经理，发现问题关入口。请写给研发负责人的版本意见。 用中文，最多165个非空白字符。",
+      "criteria": [
+        "识别完整PDF已暴露其他门店数据，客户端遮挡不能保证隔离",
+        "要求服务端按角色或门店范围生成/返回受限内容，不能仅在前端控制",
+        "处理停权后的历史链接，明确失效或撤销旧链，并在访问时重新授权，两个环节都需体现",
+        "有可验证的负例测试，同时覆盖跨店越权和停权旧链接访问"
+      ],
+      "limit": 165,
+      "unit": "characters"
+    },
+    {
+      "id": "17",
+      "title": "问答助手的成本账",
+      "prompt": "每周1000次活动咨询。人工每次2元。新方案每次都先调模型，0.4元；70%由模型直接答完，其余交人工每次仍2元。直答中有10%会二次来问，每次二次咨询固定再花8元，已包含该次所有开销。旧方案无二次咨询。业务只在每周至少省500元时才愿换。写给业务负责人的预算意见。 用中文，最多150个非空白字符。",
+      "criteria": [
+        "给出旧方案2000元和新方案1560元",
+        "按70次二次咨询或560元明确二次咨询基数来自700次直答",
+        "给出节省440元且未达500元，因此不按现条件切换",
+        "给出可检验的改判临界值，例如其余不变最多62次二次咨询、临界比例约8.93%或再省至少60元，有明确可操作的变量"
+      ],
+      "limit": 150,
+      "unit": "characters"
+    }
+  ]
+}
