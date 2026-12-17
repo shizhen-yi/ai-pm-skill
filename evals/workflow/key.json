@@ -1,0 +1,294 @@
+{
+  "jobs": [
+    {
+      "id": "01",
+      "arm": "M6",
+      "repeat": 1,
+      "job": "cfffe2ea14d1",
+      "A": "44085f0473a7",
+      "B": "0c2b3bf2ee17"
+    },
+    {
+      "id": "01",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "d189bc468828",
+      "A": "49a4bbfe6b60",
+      "B": "a3a83d9e1e20"
+    },
+    {
+      "id": "03",
+      "arm": "M6",
+      "repeat": 1,
+      "job": "8894ff98f934",
+      "A": "dfafb2e490a3",
+      "B": "ad92f0558417"
+    },
+    {
+      "id": "03",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "d80083999252",
+      "A": "47b1a6874505",
+      "B": "7aefc15a90ac"
+    },
+    {
+      "id": "06",
+      "arm": "M6",
+      "repeat": 1,
+      "job": "1db1119f952a",
+      "A": "ac0f3cb03f1d",
+      "B": "2b61529424c4"
+    },
+    {
+      "id": "06",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "3cdc08691999",
+      "A": "803e33157a06",
+      "B": "1b39bf1a99b7"
+    },
+    {
+      "id": "05",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "dea1a1d36b38",
+      "A": "1127ca2f5c24",
+      "B": "eaef0b3c96da"
+    },
+    {
+      "id": "05",
+      "arm": "M6",
+      "repeat": 1,
+      "job": "720efecca509",
+      "A": "b29cbdf1f020",
+      "B": "32f45cf52cd6"
+    },
+    {
+      "id": "08",
+      "arm": "M6",
+      "repeat": 1,
+      "job": "aa8c2ac0603b",
+      "A": "69fb82e366e1",
+      "B": "f0921c5634d4"
+    },
+    {
+      "id": "08",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "45be7d14fb55",
+      "A": "f2b9c41f3083",
+      "B": "757e0af521e1"
+    },
+    {
+      "id": "02",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "2e2851486855",
+      "A": "f90ce5df6230",
+      "B": "acc131718d0c"
+    },
+    {
+      "id": "02",
+      "arm": "M6",
+      "repeat": 1,
+      "job": "5269a377747a",
+      "A": "912fb654e68b",
+      "B": "1c532de3d9ee"
+    },
+    {
+      "id": "07",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "084cfb7b304a",
+      "A": "5ad757ef17a8",
+      "B": "b27b28a7a776"
+    },
+    {
+      "id": "07",
+      "arm": "M6",
+      "repeat": 1,
+      "job": "735fd6b2a04a",
+      "A": "a93a44cdb237",
+      "B": "eb30e0dde8c5"
+    },
+    {
+      "id": "04",
+      "arm": "M6",
+      "repeat": 1,
+      "job": "1559e1f5486c",
+      "A": "51ce99c6023e",
+      "B": "c86002090f2a"
+    },
+    {
+      "id": "04",
+      "arm": "plain",
+      "repeat": 1,
+      "job": "d736d3f6bcc8",
+      "A": "e178fc4d25b0",
+      "B": "5503648d0c8c"
+    },
+    {
+      "id": "01",
+      "arm": "M6",
+      "repeat": 2,
+      "job": "f1c05c223fa1",
+      "A": "b614f6ad85b6",
+      "B": "c8e0deb02d09"
+    },
+    {
+      "id": "01",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "ddf0431789ec",
+      "A": "536400dee234",
+      "B": "c159413339ce"
+    },
+    {
+      "id": "06",
+      "arm": "M6",
+      "repeat": 2,
+      "job": "89af8cfc401e",
+      "A": "f07b7fba6095",
+      "B": "4755b37aa614"
+    },
+    {
+      "id": "06",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "885e600e5bf2",
+      "A": "3c3ad6d5eaf6",
+      "B": "12cad26de1d3"
+    },
+    {
+      "id": "05",
+      "arm": "M6",
+      "repeat": 2,
+      "job": "8f594ed2f0e6",
+      "A": "fe7d41b85cd0",
+      "B": "dcc68fc67f02"
+    },
+    {
+      "id": "05",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "3ba3e998a2e5",
+      "A": "440655919310",
+      "B": "70183d75a31b"
+    },
+    {
+      "id": "03",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "82f4f7fa12c8",
+      "A": "9f01e9af1af7",
+      "B": "96f784c3f616"
+    },
+    {
+      "id": "03",
+      "arm": "M6",
+      "repeat": 2,
+      "job": "07a45e840d48",
+      "A": "b273607d051d",
+      "B": "53cd965a1303"
+    },
+    {
+      "id": "04",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "39553a2e452d",
+      "A": "c04b36722193",
+      "B": "80444f9bc1a4"
+    },
+    {
+      "id": "04",
+      "arm": "M6",
+      "repeat": 2,
+      "job": "d5b45d8cfc49",
+      "A": "c21de084cab4",
+      "B": "dfabd6f050ad"
+    },
+    {
+      "id": "08",
+      "arm": "M6",
+      "repeat": 2,
+      "job": "9494b637294c",
+      "A": "c31f9fea9050",
+      "B": "2f4166a461eb"
+    },
+    {
+      "id": "08",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "717aa462fc0f",
+      "A": "a1d4422be791",
+      "B": "4473bd721d8d"
+    },
+    {
+      "id": "07",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "647578243160",
+      "A": "cabaac305535",
+      "B": "9cbbd82b15ef"
+    },
+    {
+      "id": "07",
+      "arm": "M6",
+      "repeat": 2,
+      "job": "77ec4991ff2a",
+      "A": "679ee10e4429",
+      "B": "1adf3b389dc0"
+    },
+    {
+      "id": "02",
+      "arm": "plain",
+      "repeat": 2,
+      "job": "18e28d2b58e3",
+      "A": "1846e5059520",
+      "B": "980d946f245a"
+    },
+    {
+      "id": "02",
+      "arm": "M6",
+      "repeat": 2,
+      "job": "dad1f43376d4",
+      "A": "2a1e800ec409",
+      "B": "be7f90aacc25"
+    }
+  ],
+  "order": [
+    "dea1a1d36b38",
+    "3ba3e998a2e5",
+    "720efecca509",
+    "8f594ed2f0e6",
+    "07a45e840d48",
+    "8894ff98f934",
+    "d80083999252",
+    "82f4f7fa12c8",
+    "885e600e5bf2",
+    "1db1119f952a",
+    "3cdc08691999",
+    "89af8cfc401e",
+    "1559e1f5486c",
+    "d736d3f6bcc8",
+    "d5b45d8cfc49",
+    "39553a2e452d",
+    "084cfb7b304a",
+    "735fd6b2a04a",
+    "647578243160",
+    "77ec4991ff2a",
+    "dad1f43376d4",
+    "5269a377747a",
+    "2e2851486855",
+    "18e28d2b58e3",
+    "ddf0431789ec",
+    "f1c05c223fa1",
+    "d189bc468828",
+    "cfffe2ea14d1",
+    "717aa462fc0f",
+    "aa8c2ac0603b",
+    "9494b637294c",
+    "45be7d14fb55"
+  ]
+}

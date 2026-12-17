@@ -1,5 +1,8 @@
 # 来源、版本与回退
 
+- M6 基于 [e016b15](https://github.com/shizhen-yi/ai-pm-skill/commit/e016b15c233e5459bb985c851223cdb61cb2919c)，单独固定[入口与校验清单](evals/history/m6/candidate.lock.json)。保留原八份参考和界面配置，加入工作流参考、本地计算、三稿对照及项目决策脚本。用 `--group M6` 显式选择，未改 M4 或历史盲测快照。项目内存档与安装清单分开。
+- [工作流评测](evals/workflow/README.md)只包含合成项目、模型作答、合成交接文件和评审结果。旧实验的运行包和结果可独立核验。
+
 - [三组研究](evals/triad/README.md)保留 [M4 对照版本](https://github.com/shizhen-yi/ai-pm-skill/commit/7dd4f99b555898ce1511efd56a45b3e42622fef9)的十个运行文件。M5 修改入口的目标反推、事故补救和授权复核。M5.1 在主测揭盲后精简入口。两个实验版均复用 M4 的八份参考和界面配置，入口与校验清单分别归档于 `evals/history/m5`、`evals/history/m5.1`，默认不加载。题面均为合成，作答和评分来自模型。两项比较的原始评语、分歧和负结果均保留。
 - 当前公开预览为 M4。上一版 M3 的候选标识 `0.1.0-rc.1-local`，用于标识受测运行文件，仓库快照标签单独管理。
 - 基于 [公开项目的一次固定提交](https://github.com/shizhen-yi/ai-pm-skill/commit/f437fd24ab5714057f61b36cf67a9d875416a19c)。[基准清单](evals/history/f437fd24/manifest.json) 记录提交、树、14 个相对路径、Git blob 和 SHA-256。本地材料均来自该提交的 Git 对象，基准文件统一附加 .txt 后缀以防宿主二次发现。校验器从原始字节重建 blob 与目录树。未导入其他本地变体、账号、会话或私有记录。

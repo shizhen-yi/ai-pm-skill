@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Decision log · AI PM M6</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #122e35;
+        --accent: #0b6765;
+        --paper: #fbfaf5;
+        --slate: #456064;
+        --edge: #c9d3ca;
+        --rust: #a23d22;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.65 system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+      main,
+      nav {
+        width: min(1150px, 91%);
+        margin: auto;
+      }
+      nav,
+      .bar,
+      .controls,
+      footer {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      nav {
+        padding: 24px 0 15px;
+        border-bottom: 2px solid var(--ink);
+      }
+      nav b,
+      .label,
+      mark,
+      small {
+        font:
+          600 13px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.04em;
+      }
+      nav b {
+        margin-right: auto;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 4px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        padding: 8px 12px;
+        border: 1px solid #9bafab;
+        background: transparent;
+        min-height: 44px;
+        border-radius: 4px;
+        min-width: 0;
+        max-width: 100%;
+      }
+      select,
+      input {
+        background: white;
+      }
+      button,
+      summary,
+      select {
+        cursor: pointer;
+      }
+      button:hover,
+      button[aria-pressed="true"] {
+        background: #e2efeb;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #b94b1b;
+        outline-offset: 4px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Songti SC", serif;
+        text-wrap: balance;
+        line-height: 1.25;
+      }
+      h1 {
+        font-size: clamp(32px, 4.4vw, 60px);
+        margin: 18px 0;
+      }
+      h2 {
+        font-size: clamp(25px, 3vw, 37px);
+        margin: 4px 0 16px;
+      }
+      h3 {
+        font-size: 23px;
+        margin: 0;
+      }
+      header {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 5%;
+        align-items: center;
+        margin: 40px 0 36px;
+      }
+      .label {
+        color: var(--rust);
+        font-size: 12px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      .stat {
+        border-top: 3px solid var(--slate);
+        padding-top: 8px;
+      }
+      .stat:last-child {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .stat b {
+        display: block;
+        font:
+          600 clamp(38px, 5vw, 60px) / 1.15 Georgia,
+          serif;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat small {
+        margin-left: 5px;
+      }
+      #limits,
+      footer,
+      .quiet,
+      .sub {
+        font-size: 14px;
+        color: var(--slate);
+      }
+      #limits {
+        grid-column: span 2;
+        margin: 0;
+      }
+      section {
+        padding: 28px 0;
+        border-top: 1px solid var(--edge);
+      }
+      #qualify {
+        background: #e0eee8;
+        padding: 14px 18px;
+        margin: 0 0 24px;
+        border-left: 3px solid var(--accent);
+      }
+      #title {
+        white-space: pre-line;
+      }
+      #matrix {
+        padding: 0 0 20px;
+      }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        border-block: 1px solid var(--edge);
+      }
+      .tabs button {
+        border: 0;
+        border-right: 1px solid var(--edge);
+        border-radius: 0;
+        text-align: left;
+        padding: 16px;
+      }
+      .tabs button:last-child {
+        border: none;
+      }
+      .tabs b,
+      .tabs span {
+        display: block;
+      }
+      .tabs span {
+        font-size: 14px;
+      }
+      .tabs button[aria-pressed="true"] {
+        box-shadow: inset 0 -3px var(--accent);
+      }
+      .controls {
+        margin: 20px 0;
+      }
+      .controls select {
+        flex: 1;
+        min-width: min(100%, 270px);
+      }
+      #reveal {
+        color: white;
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      #query {
+        border-left: 3px solid var(--rust);
+        padding-left: 18px;
+        max-width: 90ch;
+        margin: 22px 0;
+        white-space: pre-wrap;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      article {
+        background: #fff;
+        border: 1px solid var(--edge);
+        padding: 18px;
+        min-width: 0;
+      }
+      article h3 {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+      }
+      .raw {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 12px 0 20px;
+      }
+      small {
+        color: var(--accent);
+      }
+      mark {
+        background: #dceee7;
+        color: #10534f;
+        padding: 3px 6px;
+      }
+      summary {
+        color: var(--accent);
+        font-weight: 550;
+        padding: 8px 0;
+      }
+      aside,
+      #criteria {
+        margin-top: 16px;
+        border-top: 1px solid var(--edge);
+        padding: 12px 0 0;
+        font-size: 15px;
+      }
+      #criteria {
+        background: #edf2ed;
+        padding: 15px;
+      }
+      #criteria ol {
+        margin: 0;
+        padding-left: 24px;
+      }
+      footer {
+        border-top: 2px solid var(--ink);
+        padding: 20px 0 55px;
+        justify-content: space-between;
+      }
+      footer p {
+        max-width: 74ch;
+      }
+      #lab {
+        border-top: 2px solid var(--ink);
+      }
+      .equation {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      label {
+        font-size: 14px;
+        color: var(--slate);
+      }
+      input {
+        display: block;
+        margin: 5px 0 12px;
+        width: 100%;
+        font:
+          600 21px Georgia,
+          serif;
+        color: var(--ink);
+      }
+      output {
+        display: block;
+        background: #173c42;
+        color: #f2faf6;
+        padding: 22px;
+        margin: 8px 0;
+        font-weight: 500;
+        font-size: 19px;
+      }
+      output strong {
+        font:
+          600 36px Georgia,
+          serif;
+        color: #f9d29e;
+        padding-right: 9px;
+      }
+      #lab-title {
+        flex: 1;
+        min-width: min(100%, 210px);
+      }
+      @media (max-width: 800px) {
+        header,
+        .pair {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        header {
+          margin: 24px 0;
+        }
+        .tabs,
+        .equation {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .tabs button {
+          padding: 11px 8px;
+        }
+        .tabs button:nth-child(2n) {
+          border-right: 0;
+        }
+        .tabs button:nth-child(-n + 2) {
+          border-bottom: 1px solid var(--edge);
+        }
+        nav {
+          gap: 9px;
+          padding-top: 14px;
+          font-size: 14px;
+        }
+        nav b {
+          font-size: 12px;
+        }
+        article {
+          padding: 14px;
+        }
+        .controls {
+          gap: 7px;
+        }
+        button {
+          padding: 7px 10px;
+        }
+        .controls select {
+          flex-basis: 100%;
+        }
+        .stat b {
+          font-size: 38px;
+        }
+        section {
+          padding: 21px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><b>AI PM　/　M6</b><a id="jump" href="#lab"></a><button id="lang"></button></nav>
+    <main>
+      <header>
+        <div>
+          <span class="label">FIELD NOTES　04　/　2026.12</span>
+          <h1 id="title"></h1>
+          <p id="intro"></p>
+        </div>
+        <div id="totals" class="stats"></div>
+      </header>
+      <p id="qualify"></p>
+      <div id="matrix">
+        <div id="tabs" class="tabs"></div>
+        <p id="legend" class="quiet"></p>
+      </div>
+      <section id="reader">
+        <h2 id="compare"></h2>
+        <div class="controls">
+          <select id="select" aria-label="Case / 题目"></select
+          ><button id="r1"></button><button id="r2"></button><button id="reveal"></button>
+        </div>
+        <div id="query"></div>
+        <div id="criteria" hidden></div>
+        <p class="quiet" id="hint"></p>
+        <div class="pair" id="pair"></div>
+      </section>
+      <section id="lab">
+        <div class="bar">
+          <h2 id="lab-title"></h2>
+          <button id="reset"></button>
+        </div>
+        <p id="explain"></p>
+        <div class="equation" id="fields"></div>
+        <output id="out" aria-live="polite"></output>
+        <div id="formula" class="quiet"></div>
+      </section>
+      <footer>
+        <p id="foot"></p>
+        <a id="repo" href="https://github.com/shizhen-yi/ai-pm-skill/tree/main/evals/workflow"></a>
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      __STUDY__
+    </script>
+    <script>
+      (() => {
+        const $ = (id) => document.getElementById(id);
+        const { cases, rows, results: R } = JSON.parse($("data").textContent);
+        const el = (tag, t = "", cls = "") => {
+          const e = document.createElement(tag);
+          e.textContent = t;
+          e.className = cls;
+          return e;
+        };
+        const put = (id, t) => ($(id).textContent = t);
+        let zh = navigator.language.startsWith("zh"),
+          round = 1,
+          open = false;
+        let key = cases.find((q) => q.id === location.hash.slice(1))?.id || (zh ? "07" : "08");
+        const L = (c, e) => (zh ? c : e);
+        const names = [
+          "Pickup appointments",
+          "Department exports",
+          "Subscription economics",
+          "Warehouse allocation",
+          "Partial refunds",
+          "Delivery slots",
+          "Campus shuttle",
+          "Support library",
+        ];
+        const cn = [
+          "门店自提预约",
+          "部门报表导出",
+          "订阅盈亏平衡",
+          "整数排班",
+          "部分退款",
+          "送货时段",
+          "校园接驳预约",
+          "客服知识库",
+        ];
+        const modes = ["interview", "calculation", "audit", "memory"];
+        const groups = () =>
+          L(
+            ["需求追问", "决策计算", "文档审查", "项目记忆"],
+            ["Clarification", "Calculation", "Cross-check", "Recall"],
+          );
+        const arm = (k) => (k === "plain" ? L("普通组", "Plain") : "M6");
+        const number = (v) =>
+          Number(v)
+            .toFixed(2)
+            .replace(/\.?0+$/, "");
+        const press = (e, state) => e.setAttribute("aria-pressed", String(state));
+        function choose(id) {
+          key = id;
+          round = 1;
+          open = false;
+          render();
+          try {
+            history.replaceState(null, "", "#" + key);
+          } catch {}
+        }
+        function frame() {
+          document.documentElement.lang = zh ? "zh-CN" : "en";
+          put("lang", L("English", "中文"));
+          put("title", L("换个会话，\n决定还算数吗？", "Does a decision survive a new chat?"));
+          put(
+            "intro",
+            L(
+              "同一个模型，两组都能用 Python 和项目文件。8 道全新任务，每组各做两次。换会话时不给聊天记录，只留下各自写入的文件。",
+              "Both groups could use Python and project files. One model, eight new tasks, two tries each. In the recall tasks, a fresh session inherited files alone.",
+            ),
+          );
+          $("totals").replaceChildren();
+          for (const [k, a] of Object.entries(R.arms)) {
+            const box = el("div", "", "stat"),
+              total = el("b", number(a.points));
+            total.append(el("small", "/ " + a.maximum));
+            box.append(
+              el("strong", arm(k) + L(" · 聊天答复", " · chat")),
+              total,
+              el("span", L("中位用时 ", "Median ") + a.median_seconds + "s", "quiet"),
+            );
+            $("totals").append(box);
+          }
+          const note = el(
+            "p",
+            L(
+              "M6 按题 " +
+                R.wins +
+                " 胜 " +
+                R.ties +
+                " 平 " +
+                R.losses +
+                " 负。两位 AI 匿名评审，分歧按原分取平均。",
+              "M6 by task · " +
+                R.wins +
+                " wins, " +
+                R.ties +
+                " ties, " +
+                R.losses +
+                " losses. Two blinded AI judges. Scores averaged.",
+            ),
+          );
+          note.id = "limits";
+          $("totals").append(note);
+          const outcome =
+            R.arms.plain.handoff_points + " / 20　·　M6 " + R.arms.M6.handoff_points + " / 20";
+          put(
+            "qualify",
+            L(
+              "交接文件另评　普通组 " +
+                outcome +
+                "。聊天分差全部来自第 08 题。普通组写进文件的细节，两位主评审看不到。揭盲后，另两位 AI 按同一标准只评文件，结果打平。",
+              "Separate file review　Plain " +
+                outcome +
+                ". The chat gap came entirely from task 08. The first judges could not see details saved in files. Two new AI reviewers graded those files separately after unblinding. The files tied.",
+            ),
+          );
+          put(
+            "legend",
+            L(
+              "每项满分 20。先列普通组，再列 M6。点选一项查看原答。",
+              "Each section is worth 20 points. Plain first, then M6. Choose a section to read the replies.",
+            ),
+          );
+          put("compare", L("你会把哪份交给团队？", "Which would you hand to your team?"));
+          put("r1", L("第一次", "Try 1"));
+          put("r2", L("第二次", "Try 2"));
+          $("select").replaceChildren(
+            ...cases.map((q, i) => new Option(q.id + " · " + L(cn[i], names[i]), q.id)),
+          );
+          put("repo", L("查阅原始数据和方法 ↗", "Data and method ↗"));
+          put(
+            "foot",
+            L(
+              "两位评审在 " +
+                R.checks +
+                " 条判断中有 " +
+                R.agreed +
+                " 条一致。模拟项目，单一模型，结果不代表真实团队节省的工时。回答保留原文，文件路径可能已脱敏。",
+              "Judges agreed on " +
+                R.agreed +
+                " of " +
+                R.checks +
+                " checks. Synthetic work on one model. Time saved on real projects is unknown. Replies stay in their original language. Paths may be redacted.",
+            ),
+          );
+          labels();
+          render();
+        }
+
+        function render() {
+          const q = cases.find((x) => x.id === key);
+          $("select").value = key;
+          $("tabs").replaceChildren(
+            ...modes.map((m, i) => {
+              const b = el("button");
+              b.append(
+                el("b", groups()[i]),
+                el("span", number(R.arms.plain.modes[m]) + "　/　" + number(R.arms.M6.modes[m])),
+              );
+              b.onclick = () => choose(cases.find((x) => x.mode === m).id);
+              press(b, q.mode === m);
+              return b;
+            }),
+          );
+          press($("r1"), round === 1);
+          press($("r2"), round === 2);
+          put("reveal", open ? L("隐藏评分", "Hide marks") : L("揭晓评分", "Reveal"));
+          $("reveal").setAttribute("aria-expanded", String(open));
+          $("query").replaceChildren();
+          q.turns.forEach((t, n) => {
+            $("query").append(
+              el(
+                "small",
+                n === 0
+                  ? L("任务", "Task")
+                  : q.mode === "memory"
+                    ? L("新会话 · 仅保留磁盘文件", "New session · files only")
+                    : L("补充事实", "Follow-up"),
+              ),
+              el("p", t),
+            );
+          });
+          $("criteria").hidden = !open;
+          const ol = el("ol");
+          for (const c of q.criteria) ol.append(el("li", c));
+          $("criteria").replaceChildren(
+            el("b", L("评分顺序 · 1 满足，0 遗漏", "Criteria · 1 met, 0 missed")),
+            ol,
+          );
+          put(
+            "hint",
+            open
+              ? L(
+                  "A、B 评匿名答复。C、D 另评交接文件，分数分开报告。",
+                  "A and B saw anonymous replies. C and D graded handoff files separately.",
+                )
+              : L(
+                  "文件名已遮住。揭晓后可查看两位评审的判断和实际留存的记录。",
+                  "Filenames are masked. Reveal to inspect both reviews and actual records.",
+                ),
+          );
+          const set = rows.filter((r) => r.id === key && r.attempt === round);
+          $("pair").replaceChildren(
+            ...set.map((r, index) => {
+              const a = el("article"),
+                h = el("h3", open ? arm(r.arm) : "AB"[index]);
+              if (open) h.append(el("small", number(r.points) + " / 5 · " + r.seconds + "s"));
+              a.append(h);
+              if (open) {
+                const box = el("aside");
+                for (const [j, s] of Object.entries(r.ratings)) {
+                  const p = el("p", j + " ");
+                  p.append(el("mark", s.bits), " " + s.note);
+                  box.append(p);
+                }
+                if (r.mode === "memory") {
+                  box.append(
+                    el("b", L("交接文件另评 · 不计入聊天分", "Files only · scored separately")),
+                  );
+                  for (const [judge, v] of Object.entries(r.handoff)) {
+                    const line = el("p", judge + " ");
+                    line.append(el("mark", v.bits, "file-mark"), " " + v.note);
+                    box.append(line);
+                  }
+                }
+                a.append(box);
+              }
+              r.calls.forEach((c, i) => {
+                if (r.calls.length > 1)
+                  a.append(el("small", L("第 " + (i + 1) + " 轮", "Turn " + (i + 1))));
+                a.append(el("div", open ? c.answer : c.masked, "raw"));
+                if (open) {
+                  const entries = Object.entries(c.delta).filter(([n]) => !n.endsWith(".gitignore"));
+                  for (const [file, t] of entries) {
+                    const detail = el("details");
+                    detail.append(
+                      el("summary", L("查看写入文件　", "Inspect file · ") + file),
+                      el("div", t, "raw"),
+                    );
+                    a.append(detail);
+                  }
+                  if (q.mode === "memory" && !entries.length)
+                    a.append(
+                      el("p", L("未发现新增或修改的记录。", "No new or changed record."), "quiet"),
+                    );
+                  if (c.missing.length)
+                    a.append(el("p", L("移除　", "Removed · ") + c.missing.join(", ")));
+                }
+              });
+              return a;
+            }),
+          );
+        }
+        const initial = ["3690", "1230", "9.50", "950"];
+        function calc() {
+          const inputs = [...document.querySelectorAll("input")].map((e) => e.value.trim()),
+            o = $("out");
+          if (!inputs.every((t) => /^\d{1,10}(\.\d{1,2})?$/.test(t))) {
+            o.textContent = L(
+              "请输入非负金额，最多两位小数。",
+              "Use nonnegative amounts with up to two decimal places.",
+            );
+            return;
+          }
+          const [old, fixed, rate, target] = inputs.map((t) => {
+            const [a, b = ""] = t.split(".");
+            return BigInt(a) * 100n + BigInt((b + "00").slice(0, 2));
+          });
+          const room = old - fixed - target;
+          const money = (x) =>
+            (x < 0n ? "-" : "") +
+            String((x < 0n ? -x : x) / 100n) +
+            "." +
+            String((x < 0n ? -x : x) % 100n).padStart(2, "0");
+          if (room < 0n) {
+            o.textContent = L(
+              "即使没有复校，仍差 " + money(-room) + " 元。",
+              "Even at zero reviews the shortfall is " + money(-room) + ".",
+            );
+            return;
+          }
+          if (!rate) {
+            o.textContent = L(
+              "单次成本为零，此项不限制件数。",
+              "Zero unit cost. No upper bound from this expense.",
+            );
+            return;
+          }
+          const n = room / rate;
+          const v = old - fixed - n * rate;
+          o.replaceChildren(
+            el("strong", String(n)),
+            el(
+              "span",
+              L(
+                "件是上限，可省 " + money(v) + " 元。再多一件只省 " + money(v - rate) + " 元。",
+                "reviews at most. Save " +
+                  money(v) +
+                  " at the limit, or " +
+                  money(v - rate) +
+                  " with one more.",
+              ),
+            ),
+          );
+        }
+        function labels() {
+          put("jump", L("试算上限 ↓", "Try the math ↓"));
+          put("lab-title", L("每月最多能复校几件？", "How many reviews fit the budget?"));
+          put(
+            "explain",
+            L(
+              "把稿件初筛交给模型，仍有部分需要人工复校。试着改动一项成本，看何时达不到节省目标。",
+              "A first pass by a model still leaves some items for a person to review. Adjust any amount to see where the savings disappear.",
+            ),
+          );
+          put("reset", L("重置", "Reset"));
+          const names = L(
+            ["原月成本（元）", "新固定成本（元）", "每件复校费（元）", "至少节省（元）"],
+            ["Old monthly cost", "New fixed cost", "Cost per review", "Minimum saving"],
+          );
+          names.forEach((t, i) => put("field" + i, t));
+          put(
+            "formula",
+            L(
+              "上限取（原月成本 − 新固定成本 − 节省目标）÷ 每件复校费的整数部分。本地试算，不留存输入。",
+              "Floor of (old cost − fixed cost − savings goal) ÷ unit cost. Calculated locally, without saving inputs.",
+            ),
+          );
+          calc();
+        }
+        initial.forEach((v, i) => {
+          const label = el("label"),
+            span = el("span"),
+            e = el("input");
+          span.id = "field" + i;
+          e.id = "v" + i;
+          e.inputMode = "decimal";
+          e.value = v;
+          e.autocomplete = "off";
+          e.oninput = calc;
+          label.append(span, e);
+          $("fields").append(label);
+        });
+        $("reset").onclick = () => {
+          initial.forEach((v, i) => ($("v" + i).value = v));
+          calc();
+        };
+        $("select").onchange = (e) => choose(e.target.value);
+        $("r1").onclick = () => {
+          round = 1;
+          open = false;
+          render();
+        };
+        $("r2").onclick = () => {
+          round = 2;
+          open = false;
+          render();
+        };
+        $("reveal").onclick = () => {
+          open = !open;
+          render();
+        };
+        $("lang").onclick = () => {
+          zh = !zh;
+          frame();
+        };
+        frame();
+      })();
+    </script>
+  </body>
+</html>

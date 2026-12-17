@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from evals.checks.blind import AVAILABLE, CURRENT, runtime, runtime_id  # noqa: E402
-from evals.checks.core import FILES, check, pairs  # noqa: E402
+from evals.checks.core import runtime_files, check, pairs  # noqa: E402
 
 MANIFEST = ".ai-pm-install.json"
 PARTS = (".agents", "skills", "ai-pm")
@@ -23,6 +23,7 @@ ALLOWED_DIRS = {
     ".agents/skills/ai-pm",
     ".agents/skills/ai-pm/agents",
     ".agents/skills/ai-pm/references",
+    ".agents/skills/ai-pm/scripts",
 }
 
 
@@ -37,8 +38,8 @@ def digest_bytes(raw: bytes) -> str:
 def checked_runtime(group: str) -> dict[str, bytes]:
     check()
     files = runtime(group)
-    if set(files) != set(FILES):
-        fail("selected runtime does not match the fixed FILES list")
+    if set(files) != set(runtime_files(group)):
+        fail("selected runtime does not match the selected file list")
     joined = b"".join(k.encode() + b"\0" + files[k] + b"\0" for k in sorted(files))
     if runtime_id(group) != digest_bytes(joined):
         fail("selected runtime hash could not be verified")
@@ -90,20 +91,22 @@ def load_manifest(path: Path) -> dict:
         fail(f"invalid installer manifest: {exc}")
     if not isinstance(value, dict) or value.get("format") != 2 or value.get("current") not in AVAILABLE:
         fail("installer manifest is for another runtime version")
-    if not isinstance(value.get("files"), dict) or set(value["files"]) != set(FILES):
+    if not isinstance(value.get("files"), dict) or set(value["files"]) != set(runtime_files(value["current"])):
         fail("installer manifest contains unexpected paths")
     if not isinstance(value.get("created_dirs"), list):
         fail("installer manifest has no directory ownership record")
     created = value["created_dirs"]
     if any(not isinstance(item, str) or item not in ALLOWED_DIRS for item in created):
         fail("installer manifest contains an unsafe directory path")
+    if ".agents/skills/ai-pm/scripts" in created and value["current"] != "M6":
+        fail("installer manifest contains a directory outside this version")
     if len(set(created)) != len(created):
         fail("installer manifest repeats a directory path")
     return value
 
 
 def expected(files: dict[str, bytes]) -> dict[str, str]:
-    return {name: digest_bytes(files[name]) for name in FILES}
+    return {name: digest_bytes(raw) for name, raw in files.items()}
 
 
 def verify_files(dest: Path, hashes: dict[str, str]) -> None:
@@ -149,7 +152,7 @@ def install(project: Path, group: str) -> None:
             stream.write(raw)
 
     try:
-        for name in FILES:
+        for name in files:
             path = dest / name
             check_path_segments(path.parent)
             if not path.parent.exists():
@@ -188,7 +191,7 @@ def uninstall(project: Path) -> None:
     if manifest["files"] != hashes or manifest.get("runtime_sha256") != runtime_id(group):
         fail("installer manifest does not match the selected runtime")
     verify_files(dest, hashes)
-    for name in FILES:
+    for name in hashes:
         (dest / name).unlink()
     (dest / MANIFEST).unlink()
     for rel in reversed(manifest["created_dirs"]):

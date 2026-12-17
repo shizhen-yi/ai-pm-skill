@@ -1,0 +1,19 @@
+{
+  "version": "M6",
+  "files": {
+    "SKILL.md": "7456023183e4e91c2561940146cdffb2e0660d9c512d7c9364b90be63a172988",
+    "agents/openai.yaml": "81f4a96f14699dc0ffb19824e34f6590b655bb09bffd8eede64fc3a9981a4690",
+    "references/product-decision.md": "e9183b4e7c5638452ae1339ea93ea5eedc28a40a296251af6d1032d800b70680",
+    "references/requirements-prd.md": "8eb165b2371cd77e902c12760bf34ffc09723da461802748b4adcb3ab431f1bc",
+    "references/delivery-checklist.md": "4d8f2c8b571f96846eb0c741f928265895aa5e547c4859bdc4e576fd5f6f3017",
+    "references/ai-production-readiness.md": "9acbb5922fb9ecc5c5307a9c77a552277f137833c8877378cf0720a7cc60288a",
+    "references/validation.md": "930ba05d2fdbe83a59ea0d49f1ce9375a92e9e15cc1ca83d17db22b58f19a80b",
+    "references/templates.md": "a5e926b832371da663935d36b7a28576e1358e3886b764cc4e793ec9685535da",
+    "references/review-formats.md": "ada0cf2c0cfe73e69129b0477a142f5d8868d838310dba2130ffd9851f8b1f68",
+    "references/language.md": "0e21fde83b054940cf41f926322155ec95005b6de235d55beecb77e981315fbb",
+    "scripts/calc.py": "cc5b8b424b928a8f9af67bab2b81f886308270e2056eba5144125b5a3c92411b",
+    "scripts/audit.py": "17660e43018c50cae8e20c1bdefc387c30936f37a1619acc601811bff63639a6",
+    "scripts/journal.py": "b5e0254d3d979b86518f5547c027cc742f25b2b62365d0cfed6287a77cde3c25",
+    "references/workflow.md": "afe017b7d14feb7c3effb002ddab37362023da05c1bf307dbbcaaa86666443fa"
+  }
+}

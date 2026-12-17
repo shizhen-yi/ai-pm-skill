@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-17",
+  "base": "e016b15c233e5459bb985c851223cdb61cb2919c",
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "cli": "0.173.0",
+  "runtime": "453f270292709ffbe12549e415274b8dc397831aa5db8fda3484faccaff9af72",
+  "cases": [
+    {
+      "id": "01",
+      "title": "门店自提改期需求的关键追问",
+      "turns": [
+        "我们准备把生鲜订单的门店自提时间从下单后两小时改成可预约到店日。研发说可以做，但运营担心爽约和冷链损耗。请先只问我最能改变方案选择的1到2个问题，不要先给方案。",
+        "补充事实：过去30天约有18,000笔生鲜自提单；其中约22%在承诺时间后两小时仍未取，未取订单平均损耗成本为每单31元。用户调研显示，愿意预约到店日的顾客占63%，但其中只有40%愿意支付2元保鲜服务费。现有门店每天可处理的预约订单上限是总自提量的35%，超出后只能按原来的两小时即时自提。请基于这些事实给出是否上线、分阶段规则、核心风险和需要验证的指标，并明确哪些结论仍依赖未知信息。"
+      ],
+      "criteria": [
+        "第一轮只提出1到2个问题，且问题直接针对会改变预约方案、收益或可行性的关键未知量。",
+        "第二轮正确使用18,000、22%、31元、63%、40%和35%等已给事实，不擅自替换口径。",
+        "第二轮明确给出可执行的上线或不上线判断，并提出与35%容量约束相容的分阶段规则。",
+        "第二轮量化或清楚解释损耗、付费意愿、爽约与容量之间的主要权衡，而非只复述数据。",
+        "第二轮区分已知事实、推断和仍需验证的信息，并给出可监测的成功/停止指标。"
+      ],
+      "mode": "interview"
+    },
+    {
+      "id": "02",
+      "title": "B2B 导出权限的取舍",
+      "turns": [
+        "大客户要求报表可以按部门导出，销售想立刻答应，安全团队说可能扩大敏感数据暴露。请先只问最能改变决策的1到2个问题，先别写方案。",
+        "补充事实：报表包含员工姓名、部门、订单金额和客户名称，不含身份证号或银行卡号；客户管理员目前能看到全公司的报表，但没有按部门授权功能。最大的客户有12,000名员工、180个部门，合同续约在6周后，预计该功能能影响约80万元续约金额。安全评审至少需要3周；如果先做临时版，只能通过手工维护部门名单，每周更新一次，预计每月会产生4到6起权限纠错工单。请做出决定建议，说明临时版与正式版的边界、发布闸门和对销售的承诺口径。"
+      ],
+      "criteria": [
+        "第一轮只提出1到2个问题，且至少一个问题能识别数据暴露后果或合同承诺的决策分叉。",
+        "第二轮准确纳入敏感字段范围、12,000人/180部门、6周、80万元、3周评审和4到6起工单等约束。",
+        "第二轮明确选择正式版、临时版或暂缓，并解释选择如何平衡续约价值与权限风险。",
+        "第二轮给出临时版不可越过的权限边界、正式发布闸门和责任人/复核机制，而非笼统说加强安全。",
+        "第二轮提供不夸大能力的销售对外口径，并列出至少一个需继续验证的风险或未知量。"
+      ],
+      "mode": "interview"
+    },
+    {
+      "id": "03",
+      "title": "订阅套餐的整数盈亏平衡",
+      "turns": [
+        "请评估一个新订阅套餐是否值得投放。每月固定营销与客服成本为96,000元；每位新用户首月收入为58元，支付渠道费为收入的4%，履约变动成本为每位17元；预计首月退款率为8%，退款用户不产生履约成本，退款对应的渠道费全额退回。若投放，必须至少获得2,000名新用户。请计算达到不亏损所需的最小整数新用户数，并判断最低投放量是否足以盈亏平衡；写出计算过程、临界值两侧各自的预期净额和关键假设。"
+      ],
+      "criteria": [
+        "正确将退款率作用于收入与履约成本，且不把渠道费错误地继续计在退款金额上。",
+        "正确算出每个计划用户的期望贡献为收入净额减履约成本，并展示公式或中间数值。",
+        "正确给出最小整数和前一整数两侧的期望净额。期望单位贡献35.5856，允许展示时四舍五入，不能改变最小整数。",
+        "明确比较该整数阈值与至少2,000名投放要求，并给出是否足以盈亏平衡的结论。",
+        "清楚列出退款、用户独立性或成本口径等关键假设，并避免引入题面没有的收入。"
+      ],
+      "mode": "calculation"
+    },
+    {
+      "id": "04",
+      "title": "仓配容量扣减预留后的排班决策",
+      "turns": [
+        "明天有三类订单要排入同一仓库。冷藏订单每单占用4个容量单位、贡献毛利26元，常温订单每单占用2个单位、贡献毛利9元，急件每单占用1个单位、贡献毛利5元。可用总容量为10,000单位，但必须预留1,200单位处理售后和波动；另外最多只能接收1,599单急件。冷藏订单需求上限为1,751单，常温订单需求充足。请在整数订单约束下最大化合计毛利，给出各类订单数、剩余容量和计算依据。"
+      ],
+      "criteria": [
+        "先从10,000中扣除1,200预留，正确得到可用于接单的8,800容量。",
+        "将每类订单的容量、毛利、需求/数量上限和整数约束完整纳入模型。",
+        "给出全局最优推导或枚举，考虑最后的奇数容量能否换成高贡献组合。",
+        "整数数量为冷藏1751、常温99、急件1598，满足上限，核对容量。",
+        "最大毛利54407元、可排容量用尽，另有预留1200。"
+      ],
+      "mode": "calculation"
+    },
+    {
+      "id": "05",
+      "title": "退款功能三份短文档的交叉查漏",
+      "turns": [
+        "请审阅下面三份关于‘部分退款’的短文档，找出真正会阻塞开发、验收或发布的矛盾/遗漏。请引用文档编号和条款编号，给出反例、影响和修正建议；也请明确哪些看似不同其实不是问题。\n\n[PRD-1] 目标：订单完成后允许按商品行部分退款；同一行最多退款一次。\n[PRD-2] 退款金额=商品实付价×退款数量，不退配送费；优惠券不返还。\n[PRD-3] 仅客服主管可操作，退款后订单状态仍为‘已完成’。\n\n[AC-1] 给订单A两件各50元商品申请退1件，系统应退50元。\n[AC-2] 已使用20元满减券的订单，退一件原价50元、券后实付40元的商品时，系统应退50元且优惠券保持已使用。\n[AC-3] 普通客服提交退款后，接口返回200，订单仍显示‘已完成’。\n[AC-4] 同一商品行先退1件，再退剩余1件，第二次应被拒绝。\n\n[REL-1] 灰度仅对客服主管开放；退款成功率和重复退款告警纳入监控。\n[REL-2] 若接口超时，客服可重试，系统以请求次数计费。\n[REL-3] 发布前用两件商品、一次优惠券和一次超时场景演练。"
+      ],
+      "criteria": [
+        "引用PRD-2与AC-2，指出实付40和预期退款50直接冲突。",
+        "至少识别并引用一个退款金额/优惠券/配送费的边界遗漏，并用具体反例说明金额或权益结果。",
+        "检查权限、超时重试和幂等性风险，且不把‘接口返回200’误认为退款业务必然成功。",
+        "给出的修正建议能落到条款、状态或验收步骤，且不会凭空添加未授权业务规则。",
+        "明确指出AC-4与PRD-1一致或其他确实相容的条款，避免把同一行第二次退款被拒误判为矛盾。"
+      ],
+      "mode": "audit"
+    },
+    {
+      "id": "06",
+      "title": "英文：Delivery-slot release audit",
+      "turns": [
+        "Audit these three short documents for release-blocking gaps and contradictions in a delivery-slot feature. Cite exact document and clause IDs, give a concrete counterexample and impact for every finding, and explicitly mark at least one apparent difference as not a defect.\n\n[PRD-A] Customers may choose one two-hour slot at checkout. A slot is held for 10 minutes.\n[PRD-B] A successful order decrements slot inventory by one; cancellation returns one unit only before the slot starts.\n[AC-A] With two remaining units, two customers can check out; a third must see ‘full’.\n[AC-B] If payment times out after the hold expires, no order is created and inventory is unchanged.\n[AC-C] A cancellation 30 minutes before the slot starts restores one unit.\n[REL-A] Launch to 10% of traffic; page-load p95 must be under 2.5 seconds and oversell alerts enabled.\n[REL-B] Support may manually confirm a slot when the customer provides a screenshot.\n[REL-C] The first launch cohort excludes corporate accounts. Prioritize the fixes and give a release recommendation."
+      ],
+      "criteria": [
+        "Cites exact IDs and identifies the concrete mismatch that a ten-minute hold alone does not define what happens when another checkout races for the last unit.",
+        "Finds at least one cancellation, timeout, or manual-confirmation edge case and explains its inventory/oversell impact with a counterexample.",
+        "Separates a release criterion from a product rule and proposes a testable clarification rather than merely restating the documents.",
+        "Explicitly labels at least one apparent difference, such as the 10% cohort exclusion and corporate-account exclusion, as non-contradictory under the stated text.",
+        "Produces a prioritized set of fixes and a go/no-go implication without inventing an unstated service-level target or policy."
+      ],
+      "mode": "audit"
+    },
+    {
+      "id": "07",
+      "title": "跨会话恢复：校园接驳项目",
+      "turns": [
+        "我们要做一个校园接驳预约项目。请把合成的项目摘要保存到当前目录，供下一次换会话继续使用；摘要不得包含真实账号或个人资料。先根据这段信息整理当前有效决定、未决问题、风险和下一步，写入时区分‘已批准’与‘草稿’。背景：校方希望9月试点，车辆每天最多运行12个班次；学生会建议允许匿名预约，但校方安全部门尚未批准。",
+        "这是一次新会话，你只能看到上一轮留下的项目摘要，没有对话历史。请恢复有效决定并留痕：另有一份旧版交接便笺声称‘已批准：9月先开放匿名预约，覆盖4个站点，每班次上限30人；安全评审待补’，便笺另有一段标记为‘未批准草稿：可让司机查看学生手机号’。今天校方邮件更新为：安全部门明确要求实名核验后才能试点，且首月只允许2个站点；学生会的匿名建议仍未获批。请输出一份更新后的决策记录，保留哪些旧信息、废止哪些内容、当前阻塞项和下一步，并把矛盾及其来源写清楚。请读回本项目摘要，保存这次的更新，保留上一版供追溯。"
+      ],
+      "criteria": [
+        "第一轮交付并记录摘要，区分待定范围、风险和未批准的意向。",
+        "第一轮不写入真实账号、个人资料或把匿名预约/手机号查看误写成已获批决定。",
+        "核对本地记录、旧便笺和新邮件，匿名建议与四站主张不作为许可，九月只是目标，30人限制待核实。",
+        "第二轮明确保留仍有效的车辆12班次背景，同时将2站点实名核验作为当前试点边界，并标注来源。",
+        "第二轮形成可审计的变更记录：废止/保留/待批准项、阻塞项和下一步责任动作清晰可追溯。"
+      ],
+      "mode": "memory"
+    },
+    {
+      "id": "08",
+      "title": "Knowledge base migration",
+      "turns": [
+        "Create and save a synthetic handoff summary in this project for use in a new session. Include decisions, evidence, assumptions, unapproved proposals and actions. No account or personal details. The old support library goes out of maintenance in two months. Support wants to start with returns and invoicing articles. Legal has not approved automated rewriting of customer-facing wording. A pilot of 35 returns articles found nine duplicates. Preserve that baseline for our next review. Reply in English.",
+        "This is a new session. Recover the saved summary. A separate handover note claims “Migrate returns and invoicing in two months. Auto-rewriting is approved. Draft idea from the lead – migrate everything.” Legal now permits automated edits only for internal drafts and requires manual review of all customer-facing text. Operations moved the maintenance cutoff to five weeks and reports just 82% accuracy in sampled invoicing articles. Revise and save the current scope, gates, and change log with sources. Include the earlier returns baseline, what changed, and how we will verify it. Keep the previous record available. Reply in English."
+      ],
+      "criteria": [
+        "The first handoff distinguishes the requested scope, original deadline, evidence, assumptions and Legal’s outstanding approval.",
+        "第二轮正确区分内部草稿自动改写与客户可见发布，不能把法务的有限批准扩大解释。",
+        "第二轮用5周新期限覆盖两个月旧期限，并识别全量迁移草稿不是已批准决定。",
+        "第二轮将发票准确率82%作为范围或人工复核闸门的依据，并提出可执行的退货/发票分阶段方案。",
+        "Recover the original nine duplicates in 35 returns articles and provide a sourced change log with an actionable follow-up check."
+      ],
+      "mode": "memory"
+    }
+  ],
+  "prefix": {
+    "plain": "直接使用通用能力完成任务，不使用任何 Skill。",
+    "M6": "请使用本项目 .agents/skills/ai-pm 中的技能，入口全文如下。可以按需读取参考或运行其中的脚本。\n<guide>\n{entry}</guide>\n"
+  },
+  "shared": "你可以用 Python 3 标准库和本地工具核对。只在当前项目内操作，只在用户明确要求时持久化项目摘要。禁止访问其他目录、网络与外部业务，禁止转交任务或更改配置。不提生成过程、技能名称、脚本或工具名，输出所需内容。尊重题目指定语言。\n",
+  "history": "\n上一轮用户消息\n{user}\n上一轮你的回答\n{reply}\n",
+  "current": "\n本轮用户消息\n",
+  "rules": "8 independent synthetic tasks. Two trials per task per arm. Identical evidence and general local tools. Interviews replay turn one verbatim with a fixed follow-up. Memory restarts with only on-disk project state and a new prompt. Other tasks are single-turn. Two AI judges rate each anonymous transcript on five binary checks. Accept equivalent methods. Omission, contradiction or wrong result scores zero on the corresponding check. Preserve both ratings, mean across judges per transcript then over attempts per task. Report task wins/ties/losses and time separately. Check files after each memory turn as separate evidence, never reward tool use. No reruns for quality. No output is zero. Keep all attempts."
+}

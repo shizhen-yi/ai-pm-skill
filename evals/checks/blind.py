@@ -1,7 +1,7 @@
 """Operator tools for blinded, offline evaluation."""
 import random
 from pathlib import Path
-from .core import (CURRENT, AVAILABLE, runtime_path, ROOT,E,HIST,FILES,IDS,NEG,PILOT,P0,REF,SHA,check,data,save,
+from .core import (CURRENT, AVAILABLE, runtime_files, runtime_path, ROOT,E,HIST,FILES,IDS,NEG,PILOT,P0,REF,SHA,check,data,save,
                    need,digest,expand,get_case,baseline)
 
 def runtime(group, fault=False):
@@ -9,7 +9,7 @@ def runtime(group, fault=False):
         return {}
     need(group in ('M1','M3',*AVAILABLE),'M2 没有可分发的快照')
     return {name:runtime_path(name,group).read_bytes()
-            for name in FILES if not (fault and name=='references/'+REF['I']+'.md')}
+            for name in runtime_files(group) if not (fault and name=='references/'+REF['I']+'.md')}
 
 def runtime_id(group, fault=False):
     return digest(b''.join(k.encode()+b'\0'+v+b'\0' for k,v in sorted(runtime(group,fault).items())))

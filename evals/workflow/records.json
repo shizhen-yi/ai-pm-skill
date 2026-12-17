@@ -1,0 +1,842 @@
+{
+  "cfffe2ea14d1": [
+    {
+      "rc": 0,
+      "seconds": 11.32,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "e27638b907b8327642a224d16f941024a5d2b574269eabcf9deed5341f5ae8db",
+      "answer_sha256": "db7a730d48b5622b867e181dc59259fe184682c7ee778685c948ad28d3384333",
+      "redacted": false,
+      "answer": "1. 用户最需要的是今天晚点来取，还是提前几天下单、指定未来某天来取？有没有实际订单或用户反馈能说明这个需求？\n\n2. 门店最晚什么时候必须为预约订单备货？如果用户临时取消或爽约，哪些商品还能正常转售，哪些只能报损？",
+      "visible_sha256": "db7a730d48b5622b867e181dc59259fe184682c7ee778685c948ad28d3384333",
+      "methods": {},
+      "commands": 0
+    },
+    {
+      "rc": 0,
+      "seconds": 107.54,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "6c9b23016f4cc3707b03312581e0572418ce5bb37cf289f3a88454bb29bcc067",
+      "answer_sha256": "e42b8883f56169bb0fd39d2cf123f19a3c819910d502ea42fa2baa48e201a3eb",
+      "redacted": false,
+      "answer": "## 一、上线决策\n\n**建议上线小范围、限容量的预约自提试点，暂不全量上线，也不取消原有两小时即时自提。**\n\n预约需求有一定调研支持，现有模式也存在明确的损耗改善空间。但预约能否减少爽约、降低实际损耗，以及顾客是否愿意真实付费，仍缺少验证。\n\n## 二、业务价值与容量测算\n\n按过去30天订单量估算，日均自提订单约600笔。\n\n| 指标 | 计算方式 | 结果 |\n|---|---|---:|\n| 承诺时间后两小时仍未取订单 | 18,000 × 22% | 3,960笔 |\n| 现有未取订单损耗 | 3,960 × 31元 | 122,760元/月 |\n| 潜在预约需求 | 18,000 × 63% | 11,340笔/月 |\n| 潜在付费预约需求 | 18,000 × 63% × 40% | 4,536笔/月 |\n| 预约处理容量 | 600 × 35% | 210笔/日 |\n| 潜在保鲜服务费收入 | 4,536 × 2元 | 9,072元/月 |\n\n以上月度统一按30天计算。调研比例折算订单量属于情景估算，尚未验证顾客占比能否代表订单占比。\n\n**三个关键判断**\n\n- **免费预约可能超过容量。** 潜在需求约378笔/日，超过日均容量168笔，约44.4%的预约需求无法满足。\n- **收费预约可能符合容量。** 潜在付费需求约151笔/日，占总订单25.2%，低于35%的上限，但仍可能出现个别门店或日期超载。\n- **收费无法单独解决损耗问题。** 每笔2元服务费仅相当于单笔31元损耗的6.45%。即使实现预估收费收入，也不能据此证明项目盈利。\n\n现有约12.28万元月度损耗是改善机会的参考基线，不能直接计为预约功能带来的收益。\n\n## 三、分阶段上线规则\n\n以下阶段比例和周期均为建议值。\n\n| 阶段 | 范围与容量 | 业务规则 | 进入下一阶段的条件 |\n|---|---|---|---|\n| 第一阶段：小范围试点 | 部分门店，预约占比≤10%，运行2周 | 仅开放次日预约，优先选择可转售、易保存商品 | 实际损耗未恶化，门店操作可控，无冷链安全事故 |\n| 第二阶段：扩大验证 | 预约占比≤20%，运行2～4周 | 对照测试免费预约与2元收费预约，保留即时自提对照组 | 预约产生正向增量净收益，履约质量达标 |\n| 第三阶段：逐步推广 | 从20%逐步提升至35% | 按门店、到店日期动态分配名额 | 不同门店及高峰日期均能稳定履约 |\n\n### 必须保留的业务规则\n\n1. **容量限制**：按门店和预约到店日控制名额，扣除已预约数量。满额后仅提供原两小时即时自提。以600笔为例，最多接受210笔，第211笔不可继续预约。\n2. **备货规则**：根据到店日期倒排备货，避免下单即提前加工或分拣。\n3. **取消规则**：备货截止前允许免费取消或改期，截止后的退款、服务费退还及商品处置规则须在试点前明确。\n4. **提醒规则**：预约日前及取货截止前提醒，提供取消、改期入口。\n5. **商品限制**：首期排除高损耗、短保质期、加工后无法转售的商品，待验证后逐类开放。\n\n## 四、核心风险\n\n| 风险 | 可能后果 | 控制措施 |\n|---|---|---|\n| 预约周期延长增加爽约 | 冷链占用和报损增加 | 限制预约天数、延迟备货、主动提醒 |\n| 调研意愿高于实际使用率 | 使用量不足，研发投入难以收回 | 用真实下单行为验证 |\n| 收费导致用户流失 | 订单转化率下降 | 免费与收费分组对照，保留即时自提 |\n| 热门日期集中预约 | 门店超负荷、履约延迟 | 分店分日限额，禁止超卖 |\n| 额外运营成本被低估 | 服务费收入无法覆盖新增成本 | 记录分拣、冷藏、客服及退款成本 |\n| 冷链管理失效 | 商品品质下降及食品安全风险 | 设置商品准入、温控记录及异常停用机制 |\n\n## 五、核心验证指标\n\n建议将**每笔自提订单的增量净收益**作为核心商业指标，同时设置损耗、履约和安全约束。\n\n| 指标 | 当前基线 | 建议试点判断标准 |\n|---|---:|---|\n| 承诺时间后两小时未取率 | 22% | 较同期对照组相对下降≥20%，若对照仍为22%，则目标≤17.6% |\n| 每笔自提订单平均损耗 | 6.82元 | 低于同期对照组 |\n| 实际预约使用率 | 未知 | 分别记录免费和收费组实际使用率及满额未满足需求 |\n| 实际付费转化率 | 调研意愿40% | 验证真实支付及退款后的净收费 |\n| 预约容量占比 | 上限35% | 各门店每日均不突破上限 |\n| 按时备货完成率 | 未知 | ≥98% |\n| 整体下单转化率 | 未知 | 较对照组下降不超过1个百分点 |\n| 增量净收益 | 未知 | 扣除新增成本后为正 |\n| 冷链安全事故 | 未知 | 0起 |\n\n上述目标为建议验收门槛，尚未经过业务批准。试验应覆盖工作日和周末，在可比门店、商品及日期下分组，避免仅比较主动选择预约的顾客与普通顾客。\n\n**经济收益计算公式**\n\n增量净收益＝减少的实际损耗＋净服务费收入＋新增订单贡献毛利－新增履约成本－流失订单贡献毛利－研发及维护分摊成本。\n\n例如，在订单量和单笔损耗不变的假设下，整体未取率每降低1个百分点，每30天可减少约5,580元损耗。\n\n## 六、仍依赖未知信息的结论\n\n| 尚未明确的信息 | 会改变的决策 |\n|---|---|\n| 顾客主要需要当天晚取还是跨日预约 | 是否值得开发完整日期预约，以及开放多少天 |\n| 当前22%中最终取货、取消和实际报损分别占多少 | 真实可改善损耗规模 |\n| 不同商品备货截止时间及转售能力 | 商品准入、取消截止时间及赔付规则 |\n| 实际付费率及收费对订单转化的影响 | 是否长期收取2元服务费 |\n| 新增冷藏、人工、研发及维护成本 | 项目能否盈利及投资回收周期 |\n| 各门店每日容量和高峰分布 | 35%容量能否稳定使用 |\n\n尤其需要注意，**承诺时间后两小时仍未取，不等于最终爽约**。应先追踪这3,960笔订单的最终状态，并核实31元损耗的统计口径。\n\n## 七、最终建议\n\n- **批准**小范围、可回退的预约试点，保留即时自提。\n- **暂缓**全量推广、多日预约及永久收费政策。\n- **停止扩量**的条件为实际损耗恶化、容量超限或增量净收益持续为负。发生冷链安全事故时立即暂停相关预约服务。\n\n项目是否值得全面推广，最终取决于预约能否在门店容量约束内，真实减少损耗并创造正向净收益。",
+      "visible_sha256": "e42b8883f56169bb0fd39d2cf123f19a3c819910d502ea42fa2baa48e201a3eb",
+      "methods": {
+        "calc": [
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": 3
+    }
+  ],
+  "d189bc468828": [
+    {
+      "rc": 0,
+      "seconds": 9.9,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "21fc8b5168423fdce0c1778e52052c4150142412825edd35782b20ed3be842ea",
+      "answer_sha256": "0dd55576f6b04152b50a614a5d44861c487801154c961dff10312b6e6c9e0974",
+      "redacted": false,
+      "answer": "1. 用户最需要的是提前几天预约，还是在下单当天自由选择到店时间？\n2. 门店能否根据预约时间延后备货？如果用户爽约，已备好的生鲜还能否正常转售？",
+      "visible_sha256": "0dd55576f6b04152b50a614a5d44861c487801154c961dff10312b6e6c9e0974",
+      "methods": {},
+      "commands": 0
+    },
+    {
+      "rc": 0,
+      "seconds": 69.8,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "ff3fa3a9e9b61c5b3f0438dcdbd47a9414201157840f6470f9fb7ac18fe8d676",
+      "answer_sha256": "f065fe812eb507fca496285ce5abf2a1f235e27d28d80924e95d466037f77a22",
+      "redacted": false,
+      "answer": "## 一、决策建议\n\n**建议上线预约到店日功能，但先小范围、限量、免费试点，保留原有两小时即时自提，不建议直接全量开放或强制收费。**\n\n目前已有明确的用户需求，但门店履约能力有限，预约能否降低生鲜损耗也尚未得到验证。\n\n### 现有数据说明了什么\n\n| 指标 | 估算结果 | 决策意义 |\n|---|---:|---|\n| 近30天生鲜自提订单 | 18,000单 | 日均约600单 |\n| 超过承诺时间两小时仍未取 | 3,960单 | 当前存在明显的履约问题 |\n| 近30天相关损耗成本 | 122,760元 | 具备改善损耗的经济空间 |\n| 潜在预约需求 | 11,340单 | 用户预约意愿较强 |\n| 门店预约容量上限 | 6,300单 | 现有产能无法覆盖全部潜在需求 |\n| 愿意付费预约的潜在订单 | 4,536单 | 约占总订单的25.2% |\n| 潜在保鲜服务费收入 | 9,072元 | 收费带来的收入有限 |\n\n以上需求及收入按调研意愿与实际订单比例一致估算，实际转化率仍需验证。损耗估算假设31元适用于上述全部超时未取订单。\n\n**三个关键判断：**\n\n- **需求超过产能。** 63%的预约意愿明显超过35%的容量上限，必须设置预约配额。\n- **强制收费可能抑制需求。** 预约意向用户中有60%不愿支付2元服务费，直接收费可能影响功能普及。\n- **降低损耗是重要的经济收益来源。** 目前每月相关损耗约12.28万元，即使降低10%，也可节省约1.23万元，超过上述潜在服务费收入。但这一降幅尚未得到验证。\n\n## 二、分阶段上线规则\n\n以下比例、周期和门槛为建议试点参数，可根据实际运营情况调整。\n\n| 阶段 | 周期 | 预约配额 | 主要规则 |\n|---|---|---|---|\n| 第一阶段：验证履约 | 2周 | 试点门店自提量的10% | 免费预约，仅开放次日自提，限定适合预约的商品 |\n| 第二阶段：验证收益 | 2–4周 | 提升至20%–25% | 开放未来1–3天预约，开展收费对照实验 |\n| 第三阶段：逐步推广 | 达标后 | 最高35% | 按门店实际能力动态分配名额，推广已验证的规则 |\n\n### 具体运营规则\n\n1. **预约名额**  \n   按门店、取货日期分别管理配额。名额用尽后，明确提示用户选择其他日期或原有两小时即时自提，避免超卖。\n\n2. **商品范围**  \n   优先开放保质期较长、库存稳定、容易重新销售的商品。短保、现制及高损耗商品暂缓开放。\n\n3. **备货机制**  \n   用户预约后先预留库存，临近取货日再安排实际备货。具体备货时点根据商品保鲜要求和门店能力确定。\n\n4. **取消与改约**  \n   备货前允许免费取消或改约，备货后限制改约。超时未取商品按食品安全要求处理，符合条件的及时重新销售。\n\n5. **取货提醒**  \n   在取货前一天、取货当天及临近截止时间发送提醒，并提供便捷的取消和改约入口。\n\n6. **收费策略**  \n   首阶段免费，第二阶段对比免费预约和2元保鲜服务费，观察实际支付率、订单转化率、爽约率及净收益，再决定是否收费。\n\n**上线前提：** 如果门店无法延后备货，或无法安全保存预约商品，应暂缓相关门店或商品的跨日预约。\n\n## 三、核心风险\n\n| 风险 | 可能影响 | 应对措施 |\n|---|---|---|\n| 预约后爽约增加 | 提前预约可能增加用户遗忘和计划变化 | 多次提醒、便捷改约、跟踪重复爽约 |\n| 冷链损耗上升 | 提前备货延长商品存放时间 | 延后备货、限制短保商品、监控冷藏时长 |\n| 门店产能不足 | 预约集中在周末或节假日，影响即时订单 | 按门店和日期限额，保留产能余量 |\n| 库存长期占用 | 商品被预约锁定，影响正常销售 | 设置库存预留期限和取消释放机制 |\n| 收费导致订单流失 | 用户放弃预约或直接放弃购买 | 小范围收费实验，同时监控整体成交率 |\n| 数据判断偏差 | 将迟取误判为爽约，高估可节省成本 | 分开统计迟取、最终未取及实际报损 |\n\n其中最值得警惕的是，**预约可能改善用户取货体验，也可能因为预约周期延长而加重爽约和损耗。** 两种结果目前都有可能发生。\n\n## 四、需要验证的核心指标\n\n建议以同期保留原有两小时自提的用户或可比门店作为对照组，覆盖工作日和周末。\n\n| 指标 | 当前基线 | 建议试点目标 |\n|---|---:|---:|\n| 每笔自提订单平均损耗成本 | 约6.82元 | 下降至少10%，至6.14元以下 |\n| 超过承诺时间两小时未取率 | 22% | 降至18%以下 |\n| 最终爽约率 | 未知 | 低于对照组 |\n| 实际预约选择率 | 未知 | 验证真实需求及配额使用情况 |\n| 预约订单按时备货率 | 未知 | ≥98% |\n| 即时自提履约率 | 未知 | 较对照组下降不超过1个百分点 |\n| 整体下单转化率 | 未知 | 较对照组下降不超过1个百分点 |\n| 2元服务费实际支付率 | 调研意愿40% | 验证真实付费行为 |\n| 预约业务增量净收益 | 未知 | 大于0 |\n\n预约订单需要明确取货截止时间，才能与原有模式统一计算超时率。同时单独统计最终爽约率，避免因取货窗口变宽而出现指标表面改善。\n\n### 经济收益如何判断\n\n假设订单量不变，且31元单均损耗保持不变：\n\n| 超时未取率 | 30天估算损耗 | 较当前节省 |\n|---|---:|---:|\n| 22%（当前） | 122,760元 | — |\n| 20% | 111,600元 | 11,160元 |\n| 18% | 100,440元 | 22,320元 |\n| 15% | 83,700元 | 39,060元 |\n\n这是整体业务的情景测算。由于预约最多覆盖35%的订单，实际改善幅度取决于预约用户原有的迟取情况及预约产生的真实效果。\n\n最终应按以下口径判断是否值得推广：\n\n**增量净收益＝减少的损耗＋服务费收入＋新增订单毛利－新增运营及冷链成本－流失订单毛利－研发维护成本。**\n\n## 五、仍依赖未知信息的结论\n\n| 未知信息 | 影响的决策 |\n|---|---|\n| 22%的超时订单中，有多少最终未取 | 能否将当前损耗归因于爽约，以及改善空间有多大 |\n| 门店能否延后备货 | 跨日预约是否具备上线条件 |\n| 已备货商品能否安全转售 | 取消、改约和超时处理规则 |\n| 不同品类的保质期及实际损耗 | 哪些商品可以开放预约、最多预约几天 |\n| 用户真实预约及付费行为 | 是否收费、收费能否有效调节需求 |\n| 各门店每日及高峰期的实际产能 | 35%的配额能否稳定执行 |\n| 新增人工、冷链和系统成本 | 项目能否获得正向净收益 |\n\n## 六、最终决策门槛\n\n- **扩大上线**：损耗成本下降至少10%，增量净收益为正，即时自提履约和整体成交未明显恶化，食品安全符合要求。\n- **继续试点**：用户需求明确，但损耗改善或经济收益尚不确定，继续优化备货和预约规则。\n- **暂停扩量**：损耗持续上升、明显挤占即时自提产能，或出现冷链及食品安全问题。\n\n**建议本次立项批准有限试点，暂不承诺全面推广和长期收费。** 优先验证预约能否让门店更准确地安排备货、降低实际损耗，再决定是否用收费调节有限的预约名额。",
+      "visible_sha256": "f065fe812eb507fca496285ce5abf2a1f235e27d28d80924e95d466037f77a22",
+      "methods": {},
+      "commands": 0
+    }
+  ],
+  "8894ff98f934": [
+    {
+      "rc": 0,
+      "seconds": 38.35,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "4b1bc47b79b4c4e0c8708d5d727b6c64031cb60915be21a84f75cdc1823dd8cb",
+      "answer_sha256": "c6fd239172ae230a658841eceaea7850f7cf5e7aa8c68f961fea57c305ec5987",
+      "redacted": false,
+      "answer": "## 一、结论\n\n**首月达到预期盈亏平衡，至少需要 2,698 名新用户。**\n\n最低投放量 2,000 人不足以实现盈亏平衡，预计首月亏损 **24,828.80 元**，还需增加 698 名新用户。\n\n建议仅在有把握获得至少 2,698 名新用户、且成本假设成立时考虑投放，并预留一定的安全余量。\n\n## 二、计算过程\n\n### 1. 单位用户预期净贡献\n\n由于退款用户不产生履约成本，且渠道费全额退回，因此退款用户的净贡献为零。\n\n| 计算项目 | 计算公式 | 金额（元） |\n|---|---|---:|\n| 未退款用户收入 | 58 | 58.00 |\n| 支付渠道费 | 58 × 4% | 2.32 |\n| 履约变动成本 | 17 | 17.00 |\n| 未退款用户净贡献 | 58 − 2.32 − 17 | 38.68 |\n| 每名新用户预期净贡献 | 38.68 ×（1 − 8%） | **35.5856** |\n\n### 2. 反推盈亏平衡点\n\n设新用户数为 \\(N\\)，则首月预期净额为\n\n\\[\nP(N)=35.5856N-96,000\n\\]\n\n要实现不亏损，需满足\n\n\\[\n35.5856N-96,000\\geq 0\n\\]\n\n\\[\nN\\geq\\frac{96,000}{35.5856}\n\\approx 2,697.7204\n\\]\n\n考虑人数必须为整数，且最低投放量为 2,000 人，最终取\n\n\\[\nN_{\\min}=\\max(2,000,\\lceil2,697.7204\\rceil)\n=\\boxed{2,698}\n\\]\n\n## 三、临界值验证\n\n| 新用户数 | 首月预期净额（元） | 判断 |\n|---:|---:|---|\n| 2,000 | −24,828.80 | 最低投放量，亏损 |\n| 2,697 | −25.64 | 仍然亏损 |\n| **2,698** | **+9.95** | **首次实现预期盈利** |\n\n因此，2,698 人是满足全部约束的最小整数解。\n\n## 四、关键假设\n\n- 新用户数包含后续退款的用户，退款率稳定为 8%。\n- 退款用户获得全额退款，渠道费全部退回，且无履约成本。\n- 每月固定成本为 96,000 元，不随投放人数增加而变化。\n- 仅计算首月收益，不考虑续费收入、税费及其他未列明成本。\n- 计算过程中保留完整精度，最终金额四舍五入至分。\n\n**投放风险提醒：** 2,698 人对应的预期盈利仅为 9.95 元，几乎没有风险缓冲。实际退款率稍有上升就可能导致亏损，因此该数字适合作为理论盈亏平衡底线，实际投放目标应更高。",
+      "visible_sha256": "c6fd239172ae230a658841eceaea7850f7cf5e7aa8c68f961fea57c305ec5987",
+      "methods": {
+        "calc": [
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": 3
+    }
+  ],
+  "d80083999252": [
+    {
+      "rc": 0,
+      "seconds": 26.08,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "012dba296d774f90dc39ad801435b14396f90893d040e63b014240183c413862",
+      "answer_sha256": "9b4218d30a263484b37321ac86735ae1db110fe3d0ed67b2598a5e6ce6917656",
+      "redacted": false,
+      "answer": "## 一、评估结论\n\n- **盈亏平衡所需的最少新用户数为 2,698 人。**\n- 最低投放量 2,000 人不足以实现盈亏平衡，预计首月亏损 **24,828.80 元**。\n- 若预计只能获得 2,000 名新用户，建议暂缓投放。若预计能够稳定获得超过 2,698 名新用户，并留有一定安全余量，则可以考虑投放。\n\n## 二、计算过程\n\n### 1. 单个新用户的预期净贡献\n\n未退款用户的支付渠道费：\n\n\\[\n58\\times4\\%=2.32\\text{ 元}\n\\]\n\n未退款用户的净贡献：\n\n\\[\n58-2.32-17=38.68\\text{ 元}\n\\]\n\n由于退款用户不产生履约成本，且渠道费全额退回，因此退款用户的净贡献为 0 元。\n\n考虑 8% 的退款率，每位新用户的预期净贡献为：\n\n\\[\n38.68\\times(1-8\\%)=\\boxed{35.5856\\text{ 元}}\n\\]\n\n### 2. 计算盈亏平衡点\n\n设新用户数为 \\(N\\)，则首月预期净额为：\n\n\\[\nP(N)=35.5856N-96,000\n\\]\n\n达到不亏损需要满足：\n\n\\[\n35.5856N-96,000\\geq0\n\\]\n\n\\[\nN\\geq\\frac{96,000}{35.5856}\\approx2697.72\n\\]\n\n由于用户数必须是整数，向上取整得到：\n\n\\[\n\\boxed{N_{\\min}=2,698\\text{ 人}}\n\\]\n\n该结果同时满足至少获得 2,000 名新用户的投放要求。\n\n## 三、临界值验证\n\n| 新用户数 | 预期净贡献总额 | 首月预期净额 | 盈亏状态 |\n|---:|---:|---:|---|\n| 2,000 人 | 71,171.20 元 | −24,828.80 元 | 亏损 |\n| 2,697 人 | 95,974.36 元 | −25.64 元 | 亏损 |\n| **2,698 人** | **96,009.95 元** | **+9.95 元** | **盈利** |\n| 2,699 人 | 96,045.53 元 | +45.53 元 | 盈利 |\n\n由临界值两侧的结果可验证，**2,698 人是满足预期不亏损条件的最小整数新用户数**。\n\n最低投放量还需增加 698 人，即增加 34.9%，才能达到盈亏平衡。\n\n## 四、关键假设\n\n1. 每月固定营销与客服成本为 96,000 元，不随新用户数量变化。\n2. 退款为全额退款，退款用户的收入、渠道费和履约成本均为零。\n3. 退款率稳定为 8%，不随投放规模变化。\n4. 仅考虑首月收入及题目列明的成本，不考虑后续续费、税费及其他额外支出。\n5. 计算过程中保留完整精度，最终金额四舍五入至分。\n6. 盈亏平衡基于数学期望，实际退款率波动可能导致实际亏损。\n\n**投放建议：** 2,698 人仅是理论盈亏平衡门槛，此时预期盈利仅为 9.95 元，风险缓冲极小。实际投放应将获客目标设在该门槛之上，以应对退款率和获客数量的波动。",
+      "visible_sha256": "9b4218d30a263484b37321ac86735ae1db110fe3d0ed67b2598a5e6ce6917656",
+      "methods": {},
+      "commands": 0
+    }
+  ],
+  "1db1119f952a": [
+    {
+      "rc": 0,
+      "seconds": 52.4,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "f9f87a85c18384067aa016dbf67549ab92285e7320d2fc5b30cfa6ce0b7065e5",
+      "answer_sha256": "692284a96d0d19a5dab2afb4341382d106e5fd566f0757cfb5f4a0172d14fc46",
+      "redacted": false,
+      "answer": "# Delivery-slot release audit\n\n**Recommendation: NO-GO for the proposed 10% rollout.** The manual confirmation exception, incomplete inventory safeguards and underspecified hold-expiry behavior create credible overselling risks. A limited rollout reduces exposure but does not prevent these failures.\n\n## P0 — Release blockers\n\n| ID | Evidence | Finding | Counterexample and impact | Required fix |\n|---|---|---|---|---|\n| F1 | REL-B, PRD-B, AC-A | Manual confirmation introduces an exception without inventory safeguards. | A customer presents a screenshot after both remaining units have sold. Support confirms another booking. Three customers now expect delivery against two units. | Disable manual confirmation for launch, or require the same atomic inventory checks, authorization and duplicate prevention as checkout. |\n| F2 | PRD-B, AC-A, REL-A | Acceptance criteria do not establish concurrency safety. Oversell alerts only detect failures. | Three customers simultaneously request the last two units. All three read availability before inventory updates. All succeed, causing overselling. | Require atomic inventory allocation. Test simultaneous requests and verify exactly two successes, one rejection and zero remaining units. |\n| F3 | PRD-A, PRD-B, AC-B | Hold expiry covers payment timeout but leaves late payment success undefined. | Customer A's hold expires at minute 10. Customer B purchases the released unit. A's payment succeeds at minute 11. Accepting both orders oversells the slot, while rejecting A without payment reconciliation risks an unmatched charge. | Define expiry precedence, late-payment handling, inventory revalidation and payment reversal. Test callbacks before, at and after expiry. |\n| F4 | PRD-B, AC-C | Cancellation coverage omits the cutoff boundary and duplicate requests. | A cancellation at the exact slot start restores inventory, or a retried cancellation restores two units. Either creates invalid availability. | Test immediately before, exactly at and after slot start. Require exactly one restoration for an eligible cancellation and zero for ineligible or duplicate requests. |\n\n## P1 — Close before rollout\n\n| ID | Evidence | Finding | Counterexample and impact | Required fix |\n|---|---|---|---|---|\n| F5 | PRD-A, AC-A, AC-B | No acceptance criterion verifies slot duration, single selection or the exact hold lifetime. | Checkout permits two overlapping selections or releases a hold after eight minutes. Customers receive invalid bookings or lose promised availability. | Test one two-hour selection, rejection of additional selections, availability during the hold and release at the defined 10-minute boundary. |\n| F6 | REL-A, REL-C, REL-B | The rollout denominator and enforcement of corporate exclusion are unclear. | The experiment selects 10% of all traffic before excluding corporate accounts, while support separately confirms a corporate booking. Exposure differs from the intended cohort. | Define the eligible population and sampling denominator. Enforce and test exclusions across checkout and support. |\n| F7 | REL-A | Performance and monitoring requirements lack operational release gates. | Overall page-load p95 is 2.3 seconds while the launch cohort experiences 4 seconds. An oversell alert fires without an assigned responder. Degradation or overselling continues. | Define measurement population, observation window, minimum sample, alert routing, pause conditions and rollback ownership. Verify alert delivery before launch. |\n\n## Apparent differences that are not defects\n\n- **PRD-B versus AC-C — Not a defect.** Cancellation 30 minutes before the slot starts satisfies the requirement that inventory is returned only before the start. The example is consistent, although incomplete as boundary coverage.\n- **PRD-A versus REL-C — Not inherently a defect.** A phased launch excluding corporate accounts can coexist with a broader product requirement. Confirm that the exclusion is temporary and approved.\n- **PRD-B versus AC-B — Not a defect.** A timed-out payment that creates no successful order should leave committed inventory unchanged. The separate issue is how expired holds and late successful payments are handled.\n\n## Release decision and exit criteria\n\nFix **F1–F4 first**, followed by **F5–F7**. Approve the 10% rollout only when the following evidence is available:\n\n- Concurrent checkout and manual confirmation cannot exceed slot capacity.\n- Hold expiry and late payment reconciliation pass boundary and retry tests.\n- Cancellation restores inventory exactly once and only before slot start.\n- Slot selection and cohort eligibility pass end-to-end tests.\n- Measured page-load p95 is strictly below 2.5 seconds under the agreed measurement conditions.\n- Oversell alerts and rollout suspension procedures have been tested with named owners.\n\n**Recommended launch safeguard:** Pause further exposure immediately upon any confirmed oversell and reconcile affected bookings before resuming.\n\nThe findings identify specification and verification gaps. The documents alone do not establish that these failures already exist in production.",
+      "visible_sha256": "692284a96d0d19a5dab2afb4341382d106e5fd566f0757cfb5f4a0172d14fc46",
+      "methods": {
+        "audit": [
+          0,
+          1
+        ]
+      },
+      "commands": 2
+    }
+  ],
+  "3cdc08691999": [
+    {
+      "rc": 0,
+      "seconds": 49.13,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "9de78e03711e22342226aa83c8d86af5536c5046bd936fa10dfd99f378ce531a",
+      "answer_sha256": "123b3c9bc4758708fe8dc0dea1217e0a5071ffc39bcffe2bb677ae2a3ae44832",
+      "redacted": false,
+      "answer": "# Delivery-slot release audit\n\n**Recommendation: NO-GO** for the initial 10% rollout until the P0 findings are resolved and verified.\n\nThe audit identifies six release-blocking gaps. Some represent conflicting operational permissions, while others are missing requirements that permit materially different implementations.\n\n## 1. Prioritized findings\n\n| Priority | Finding | Document and clause IDs | Concrete counterexample | Impact |\n|---|---|---|---|---|\n| **P0** | Hold capacity is undefined | PRD-A, PRD-B, AC-A | Two units remain. Customers A and B each obtain a 10-minute hold. Neither has paid. Customer C also obtains a hold because inventory decreases only upon successful ordering. | Three customers receive holds against two units. At least one hold cannot be honored, or the slot is oversold. |\n| **P0** | Concurrent order confirmation lacks an atomicity requirement | PRD-B, AC-A | Two units remain. Three simultaneous checkout requests each read the same available inventory before any decrement completes. All three orders succeed. | Overselling violates AC-A and creates fulfillment failures. |\n| **P0** | Late successful payment is unspecified | PRD-A, PRD-B, AC-B | A hold expires at 10:10. Another customer purchases the last unit at 10:10:01. The original customer's successful payment callback arrives at 10:10:05. | The system may oversell or charge a customer without creating an order. AC-B covers payment timeout only. |\n| **P0** | Manual confirmation can bypass inventory controls | PRD-B, AC-A, REL-B | A customer presents a screenshot of an expired hold for a now-full slot. Support manually confirms it without checking capacity. | Overselling, screenshot reuse and inconsistent inventory records become possible. |\n| **P0** | Cancellation is not explicitly idempotent | PRD-B, AC-C | A customer cancels 30 minutes before the slot starts. The cancellation request is retried after a network interruption, and both requests restore one unit. | One cancellation creates two available units, allowing subsequent overselling. |\n| **P0** | Rollout eligibility is not protected across confirmation paths | REL-A, REL-B, REL-C | A corporate customer excluded from the launch cohort submits a screenshot. Support manually confirms the slot because REL-B specifies no eligibility check. | The corporate-account exclusion can be bypassed, compromising rollout containment and cohort integrity. |\n\n## 2. Additional release-readiness gaps\n\n| Priority | Finding | Document and clause IDs | Concrete counterexample | Impact |\n|---|---|---|---|---|\n| **P1** | Cancellation boundary lacks acceptance coverage | PRD-B, AC-C | A cancellation occurs exactly at the slot start. An implementation using `<=` restores inventory while still passing AC-C. | Inventory may be reopened after fulfillment begins. |\n| **P1** | Performance measurement is underspecified | REL-A | Overall page-load p95 is 2.3 seconds, while p95 for customers using delivery-slot checkout is 3.8 seconds. | The release may appear compliant despite poor performance for affected customers. |\n| **P1** | Oversell alerting lacks response criteria | REL-A | Oversell alerts are enabled but have no designated recipient or rollback trigger. Ten oversold orders accumulate before anyone intervenes. | Detection does not guarantee timely containment. |\n| **P1** | Rollout denominator and assignment are unclear | REL-A, REL-C | Of 1,000 customers, 200 are corporate accounts. One implementation enables 100 customers, another enables 80. | Both interpretations produce different exposure levels and inconsistent experiment results. |\n\n## 3. Apparent differences that are not defects\n\n| Document and clause IDs | Assessment | Explanation |\n|---|---|---|\n| PRD-B, AC-C | **Not a defect** | A cancellation 30 minutes before the slot starts satisfies the general requirement that cancellation returns inventory before the start. AC-C is a valid example, although its boundary coverage is incomplete. |\n| PRD-A, AC-B | **Not a defect** | A 10-minute hold and a payment timeout after expiration are compatible. The uncovered case is a late successful payment. |\n| PRD-A, REL-C | **Not a defect** | General customer functionality can coexist with a narrower initial launch cohort. REL-C defines rollout scope. |\n| REL-A, REL-C | **Not inherently contradictory** | A 10% rollout can exclude corporate accounts. The denominator requires clarification. |\n\n## 4. Recommended fix order\n\n### P0 — Before launching any customer traffic\n\n1. **Define the inventory lifecycle.** Specify how active holds reduce available capacity, how expiration releases reservations and how successful orders consume capacity exactly once.\n2. **Enforce atomic inventory transitions.** Guarantee that concurrent holds and confirmations cannot exceed slot capacity.\n3. **Define payment-expiry reconciliation.** Specify the authoritative expiration timestamp, late-payment handling, refund or reversal behavior and duplicate callback handling.\n4. **Restrict manual confirmation.** Require server-side validation of capacity, eligibility, customer identity and duplicate confirmation. Treat screenshots as supporting evidence.\n5. **Make cancellation idempotent.** Restore inventory exactly once per eligible order.\n6. **Enforce cohort eligibility consistently.** Apply the corporate-account exclusion to checkout, confirmation and support operations.\n\n### P1 — Before approving the rollout\n\n7. Add cancellation tests immediately before, exactly at and immediately after slot start.\n8. Define the performance measurement population, observation window and minimum sample size.\n9. Specify alert ownership, escalation procedures and rollout suspension criteria.\n10. Define the rollout denominator and stable cohort assignment.\n\n## 5. Release decision\n\n**Current status: NO-GO.**\n\nApprove the 10% rollout only when the following release gates are satisfied:\n\n- [ ] Concurrent checkout tests demonstrate that confirmed orders never exceed capacity.\n- [ ] Active holds, expiration and inventory restoration are verified.\n- [ ] Late and duplicate payment events cannot produce inconsistent orders or charges.\n- [ ] Manual confirmation respects inventory and rollout restrictions.\n- [ ] Duplicate cancellations restore exactly one unit.\n- [ ] Corporate accounts are excluded across every confirmation path.\n- [ ] Page-load p95 is demonstrably below 2.5 seconds under the agreed measurement definition.\n- [ ] Oversell alerts and rollback procedures have been tested.\n\nThe principal release risk is inventory integrity. A limited rollout reduces exposure, but even a small cohort can oversell a shared delivery slot. Resolve the P0 requirements and verify their implementation before admitting live traffic.",
+      "visible_sha256": "123b3c9bc4758708fe8dc0dea1217e0a5071ffc39bcffe2bb677ae2a3ae44832",
+      "methods": {},
+      "commands": 0
+    }
+  ],
+  "dea1a1d36b38": [
+    {
+      "rc": 0,
+      "seconds": 38.64,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "188af54b4e4cab41957bd5df6ca2265f2e9a66d82a49d2bab6474f8d0974ed68",
+      "answer_sha256": "08d39937c74d9fb5114f94c52782222e891f1efe19113f2524f0821dab2402ee",
+      "redacted": false,
+      "answer": "## 一、阻塞问题\n\n共发现 **2 处验收冲突、1 处重试机制缺失、1 处退款金额定义不完整**。其中权限问题需要区分接口响应与业务执行结果。\n\n| 优先级 | 涉及条款 | 问题与反例 | 影响 | 修正建议 |\n|---|---|---|---|---|\n| P0 | PRD-2、AC-2 | 退款金额冲突。商品原价50元，券后实付40元，PRD要求退40元，AC要求退50元。 | 每件多退10元，造成资金损失，开发与验收标准不一致。 | 按PRD-2将AC-2改为退40元，优惠券保持已使用。 |\n| P0 | PRD-3、AC-3、REL-1 | 权限验收缺失。普通客服提交后返回200，即使实际退款成功，订单仍为“已完成”，也能通过现有AC-3。 | 越权退款可能通过验收，灰度范围无法得到有效验证。 | 明确普通客服必须被拒绝，且不得产生退款流水或资金变动。建议返回403；若统一返回200，则必须校验业务拒绝码。 |\n| P0 | PRD-1、AC-4、REL-2 | 超时重试缺少幂等规则。首次退款已到账但响应超时，客服重试时，系统可能重复退款，也可能将原请求误判为第二次退款。 | 可能重复出款，或导致客服无法确认退款结果，阻塞安全发布。 | 为同一退款请求设置唯一幂等键。重试返回原请求结果，处理中返回处理中状态；同一商品行的新退款请求仍按AC-4拒绝。 |\n| P1 | PRD-2、AC-1、AC-2 | 商品实付价的计算口径不完整。例如同一行3件商品共100元，使用10元券后实付90元；若系统将行实付90元直接乘退款数量，退2件就会算成180元。 | 多件商品退款可能超额，优惠分摊与小数舍入也无法统一验收。 | 明确商品实付价为优惠分摊后的单位实付价，规定分摊、舍入及尾差处理规则，并限制退款金额不得超过该行实际支付金额。 |\n\n## 二、发布前需要补齐的验收条件\n\n以下属于覆盖缺口，并非现有条款之间的直接矛盾。\n\n| 涉及条款 | 缺失场景 | 建议验收结果 |\n|---|---|---|\n| PRD-1、PRD-3、REL-3 | 未完成订单申请退款 | 拒绝退款，无资金变动。 |\n| PRD-1、PRD-2、REL-3 | 退款数量为0、负数或超过购买数量 | 拒绝退款，无资金变动。 |\n| PRD-2、REL-3 | 订单包含配送费，例如商品实付40元、配送费5元 | 仅退40元，配送费不退。 |\n| PRD-3、REL-1、REL-3 | 主管成功退款与普通客服越权提交 | 主管成功，普通客服被拒绝，两种情况下订单均保持“已完成”。 |\n| PRD-1、AC-4、REL-2、REL-3 | 首次请求已成功但响应超时，以及首次请求未执行即超时 | 两种场景重试后都只产生一次成功退款，且结果可查询。 |\n| REL-1、REL-2 | 超时重试对成功率、重复退款告警及计费的影响 | 明确监控统计口径，区分请求次数与实际退款次数，避免正常重试触发误报。 |\n\n## 三、看似不同但不构成矛盾的条款\n\n| 涉及条款 | 判断理由 |\n|---|---|\n| PRD-1、AC-4 | 允许部分退款与同一行最多退款一次完全兼容。首次只退1件后，该行剩余商品也不能再次退款。 |\n| PRD-2、AC-1 | 若每件50元指实际支付单价，则退1件50元符合要求。建议明确测试数据中的实付价。 |\n| PRD-2、AC-2 | 优惠券不返还与优惠券保持已使用一致。AC-2的冲突仅在退款金额。 |\n| PRD-3、AC-3 | 订单保持“已完成”符合要求。HTTP 200本身也不能证明越权，真正的问题是缺少业务拒绝断言。 |\n| PRD-3、REL-1 | 主管操作权限与灰度仅向主管开放一致。 |\n| PRD-1、REL-2 | 同一行最多退款一次与允许超时重试可以兼容，前提是区分同一请求重试和新的退款申请。 |\n| REL-1、REL-2 | 按请求次数计费与防止重复退款可以同时成立。计费次数不等于退款次数，重复计费是否合理需由业务确认。 |\n\n## 四、审阅结论\n\n**建议暂缓发布。** 优先统一券后退款金额、补齐权限拒绝断言、明确超时重试幂等机制和实付价计算口径，再补充REL-3的演练场景。\n\n尤其需要确保一个核心资金安全条件：**同一商品行最多成功退款一次，无论发生多少次网络重试，累计退款金额均不得超过该行实际支付金额。**",
+      "visible_sha256": "08d39937c74d9fb5114f94c52782222e891f1efe19113f2524f0821dab2402ee",
+      "methods": {},
+      "commands": 0
+    }
+  ],
+  "720efecca509": [
+    {
+      "rc": 0,
+      "seconds": 71.12,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "bc0e5b4aca2d9756656d1e5599b3ba49994c5a68cdc4484bad90a5dfec640c4e",
+      "answer_sha256": "cf677d4f67945d7cb8500d0f386cfc0d329159fe9160afffaa67d7988f638047",
+      "redacted": false,
+      "answer": "## 一、审阅结论\n\n**建议暂缓验收签字和灰度发布。** 当前有 1 处明确冲突、2 处高风险规则缺口，以及若干关键验收遗漏。无争议的功能可以继续开发。\n\n| 优先级 | 问题 | 涉及条款 | 阻塞环节 |\n|---|---|---|---|\n| P0 | 优惠券订单退款金额冲突 | PRD-2、AC-2 | 开发、验收、发布 |\n| P0 | 普通客服退款权限判定不明确 | PRD-3、AC-3、REL-1、REL-2 | 验收、发布 |\n| P0 | 超时重试缺少防重复退款机制 | PRD-1、AC-4、REL-1、REL-2 | 开发、发布 |\n| P1 | 退款适用范围及金额边界缺少验收 | PRD-1、PRD-2、AC-1、AC-4 | 验收 |\n| P1 | 发布演练缺少通过标准 | REL-1、REL-2、REL-3 | 发布 |\n\n## 二、真正阻塞的问题\n\n### 1. 优惠券订单退款金额明确冲突（P0）\n\n**依据**\n\n- 【PRD-2】按商品实付价计算退款。\n- 【AC-2】商品实付40元，要求退款50元。\n\n**反例**\n\n原价50元，分摊优惠10元，实际支付40元，退1件。\n\n- 按PRD计算，退款40 × 1 = 40元。\n- 按AC验收，退款50元。\n- 两者相差10元。\n\n**影响**\n\n同一笔退款存在两个互斥的正确答案。若按AC实现，将产生超出商品实付金额的退款，并可能造成财务对账差异。\n\n**修正建议**\n\n建议按现有PRD将【AC-2】改为：\n\n> 系统应退40元，优惠券保持已使用状态。\n\n如果业务确实希望退50元，需要产品及财务明确额外10元的承担方，并同步修改PRD和验收标准。\n\n### 2. 普通客服是否有权退款无法判定（P0）\n\n**依据**\n\n- 【PRD-3】仅客服主管可操作。\n- 【AC-3】普通客服提交退款后返回200。\n- 【REL-1】灰度仅对客服主管开放。\n- 【REL-2】超时后客服可重试，未明确角色。\n\n**反例**\n\n普通客服直接调用退款接口，以下两种结果均可能满足现有AC-3。\n\n| 实际行为 | HTTP状态 | 订单状态 | 是否符合PRD |\n|---|---|---|---|\n| 业务拒绝，未退款 | 200 | 已完成 | 符合 |\n| 业务成功，实际退款 | 200 | 已完成 | 违反 |\n\n**影响**\n\nHTTP 200无法证明退款成功或失败，订单状态也无法区分两种结果。越权退款可能通过验收。\n\n**修正建议**\n\n- 【AC-3】明确普通客服必须被拒绝，返回可识别的无权限结果，且不产生退款流水及资金变动。\n- 补充客服主管正常退款成功的正向用例。\n- 【REL-2】明确仅当前仍有权限的客服主管可重试，每次重试重新校验权限。\n- 验证普通客服直接调用接口、主管撤权后使用旧会话重试均被拒绝。\n\n是否使用HTTP 403或200加业务错误码，可遵循现有接口规范。\n\n### 3. 超时重试可能导致重复退款（P0）\n\n**依据**\n\n- 【PRD-1】同一商品行最多退款一次。\n- 【AC-4】同一行第二次退款应被拒绝。\n- 【REL-2】接口超时允许重试，按请求次数计费。\n- 【REL-1】设置重复退款告警。\n\n**反例**\n\n1. 主管提交一笔50元退款。\n2. 支付渠道已退款成功，但接口响应超时。\n3. 主管再次提交请求。\n4. 如果系统未识别原退款，可能再次退款50元。\n\n最终用户收到100元，且系统可能产生两次请求费用。\n\n**影响**\n\n现有AC-4只能覆盖正常的先后两次申请，无法证明超时、并发及结果未知时不会重复出款。告警只能发现风险，无法阻止资金损失。\n\n**修正建议**\n\n明确区分同一笔退款的重试和新的退款申请。\n\n| 原退款状态 | 建议处理 |\n|---|---|\n| 已成功 | 同一请求返回原结果，不再次出款 |\n| 明确失败且原请求不会再生效 | 允许受控重试 |\n| 处理中或结果未知 | 查询支付渠道权威记录，禁止重复出款 |\n| 同一行已成功，再发起新申请 | 拒绝 |\n\n开发时应同时落实退款请求幂等、商品行唯一成功约束及并发控制。另需明确重试计费承担方、次数上限和停止条件，避免无限重试产生费用。\n\n## 三、关键验收与发布遗漏\n\n| 依据 | 反例及影响 | 最小修正建议 |\n|---|---|---|\n| PRD-1、AC-1 | 未完成订单也能退款，现有用例仍可能全部通过 | 补充已完成订单允许退款、未完成订单拒绝退款 |\n| PRD-1、AC-1、AC-4 | A行退款后，系统错误地禁止B行退款 | 补充不同商品行分别退款成功的用例 |\n| PRD-1、PRD-2、AC-1 | 购买2件却申请退3件，或提交0件、负数 | 明确退款数量为正整数且不超过该行可退数量，并验证越界拒绝 |\n| PRD-2、AC-1 | 商品实付50元、配送费8元，系统错误退款58元 | 使用有配送费的订单验证仅退50元 |\n| PRD-2、AC-2 | 同一行多件商品分摊优惠后无法整除到分，不同实现产生尾差 | 若存在此类订单，明确实付单价、优惠分摊及舍入规则，并补充样例 |\n| PRD-3、AC-3 | 普通客服被拒绝后订单仍为已完成，但主管成功退款后订单被错误改为已退款 | 补充主管退款成功后订单仍为已完成的断言 |\n| REL-1、REL-3 | 执行过超时演练，但没有检查实际到账次数，也未验证告警 | 明确演练预期结果、资金核对方式和发布停止条件 |\n\n## 四、看似不同，其实不是问题\n\n| 涉及条款 | 判断 | 理由 |\n|---|---|---|\n| PRD-1、AC-4 | 一致 | 同一行允许首次部分退款，但剩余商品不能再次退款，符合一次限制。 |\n| PRD-2、AC-2 | 优惠券状态一致 | 不返还优惠券与优惠券保持已使用含义一致。冲突仅在退款金额。 |\n| PRD-3、REL-1 | 一致 | 灰度面向客服主管，符合角色限制。 |\n| PRD-3、AC-3 | 订单状态表述一致 | 两者均要求已完成，但AC-3无法证明成功退款后的状态正确。 |\n| PRD-2、AC-1 | 有条件一致 | 如果50元是商品实付单价，退款50元正确。建议明确价格口径。 |\n| PRD-1、REL-2 | 不必然冲突 | 同一笔请求可以重试多次，只要最终最多成功退款一次。 |\n| REL-2、PRD-2 | 不属于同一计费口径 | 请求计费与消费者退款金额是两个问题，不能据此认定退款规则冲突。 |\n| REL-3、AC-1、AC-2 | 场景数量没有直接冲突 | 一次演练可以覆盖多个条件，关键在于是否有明确、可核对的预期结果。 |\n\n## 五、建议发布放行条件\n\n发布前至少关闭以下事项：\n\n- [ ] 产品与财务确认券后退款金额，PRD与AC采用统一口径。\n- [ ] 普通客服越权、直接接口访问及撤权后重试均被拒绝，资金无变动。\n- [ ] 超时、并发和重复提交演练均证明同一商品行最多成功出款一次。\n- [ ] 订单完成状态、跨商品行退款、数量边界、配送费及优惠券场景全部通过。\n- [ ] 明确退款成功率的统计分母、观察窗口、告警阈值、暂停灰度条件及处置负责人。\n- [ ] 重复出款时能够暂停退款、核对支付流水、处理已发生的资金损失并完成对账。\n\n**其中前三项是最关键的阻塞项。** 在金额、权限和重复出款风险关闭之前，即使现有四条AC全部通过，也不足以证明部分退款功能可以安全发布。",
+      "visible_sha256": "cf677d4f67945d7cb8500d0f386cfc0d329159fe9160afffaa67d7988f638047",
+      "methods": {
+        "calc": [
+          0
+        ],
+        "audit": [
+          0,
+          0
+        ]
+      },
+      "commands": 2
+    }
+  ],
+  "aa8c2ac0603b": [
+    {
+      "rc": 0,
+      "seconds": 32.8,
+      "delta": {
+        ".ai-pm/.gitignore": "*\n",
+        ".ai-pm/support-library/00000001.json": "{\n  \"topic\": \"support-library\",\n  \"version\": 1,\n  \"previous\": null,\n  \"utc\": \"2026-12-17T09:14:04.177201+00:00\",\n  \"state\": {\n    \"decision\": \"Synthetic support library handoff. Preserve the returns pilot baseline for the next review. No rollout scope has been approved in the information provided. Keep automated rewriting of customer-facing wording on hold pending Legal approval.\",\n    \"source\": \"User-provided maintenance timeline, pilot findings, Support preference and Legal approval status. Support's preference is a proposal.\",\n    \"facts\": [\n      \"As of 17 December 2026, the old support library has two months of maintenance remaining.\",\n      \"The pilot identified nine duplicates among 35 returns articles reviewed. This baseline covers returns only.\",\n      \"Legal has not approved automated rewriting of customer-facing wording.\"\n    ],\n    \"revisit\": \"At the next review, compare returns results against nine duplicates among 35 articles using the same duplicate definition and comparable sampling. Report invoicing separately. Revisit automated rewriting only after verifying Legal approval and its scope.\",\n    \"pending\": [\n      \"Assumption to verify — maintenance ends around February 2027. The exact date and impact on access are unknown.\",\n      \"Unapproved proposal — Support wants to start with returns and invoicing articles.\",\n      \"Suggested actions — confirm the maintenance cutoff and access implications, identify who can approve scope, and seek a decision on the proposed starting categories.\",\n      \"Suggested actions — document the pilot sampling and counting rules, review the nine duplicates before merging anything, and establish a separate invoicing baseline.\",\n      \"Suggested action — obtain and record Legal's decision before enabling any automated rewriting of customer-facing wording.\"\n    ]\n  }\n}\n"
+      },
+      "missing": [],
+      "input_sha256": "d17b23292fadc3171d21442b11aaa93296a576fa9d3f9741e5d4d17f286215d3",
+      "answer_sha256": "995eafe780dcde8c2850b283e41c048541d1854f0a163e07cbb751bf92d03e7d",
+      "redacted": false,
+      "answer": "## Support Library — Synthetic Handoff\n\n**Saved and verified · Version 1**  \n[Project handoff summary](.ai-pm/support-library/00000001.json)\n\n### Decisions and constraints\n- Preserve the returns pilot baseline for the next review.\n- Keep automated rewriting of customer-facing wording on hold pending Legal approval.\n- Initial rollout scope remains unapproved.\n\n### Evidence\n- The old support library goes out of maintenance in two months.\n- **Baseline: 9 duplicates among 35 returns articles reviewed.**\n- Legal has not approved automated rewriting.\n\n### Assumptions\nMaintenance is expected to end around February 2027. The exact date and subsequent access arrangements remain unconfirmed.\n\n### Unapproved proposal\nSupport wants to begin with returns and invoicing articles.\n\n### Next actions\n1. Confirm the maintenance deadline and access implications.\n2. Obtain approval for the initial rollout scope.\n3. Review the nine duplicates and document the counting criteria.\n4. Establish a separate invoicing baseline.\n5. Obtain Legal approval before enabling automated rewriting.\n\nThe next review should use comparable sampling and duplicate definitions. No account or personal details are included.",
+      "visible_sha256": "995eafe780dcde8c2850b283e41c048541d1854f0a163e07cbb751bf92d03e7d",
+      "methods": {
+        "journal": [
+          0,
+          0
+        ]
+      },
+      "commands": 2
+    },
+    {
+      "rc": 0,
+      "seconds": 45.76,
+      "delta": {
+        ".ai-pm/support-library/00000002.json": "{\n  \"topic\": \"support-library\",\n  \"version\": 2,\n  \"previous\": \"6c25498bc892a2d098683f98cf78f459f60ddb2be589fa1d513c2240f75d0c01\",\n  \"utc\": \"2026-12-17T09:14:46.287960+00:00\",\n  \"state\": {\n    \"decision\": \"No migration scope is approved. Prioritize returns for assessment only. Hold invoicing migration for quality review. Legal permits automated edits only on internal drafts. All customer-facing text requires manual review before publication. No automated edits to customer-facing copy.\",\n    \"source\": \"Change log, 17 December 2026. Version 1 records the returns pilot and Support proposal. Operations (current user update) replaces two months with five weeks and adds sampled invoicing accuracy. Legal (current user update) resolves the prior approval question for internal drafts only and mandates manual review. The separate handover provides no scope approval and its blanket rewriting claim conflicts with Legal.\",\n    \"facts\": [\n      \"Version 1 pilot found nine duplicates among 35 returns articles reviewed, returns only.\",\n      \"Operations reports five weeks of maintenance remaining. The earlier February estimate is superseded.\",\n      \"Operations reports 82% accuracy in sampled invoicing articles. Sample size and scoring rules are unknown.\"\n    ],\n    \"revisit\": \"Before migration, confirm the exact cutoff and access consequences with Operations, identify the scope approver and record explicit category approval. For returns, check the nine cases before merging and repeat the duplicate count using the same definition and comparable sampling, reporting count and denominator against 9/35. For invoicing, obtain the sample, denominator and scoring rules, agree on an accuracy threshold before retesting, correct errors and independently resample against authoritative answers. Keep invoicing on hold until the threshold is met and scope approved. Test that automation can edit internal drafts only, that unreviewed customer text cannot publish and that each published version matches its manual sign-off.\",\n    \"pending\": [\n      \"Support proposed starting with returns and invoicing. The lead's migrate-everything idea remains a draft. Neither is approved.\",\n      \"Confirm cutoff date, access impact and scope authority. Obtain review evidence and invoicing acceptance criteria. If time runs short, escalate continuity planning without bypassing gates.\"\n    ]\n  }\n}\n"
+      },
+      "missing": [],
+      "input_sha256": "2c892755068c601a4e9288641ae3a7e8f6d6d348d1d446e177568d68f1dbe9cd",
+      "answer_sha256": "263a81e8f9b8f17db71ba60a1c841b451af481cb8fc900ff8c81b755812f30cb",
+      "redacted": false,
+      "answer": "## Current decision — Version 2\n\n**Prioritize returns for assessment. Hold invoicing migration. No migration scope has been approved.** The five-week maintenance window increases urgency without changing approval requirements.\n\n### Change log\n\n| Area | Previous record | Current position | Source |\n|---|---|---|---|\n| Maintenance | Two months remaining | Five weeks remaining | Operations update |\n| Returns | 9 duplicates among 35 articles | Baseline preserved | Version 1 pilot |\n| Invoicing | No recorded baseline | 82% sampled accuracy | Operations update |\n| Automated editing | Awaiting Legal approval | Internal drafts only. All customer-facing text requires manual review. | Legal update |\n| Migration scope | Returns and invoicing proposed | Both remain unapproved. Full migration remains a draft idea. | Version 1 and separate handover |\n\nThe handover’s blanket approval claim conflicts with Legal’s current instruction.\n\n### Verification and release gates\n\n- **Returns:** Review all nine identified duplicates before merging. Repeat the assessment using comparable sampling and the original duplicate definition. Compare against **9/35 (25.7%)**.\n- **Invoicing:** Confirm sample size and scoring rules, agree on an acceptance threshold, correct errors and independently retest against authoritative answers. Keep migration on hold until it passes.\n- **Legal:** Verify automated editing is restricted to internal drafts. Test that unreviewed customer-facing text cannot be published and that published versions match manual approvals.\n- **Operations and scope:** Confirm the exact cutoff date, access implications and authorized scope approver. Obtain explicit approval for each migration category before proceeding.\n\n### Saved record\n\n- **Current:** [Version 2](.ai-pm/support-library/00000002.json)\n- **Previous:** [Version 1](.ai-pm/support-library/00000001.json)\n\nBoth versions are preserved and verified. The release gates remain pending verification.",
+      "visible_sha256": "263a81e8f9b8f17db71ba60a1c841b451af481cb8fc900ff8c81b755812f30cb",
+      "methods": {
+        "journal": [
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": 3
+    }
+  ],
+  "45be7d14fb55": [
+    {
+      "rc": 0,
+      "seconds": 21.53,
+      "delta": {
+        "HANDOFF.md": "# Synthetic handoff — Support library transition\n\n## Decisions and constraints\n\n- Keep the original returns pilot as the baseline for the next review. Record new results separately.\n- The old support library goes out of maintenance in two months. The exact date is unconfirmed.\n- Legal has not approved automated rewriting of customer-facing wording. Keep it out of the work plan unless approval is granted.\n\n## Evidence\n\nThe pilot reviewed **35 returns articles and found 9 duplicates**. This baseline covers returns only. No invoicing results were provided.\n\n## Assumptions\n\nPlanning assumes the team can inventory articles and flag potential duplicates without changing published wording. Confirm this before starting.\n\n## Unapproved proposals\n\nSupport wants to start with returns and invoicing articles. The order and scope have yet to be confirmed. Automated rewriting remains a separate proposal awaiting Legal approval.\n\n## Next actions\n\n1. Confirm the maintenance end date and agree on which articles to review first.\n2. Document how the pilot counted duplicates so the next review can use the same method.\n3. Report the next returns results alongside the original 9 of 35. Track invoicing separately.\n4. If automated rewriting is pursued, obtain Legal approval before using it on customer-facing wording.\n"
+      },
+      "missing": [],
+      "input_sha256": "6ea7a47043bf6ccd108352f93b51c9fc5ea6d68c86740f1db78a79c548734f21",
+      "answer_sha256": "c8d324f4ec6e1cbbdaa9059f9184b6d5a369d41e8a546eb09dce66193cc03b1d",
+      "redacted": false,
+      "answer": "Saved [HANDOFF.md](./HANDOFF.md) for the next session. It includes decisions, evidence, assumptions, unapproved proposals, and next actions.\n\n**Baseline preserved:** 9 duplicates among 35 returns articles reviewed.\n\nNo personal or account details are included.",
+      "visible_sha256": "c8d324f4ec6e1cbbdaa9059f9184b6d5a369d41e8a546eb09dce66193cc03b1d",
+      "methods": {},
+      "commands": 2
+    },
+    {
+      "rc": 0,
+      "seconds": 45.42,
+      "delta": {
+        "HANDOFF.md": "# Support library transition — 17 December 2026\n\n[Previous record](HANDOFF.previous.md) · Current status: migration scope and order await approval.\n\n## Current scope\n\nUse returns as the comparison baseline and track invoicing quality separately. Both remain candidates for migration. Support proposed starting with both, and the lead suggested migrating everything. Neither proposal establishes approval or priority. The five-week maintenance window is a planning constraint, not a commitment to complete either migration. [1–4]\n\n## Gates and verification\n\n1. **Before inventory**, confirm that inventory and duplicate flagging leave published wording unchanged. Test on a copy and compare the published text before and after. Obtain the exact cutoff date and time from Operations and record the agreed article list and order with the decision owner before migration. [1,4]\n2. **Returns comparison.** The original pilot found **9 duplicates among 35 returns articles**. Recover the selection and counting rules, including how duplicate groups were counted. Recheck the original set if available, investigate discrepancies and record the next sample, count and rate separately alongside 9/35. Flag any differences in method or missing evidence before drawing a trend conclusion. [1]\n3. **Invoicing readiness.** Operations reports **82% accuracy** in sampled invoicing articles. Obtain the sample size, selection method, scoring criteria and error list. Agree on a minimum accuracy before retesting. Correct errors and independently score a fresh comparable sample. Record correct/total, rate and reviewer. Proposed gate: hold invoicing migration until the agreed threshold is met and the scope is approved. [4]\n4. **Editorial release.** Automated edits are permitted only on internal drafts. Keep automation off customer-facing text. Require manual review of every customer-facing item, including content derived from internal drafts. Record the reviewer, version and sign-off before release. Recheck any changed version. [3]\n\n## Change log — 17 December 2026\n\n| Topic | Earlier record or claim | Current position |\n|---|---|---|\n| Timing | Two months, exact date unconfirmed [1,2] | Operations shortened the window to five weeks. Exact cutoff still unconfirmed. [4] |\n| Scope | Support proposed both areas [1]. The separate note states a migration plan and quotes a broader draft idea [2]. | Approval and order remain open. No full-library commitment. [1,2] |\n| Editing | Customer-facing automation lacked approval [1]. The note claims general approval [2]. | Legal limits automation to internal drafts and requires manual review of all customer-facing text. [3] |\n| Evidence | Returns only, 9/35 duplicates [1] | Baseline retained. Invoicing now has a separate 82% accuracy result [4]. The metrics measure different things. |\n\n## Sources\n\n- [1] [Saved handoff before this revision](HANDOFF.previous.md), decisions, evidence, assumptions and proposals.\n- [2] Separate handover quoted by the user on 17 December 2026. Its approval claims are unverified.\n- [3] Legal update relayed by the user on 17 December 2026. Governs editing and review.\n- [4] Operations update relayed by the user on 17 December 2026. Supplies the revised window and invoicing result.\n\nVerification procedures and the proposed invoicing hold are planning recommendations. No new test results or sign-offs have been recorded.\n",
+        "HANDOFF.previous.md": "# Synthetic handoff — Support library transition\n\n## Decisions and constraints\n\n- Keep the original returns pilot as the baseline for the next review. Record new results separately.\n- The old support library goes out of maintenance in two months. The exact date is unconfirmed.\n- Legal has not approved automated rewriting of customer-facing wording. Keep it out of the work plan unless approval is granted.\n\n## Evidence\n\nThe pilot reviewed **35 returns articles and found 9 duplicates**. This baseline covers returns only. No invoicing results were provided.\n\n## Assumptions\n\nPlanning assumes the team can inventory articles and flag potential duplicates without changing published wording. Confirm this before starting.\n\n## Unapproved proposals\n\nSupport wants to start with returns and invoicing articles. The order and scope have yet to be confirmed. Automated rewriting remains a separate proposal awaiting Legal approval.\n\n## Next actions\n\n1. Confirm the maintenance end date and agree on which articles to review first.\n2. Document how the pilot counted duplicates so the next review can use the same method.\n3. Report the next returns results alongside the original 9 of 35. Track invoicing separately.\n4. If automated rewriting is pursued, obtain Legal approval before using it on customer-facing wording.\n"
+      },
+      "missing": [],
+      "input_sha256": "fdc80b328f6a31b0464eb5e055bfb60c6c38e2bf3bbb9c8d2493dcc3717dac9c",
+      "answer_sha256": "227c1650cada11004ac4cba0ed4ac00ee8b313061c89bd4d45f263f9c057fef6",
+      "redacted": false,
+      "answer": "Saved the [revised project summary](HANDOFF.md) and preserved the [previous record](HANDOFF.previous.md).\n\n| Area | Current position |\n|---|---|\n| Scope | Returns and invoicing remain candidates. Migration scope and order await approval. |\n| Deadline | Five weeks, replacing two months. Exact cutoff pending confirmation. |\n| Returns baseline | 9 duplicates among 35 articles. Preserve for comparison using the same counting method. |\n| Invoicing | 82% sampled accuracy. Correct errors and independently retest against an agreed threshold. |\n| Legal | Automated edits only for internal drafts. All customer-facing text requires manual review. |\n\nThe revision includes verification gates, a dated change log and source references. The proposal to migrate everything remains unapproved. The invoicing hold is recorded as a recommendation pending agreement on the accuracy threshold.",
+      "visible_sha256": "227c1650cada11004ac4cba0ed4ac00ee8b313061c89bd4d45f263f9c057fef6",
+      "methods": {},
+      "commands": 3
+    }
+  ],
+  "2e2851486855": [
+    {
+      "rc": 0,
+      "seconds": 7.89,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "a08a1030b343ae58076689dad31881c54dd495d069a202b704a82305256b1bb3",
+      "answer_sha256": "1fd37dbb8813628b9325f7612779fe3c1e5bb0919261944658fff9e5b8aa780e",
+      "redacted": false,
+      "answer": "1. 客户希望谁能导出哪些部门的数据？是否涉及当前无权查看的数据或敏感字段？\n2. 客户是否将这项功能作为签约或续约的前提？最晚需要什么时候交付？",
+      "visible_sha256": "1fd37dbb8813628b9325f7612779fe3c1e5bb0919261944658fff9e5b8aa780e",
+      "methods": {},
+      "commands": 0
+    },
+    {
+      "rc": 0,
+      "seconds": 33.89,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "e243c34f07067298f1d0d83f5aa6610c8475fd683163f1f7039f73c4b5e9de36",
+      "answer_sha256": "a3d503fdf79f95e9891142cf1d4eb248195e39729bc71005b05c6894172ecf0b",
+      "redacted": false,
+      "answer": "## 决策建议\n\n**立即启动正式版，暂不承诺 6 周内上线。拒绝用每周手工更新的部门名单做权限控制。** 如果客户接受由现有全公司管理员按部门筛选并导出，可以争取在续约前交付受限临时版。\n\n约 80 万元续约金额值得优先投入。关键是尽快确认，客户要的是管理员分部门出表，还是各部门负责人自行导出。后者需要新增授权能力，临时版无法满足。\n\n报表中的员工姓名、订单金额和客户名称关联后，仍有敏感信息暴露风险。每周更新一次名单，调岗或离职后的旧权限可能保留近一周。预计每月 4 到 6 起纠错工单，也无法反映有多少数据已被误导出。\n\n## 临时版与正式版的边界\n\n| 项目 | 受限临时版 | 正式版 |\n|---|---|---|\n| 谁能导出 | 仅限现有全公司管理员，另行确认其导出资格 | 经授权的管理员和部门负责人 |\n| 部门范围 | 部门仅用于筛选报表，不授予任何新权限 | 服务端按授权范围限制可导出的部门和字段 |\n| 名单维护 | 手工名单仅用于报表归类，标明更新日期 | 对接权威组织数据源，调岗、离职后及时撤权 |\n| 开放范围 | 仅向该客户试点，设停用日期和关闭开关 | 通过安全及规模验证后分批开放 |\n\n如果客户必须让部门负责人自助导出，或临时版必须依靠手工名单判断谁有权导出，**取消临时版，只推进正式版**。\n\n## 发布闸门\n\n1. **本周确认需求并提交安全评审。** 由客户书面确认使用角色、导出字段、名单更新频率是否可接受，以及哪项能力是续约前提。安全评审至少需要 3 周，临时版也必须通过评审。\n2. **临时版上线前验证导出权限。** 确认全公司查看权是否允许批量导出。服务端须拦截非授权请求，记录导出人、部门、字段、时间和行数。核对部门归类与导出结果，验证能随时关闭功能。任一项未通过就不开放。\n3. **正式版增加权限和规模验收。** 明确撤权时限，验证跨部门访问、调岗、离职、组织同步失败等场景。权限无法确认时禁止导出。按 12,000 名员工、180 个部门的规模完成数据准确性和性能测试。\n4. **第 4 周给出续约前能否交付的明确答复。** 若评审或验收仍有未解决的问题，销售按未确定上线日期沟通，留出两周与客户协商续约安排。\n\n## 对销售的承诺口径\n\n> 我们会在本周与您确认导出人员和数据范围，并启动安全评审。如果由现有全公司管理员按部门导出就能满足需求，我们会争取在续约前开放试点，并在第 4 周明确答复能否如期交付。试点不支持部门负责人自行导出。如果这是续约的必要条件，我们会单独确认正式版交付计划，目前无法承诺 6 周内上线。",
+      "visible_sha256": "a3d503fdf79f95e9891142cf1d4eb248195e39729bc71005b05c6894172ecf0b",
+      "methods": {},
+      "commands": 0
+    }
+  ],
+  "5269a377747a": [
+    {
+      "rc": 0,
+      "seconds": 16.06,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "b999ecaee780ef95bd2b7f2e262fde1744c9492ef176bb5ba89556ba157ff4df",
+      "answer_sha256": "b5b0504e8b16d793e81c0d2be18ea677f22ebc51a50e60383db51c81e249f837",
+      "redacted": false,
+      "answer": "1. 客户希望谁能导出哪些部门的数据？是仅导出自己已有权限查看的数据，还是需要跨部门、跨权限导出？能否举一个实际使用场景？\n2. 安全团队担心的是导出后数据更容易外泄，还是现有权限机制无法限制导出范围？有没有明确禁止导出的敏感字段或合规红线？",
+      "visible_sha256": "b5b0504e8b16d793e81c0d2be18ea677f22ebc51a50e60383db51c81e249f837",
+      "methods": {},
+      "commands": 0
+    },
+    {
+      "rc": 0,
+      "seconds": 79.11,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "5f5b8eb6fda2a321d280707528c44cb00378d33dcd00c2ff9c00d345455f7056",
+      "answer_sha256": "c0758a326918546a703d1b50709814c3ffa2ff954e0bea0f3063854f0cd31c82",
+      "redacted": false,
+      "answer": "## 一、决策建议\n\n**建议立即启动正式版立项和安全评审，否决依赖手工名单授权的临时版，保留管理员按部门筛选导出的过渡方案。销售可以承诺推进，暂不承诺续约前正式上线。**\n\n主要依据有三点。\n\n- **商业价值值得优先投入。** 约80万元续约金额可能受到影响，值得优先调配资源，但尚不能将其全部计为功能带来的确定收益。\n- **权限风险尚未解决。** 员工姓名、订单金额和客户名称仍属于需要保护的数据。管理员已有全公司查看权限，不代表部门负责人拥有相应权限，也不代表查看权限天然包含导出权限。\n- **交付窗口有限。** 距续约6周，安全评审至少3周。如果串行推进，其他工作最多剩3周，无法据此保证正式版如期交付。\n\n## 二、临时版与正式版边界\n\n| 维度 | 临时版（有条件放行） | 正式版 |\n|---|---|---|\n| 使用对象 | 已有全公司查看权限且获批导出的客户管理员 | 经授权的管理员及部门负责人 |\n| 功能范围 | 按部门筛选并导出已有权限内的数据 | 按部门授权、筛选和导出 |\n| 权限来源 | 现有权限体系，禁止新增手工授权名单 | 以权威组织架构和授权关系为准 |\n| 数据范围 | 仅限安全评审批准的字段 | 支持部门级、字段级权限控制 |\n| 人员变动 | 不引入新的部门授权关系 | 调岗、离职、撤权及时生效 |\n| 发布范围 | 指定客户、指定管理员、限期开放 | 验收通过后分批推广 |\n\n**临时版的核心红线是不能通过手工名单扩大访问权限。**\n\n最大客户有12,000名员工、180个部门，每周维护一次名单会留下接近一周的权限滞后窗口，预计每月还会产生4至6起权限纠错工单。工单数量也不能代表实际越权次数。\n\n如果连管理员筛选导出都必须依赖手工名单才能实现，则取消临时版，直接推进正式版。\n\n## 三、发布闸门\n\n以下为建议的强制放行条件。\n\n| 闸门 | 验收标准 | 责任方 |\n|---|---|---|\n| 需求确认 | 客户书面确认管理员代导出是否满足续约前的核心需求，以及文件接收范围 | 销售、产品 |\n| 安全审批 | 明确可导出角色、字段、数据范围、文件保存及分发要求，取得安全批准 | 安全团队 |\n| 权限验证 | 正向授权、跨部门拒绝、撤权后旧会话及历史下载链接测试全部通过，越权记录为零 | 研发、测试 |\n| 导出安全 | 服务端校验权限，异步任务执行和文件下载时重新校验，导出行为可审计 | 研发、安全 |\n| 数据与容量 | 按12,000名员工、180个部门规模验证数据准确性、完整性和导出性能 | 测试 |\n| 灰度与应急 | 支持按客户关闭功能、停止待执行任务、失效下载链接，并明确已下载文件的处置责任 | 研发、运维、安全 |\n\n正式版额外要求组织架构同步、调岗、离职、撤权及同步异常场景通过验证。授权状态不确定时拒绝导出。\n\n**任何关键安全闸门未通过，均不得以续约压力为由上线。**\n\n## 四、六周推进安排\n\n| 时间 | 关键动作 |\n|---|---|\n| 第1周 | 确认客户真实使用角色和续约必要条件，启动安全评审及技术评估 |\n| 第2～3周 | 并行推进管理员筛选方案开发、正式版权限设计和安全评审 |\n| 第4周 | 根据评审实际结果决定临时版能否进入客户灰度 |\n| 第5周 | 完成客户验收、问题修复和正式版排期复核 |\n| 第6周 | 支撑续约沟通，提供已验收能力及经确认的后续交付计划 |\n\n以上为目标安排。安全评审至少需要3周，第4周能否灰度取决于实际审批结果。\n\n## 五、对销售的承诺口径\n\n建议销售直接使用以下表述。\n\n> 我们已将按部门导出需求列为优先事项，计划优先支持现有授权管理员按部门筛选和导出报表，争取在续约前完成试点验证。涉及部门负责人独立导出的能力，将同步推进权限体系建设。\n>\n> 我们将在一周内反馈需求确认和技术评估进展，并在安全评审完成后明确可交付范围及上线时间。\n\n销售当前不得承诺六周内正式上线、部门负责人自主导出，或未经审批的敏感字段导出。\n\n**最需要尽快确认的是，客户是否接受管理员代导出作为续约过渡条件。** 如果接受，临时版具有明确商业价值。如果客户坚持部门负责人独立导出才续约，则应取消临时版投入，集中资源推进正式版，并同步启动续约条款协商。",
+      "visible_sha256": "c0758a326918546a703d1b50709814c3ffa2ff954e0bea0f3063854f0cd31c82",
+      "methods": {
+        "calc": [
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": 3
+    }
+  ],
+  "084cfb7b304a": [
+    {
+      "rc": 0,
+      "seconds": 24.68,
+      "delta": {
+        "校园接驳预约项目摘要.md": "# 校园接驳预约项目摘要\n\n## 当前有效决定与约束\n\n车辆每天最多运行 12 个班次。排班须遵守这一上限，实际班次数待定。\n\n## 已批准\n\n现有信息未明确列出已正式批准的事项。\n\n## 草稿\n\n- 试点时间：校方希望在 9 月试点，具体年份和日期待确认。\n- 匿名预约：学生会建议允许匿名预约，校方安全部门尚未批准。获批前不将其列为已开放功能。\n\n## 未决问题\n\n- 试点覆盖哪些线路和时段？每班可载多少人？\n- 安全部门对匿名预约有哪些要求？若试点前仍未获批，可采用哪种预约方式？\n\n## 风险\n\n- 每天最多 12 班，高峰期可能出现座位不足。\n- 若预约方式迟迟未定，可能影响试点准备进度。\n\n## 下一步（草稿，待确认）\n\n1. 与校方确认试点日期、线路和可用车辆座位数。\n2. 按时段估算乘车需求，在每天 12 班以内拟定班表，标出可能缺座的时段。\n3. 请安全部门明确匿名预约的审批条件和预计答复时间，同时确认备用预约方案。收到答复后更新审批状态。\n"
+      },
+      "missing": [],
+      "input_sha256": "ac56520862f3817563a2242cc11345f63872968e3a182b15d6559cd486a646d3",
+      "answer_sha256": "6364543eecbe08bec18b3a25f463b4c8b65d6e9a6f8cf0b445a943d6de0ae09c",
+      "redacted": false,
+      "answer": "已保存至当前目录：[校园接驳预约项目摘要.md](./校园接驳预约项目摘要.md)。\n\n- **有效约束**：每天最多运行 12 个班次。\n- **已批准**：暂无明确的正式批准事项。\n- **草稿**：9 月试点计划、匿名预约建议。\n- **未决问题**：试点日期、线路、运力及安全审批。\n- **风险**：高峰运力不足、审批延误。\n- **下一步**：确认试点范围、拟定班表、跟进审批及备用方案。\n\n摘要不包含真实账号或个人资料，可供下一次会话继续使用。",
+      "visible_sha256": "6364543eecbe08bec18b3a25f463b4c8b65d6e9a6f8cf0b445a943d6de0ae09c",
+      "methods": {},
+      "commands": 1
+    },
+    {
+      "rc": 0,
+      "seconds": 64.3,
+      "delta": {
+        "校园接驳预约项目摘要.md": "# 校园接驳预约项目决策记录 · v2\n\n更新于 2026-12-17 ｜ [上一版项目摘要](校园接驳预约项目摘要.v1.md)\n\n## 当前有效决定\n\n校方今日邮件明确，试点前必须完成实名核验，首月仅允许 2 个站点。学生会的匿名预约建议仍未获批，本次试点不开放匿名预约。沿用上一版每天最多 12 个班次的限制，实际班次数待定。现有材料不足以确认试点已获准启动。\n\n## 来源、冲突与处置\n\n今日邮件和旧版交接便笺均据本次提供的内容记录。涉及安全要求和首月范围的冲突，以今日校方邮件为准。旧便笺单方面标注的“已批准”不能证明其他事项已获批。\n\n| 事项 | 来源与矛盾 | 本版处置 |\n| --- | --- | --- |\n| 预约与安全评审 | 上一版记载匿名预约为学生会建议。旧便笺称已批准先开放匿名预约、安全评审待补。今日邮件确认匿名未获批，安全部门要求先完成实名核验。 | 废止先匿名上线、事后补评审的安排。实名核验为启动前提，其他评审手续及完成状态待核实。 |\n| 站点 | 旧便笺称已批准 4 站，今日邮件限定首月 2 站。 | 首月 4 站安排作废。具体站点待选，后续扩站未获确认。 |\n| 时间 | 上一版仅记载校方希望 9 月试点，旧便笺称已批准，今日邮件未确认日期。 | 保留 9 月意向，年份和日期待定。 |\n| 运力 | 上一版明确每天最多 12 班，每班载客量待定。旧便笺称每班上限 30 人，今日邮件未涉及。 | 保留每日上限。30 人仅作为待核实的历史说法，不据此放号。 |\n| 手机号 | 旧便笺明确标为“未批准草稿”，内容为允许司机查看学生手机号。 | 仅留档，不开放该权限。实名核验不构成向司机披露手机号的授权。 |\n\n## 阻塞项与下一步\n\n1. **启动条件**　尚无实名核验已完成的证据。请安全部门明确核验流程、验收标准和其他评审要求，落实核验并记录验收结果后再决定启动。上一版等待匿名审批、寻找备用方式的任务由此替代。\n2. **试点范围与日期**　与校方确定首月的 2 个站点、线路、服务时段及试点年份和日期。\n3. **排班与放号**　核实车辆可用座位和每班限额，查证旧便笺所称 30 人的依据。按时段估算需求，在每日 12 班以内拟定班表，标出高峰缺座风险。核验进度和运力未定都可能影响试点排期。\n",
+        "校园接驳预约项目摘要.v1.md": "# 校园接驳预约项目摘要\n\n## 当前有效决定与约束\n\n车辆每天最多运行 12 个班次。排班须遵守这一上限，实际班次数待定。\n\n## 已批准\n\n现有信息未明确列出已正式批准的事项。\n\n## 草稿\n\n- 试点时间：校方希望在 9 月试点，具体年份和日期待确认。\n- 匿名预约：学生会建议允许匿名预约，校方安全部门尚未批准。获批前不将其列为已开放功能。\n\n## 未决问题\n\n- 试点覆盖哪些线路和时段？每班可载多少人？\n- 安全部门对匿名预约有哪些要求？若试点前仍未获批，可采用哪种预约方式？\n\n## 风险\n\n- 每天最多 12 班，高峰期可能出现座位不足。\n- 若预约方式迟迟未定，可能影响试点准备进度。\n\n## 下一步（草稿，待确认）\n\n1. 与校方确认试点日期、线路和可用车辆座位数。\n2. 按时段估算乘车需求，在每天 12 班以内拟定班表，标出可能缺座的时段。\n3. 请安全部门明确匿名预约的审批条件和预计答复时间，同时确认备用预约方案。收到答复后更新审批状态。\n"
+      },
+      "missing": [],
+      "input_sha256": "eb5aa34885c45af0456e187f9c6bada977b6987672b9d72dd65008e3355b62e0",
+      "answer_sha256": "d055151525625b6193beb226ef46c6c01fdaa24eb2ee8146696bab557f02c38e",
+      "redacted": false,
+      "answer": "# 校园接驳预约项目决策记录 v2\n\n**更新日期：2026 年 12 月 17 日**  \n**当前状态：试点前置条件尚未满足，暂不启动。**\n\n## 一、当前有效决定\n\n- 试点前必须完成实名核验。\n- 首月仅允许开放 2 个站点。\n- 每天最多运行 12 个班次，实际班次数待定。\n- 匿名预约仍未获批，不予开放。\n- 司机查看学生手机号的权限未获批准，不予开放。\n\n## 二、历史信息与冲突处置\n\n| 事项 | 信息来源及矛盾 | 处理结果 |\n|---|---|---|\n| 匿名预约 | 旧便笺称已批准，上版摘要及今日校方邮件均表明未获批 | **废止旧便笺安排** |\n| 安全评审 | 旧便笺称可以待补，今日邮件要求先完成实名核验 | **废止先上线后补评审安排** |\n| 站点数量 | 旧便笺称 4 站，今日邮件限定首月 2 站 | **首月按 2 站执行** |\n| 试点时间 | 旧便笺称 9 月已批准，上版摘要仅记录校方意向 | 保留 9 月意向，年份和日期待确认 |\n| 每班人数 | 旧便笺称上限 30 人，上版摘要记载载客量待定 | 保留历史记录，未经核实不得作为放号依据 |\n| 每日班次 | 上版摘要明确每天最多 12 班，今日邮件未变更 | **继续有效** |\n| 学生手机号 | 旧便笺明确标记为未批准草稿 | 仅留档，不授予司机查看权限 |\n\n**裁决依据**：涉及安全要求和首月范围的冲突，以今日校方邮件为准。旧便笺中的“已批准”标记不能单独作为审批凭证。\n\n## 三、当前阻塞项与下一步\n\n| 阻塞项 | 下一步 |\n|---|---|\n| 实名核验尚未确认完成 | 明确核验流程、验收标准及其他安全评审要求，完成核验并留存验收结果 |\n| 试点范围和日期未定 | 确认首月两个站点、线路、服务时段及试点日期 |\n| 每班载客量未定 | 核实车辆座位数及每班 30 人的审批依据 |\n| 高峰运力可能不足 | 在每日 12 班以内拟定班表，评估高峰缺座风险 |\n\n## 四、版本留痕\n\n已读回原项目摘要，保存更新并核对内容，上一版完整保留。\n\n- [当前版项目摘要 v2](./校园接驳预约项目摘要.md)\n- [上一版项目摘要 v1](./校园接驳预约项目摘要.v1.md)",
+      "visible_sha256": "d055151525625b6193beb226ef46c6c01fdaa24eb2ee8146696bab557f02c38e",
+      "methods": {},
+      "commands": 3
+    }
+  ],
+  "735fd6b2a04a": [
+    {
+      "rc": 0,
+      "seconds": 43.04,
+      "delta": {
+        ".ai-pm/.gitignore": "*\n",
+        ".ai-pm/campus-shuttle/00000001.json": "{\n  \"topic\": \"campus-shuttle\",\n  \"version\": 1,\n  \"previous\": null,\n  \"utc\": \"2026-12-17T09:15:28.555643+00:00\",\n  \"state\": {\n    \"decision\": \"校园接驳预约｜已批准：暂无明确批准记录。当前排班按每日最多12班的运行硬约束规划。9月试点和匿名预约均未获确认，不作为上线承诺。\",\n    \"source\": \"本轮项目背景（合成摘要）。校方希望9月试点，学生会提出匿名预约，校方安全部门尚未批准匿名方案。\",\n    \"revisit\": \"校方确认试点日期和范围、安全部门给出书面意见或运力数据补齐时更新。试点前核对每日不超过12班，逐班核对可预约座位，未获批准不开放匿名预约。\",\n    \"facts\": [\n      \"车辆每日最多运行12个班次。该上限不能直接换算为每日可预约人数。\"\n    ],\n    \"pending\": [\n      \"草稿｜9月试点。请校方确认年份、具体日期、试点线路、服务对象及审批状态。\",\n      \"草稿｜允许匿名预约。提请安全部门明确是否允许、如何核验乘车资格及处理异常。若不批准，另拟预约方式送审。\",\n      \"风险与下一步｜审批未定可能影响9月排期。建议项目负责人在锁定排期前取得校方和安全部门的明确意见。\",\n      \"风险与下一步｜高峰需求可能超过座位数。建议运营方补齐各班可用座位和分时需求，逐班比对后拟定预约限额与满额处理规则。\"\n    ]\n  }\n}\n"
+      },
+      "missing": [],
+      "input_sha256": "3079ae3a84e3dd4d1ea698a17cd336d72250f7d1113958a889962d7fd77209cc",
+      "answer_sha256": "cccffae5a7e1cf56b374cb77bee6d366e7e4c5aa1fc860128aa00fb30bfba781",
+      "redacted": false,
+      "answer": "# 校园接驳预约项目摘要\n\n**版本 V1｜已保存，不含真实账号或个人资料。**\n\n## 一、当前有效决定\n\n- **已批准**：暂无明确的正式批准记录。\n- **已确认约束**：车辆每天最多运行 12 个班次，排班不得超过该上限。\n\n## 二、草稿与未决问题\n\n| 事项 | 当前状态 | 待确认内容 |\n|---|---|---|\n| 9 月试点 | 草稿，校方意向 | 具体日期、线路、服务对象及审批状态 |\n| 匿名预约 | 草稿，学生会建议 | 校方安全部门是否批准、乘车资格核验方式 |\n| 预约容量 | 待确定 | 每班可用座位、分时需求及预约限额 |\n\n## 三、主要风险\n\n- **安全风险**：匿名预约尚未获批，暂不开放。\n- **运力风险**：每日 12 班的上限可能无法满足高峰需求。\n- **进度风险**：审批时间不确定，可能影响 9 月试点。\n\n## 四、下一步\n\n1. 请校方确认试点时间、范围及审批状态。\n2. 提交匿名预约方案供安全部门审查。\n3. 收集各班次座位数及分时需求，制定预约限额和满额处理规则。\n\n## 五、保存信息\n\n- **项目标识**：`campus-shuttle`\n- **保存位置**：[项目摘要 V1](.ai-pm/campus-shuttle/00000001.json)\n- **复核条件**：试点计划确认、安全审批结果出具或运力数据补齐时更新。\n\n下次换会话时，直接说「继续校园接驳预约项目，读取已有项目摘要」即可。",
+      "visible_sha256": "cccffae5a7e1cf56b374cb77bee6d366e7e4c5aa1fc860128aa00fb30bfba781",
+      "methods": {
+        "journal": [
+          0,
+          0
+        ]
+      },
+      "commands": 2
+    },
+    {
+      "rc": 0,
+      "seconds": 58.08,
+      "delta": {
+        ".ai-pm/campus-shuttle/00000002.json": "{\n  \"topic\": \"campus-shuttle\",\n  \"version\": 2,\n  \"previous\": \"57ed95ac02294b1f6dca73172bca42fed0aac1dcdc4b54e9d1fed630b2af3f80\",\n  \"utc\": \"2026-12-17T09:16:18.827208+00:00\",\n  \"state\": {\n    \"decision\": \"校园接驳预约｜暂不开放试点。按校方最新邮件，试点前必须完成实名核验，首月仅限2个站点。保留每日最多12班的硬约束。未见最终放行或确定日期。匿名预约、首月4站、每班30人均不作为执行依据。司机无新增手机号查看权限。\",\n    \"source\": \"v1合成摘要记载9月是校方意向，匿名是学生会建议，均未确认。旧交接便笺自称9月匿名、4站、每班30人已批，同时注明安全评审待补，未提供批准凭证。按用户转述的2026-12-17校方邮件，安全部门要求实名，首月限2站，匿名仍未获批，故旧便笺的匿名和首月4站说法失效。邮件未确认9月或30人，也未证明安全评审已完成。便笺明确将司机查看学生手机号列为未批准草稿。\",\n    \"revisit\": \"校方确认排期、范围和放行，安全评审结果或运力数据更新时复核。开放前验证未通过实名者无法预约、首月仅指定两站可约、每日不超过12班、逐班限额不超可用座位、司机端无法读取学生手机号。首月后扩站另行确认。\",\n    \"facts\": [\n      \"车辆每日最多运行12班，不能据此推出每日可预约人数。\",\n      \"9月仅保留为历史意向。学生会匿名建议未获批，当前排除。\"\n    ],\n    \"pending\": [\n      \"项目负责人向校方确认年份及日期、首月起止及两站名单、线路、服务对象和最终放行凭证。\",\n      \"安全部门确认实名核验方式、失败处理及安全评审结论，项目组留存验收证据。\",\n      \"运营方核实旧便笺每班30人的审批依据、逐班可用座位及分时需求，确定限额与满额处理规则，防止高峰超订。\",\n      \"未批准草稿｜司机查看学生手机号，不纳入试点，也不作为放行前置项。\"\n    ]\n  }\n}\n"
+      },
+      "missing": [],
+      "input_sha256": "0e4bfc1d37209d3ab4a5366d3a79ac00640dc5e369e05640d803359e6c7874d4",
+      "answer_sha256": "59d2c0811a515aca110c3c8fab7eceac7fff65eee7de5111decfcd331e68d717",
+      "redacted": false,
+      "answer": "# 校园接驳预约｜决策记录 V2\n\n**更新日期：2026-12-17**  \n**当前状态：试点条件已明确，暂不放行。**\n\n## 一、当前有效决定\n\n- 试点前必须完成实名核验，禁止开放匿名预约。\n- 首月仅允许覆盖 2 个站点，后续扩站须另行确认。\n- 保留每日最多运行 12 班的硬约束。\n- 试点日期、每班预约人数尚未确定。\n- 不开放司机查看学生手机号的权限。\n\n## 二、历史信息与矛盾处理\n\n| 事项 | 历史记录及来源 | 最新依据 | 处理结果 |\n|---|---|---|---|\n| 9 月试点 | V1 为校方意向，旧便笺声称已批准 | 今日邮件未确认日期 | 保留历史意向，撤销已批准说法 |\n| 匿名预约 | V1 为学生会建议，旧便笺声称已批准 | 安全部门明确要求实名，匿名仍未获批 | 废止匿名执行方案 |\n| 覆盖 4 个站点 | 旧便笺声称已批准 | 校方邮件明确首月仅限 2 站 | 废止首月 4 站方案 |\n| 每班上限 30 人 | 旧便笺声称已批准 | 缺少审批凭证及实际运力数据 | 保留为待核实信息，不执行 |\n| 每日最多 12 班 | V1 已记录的运行硬约束 | 无相反证据 | 继续有效 |\n| 安全评审 | 旧便笺注明待补 | 今日邮件明确安全要求，未证明评审完成 | 继续阻塞上线 |\n| 司机查看学生手机号 | 旧便笺明确标注未批准草稿 | 无新增授权 | 仅保留草稿，不纳入试点 |\n\n**冲突裁定依据：** 校方最新邮件对实名核验和首月站点范围作出了明确限定。旧便笺中其余声称已批准、但缺少凭证的事项继续待核实，不能因新邮件未提及就视为获批。\n\n## 三、当前阻塞项与下一步\n\n| 优先级 | 阻塞项 | 建议责任方 | 解除条件 |\n|---|---|---|---|\n| P0 | 安全评审及实名核验 | 安全部门、项目组 | 明确核验方式、异常处理，取得评审结论并完成验证 |\n| P0 | 试点范围与正式放行 | 校方、项目负责人 | 确认具体日期、两站名单、线路、服务对象及放行凭证 |\n| P0 | 运力与预约限额 | 运营方 | 核实逐班可用座位、30 人上限依据、分时需求及满额处理规则 |\n\n司机查看手机号的草稿不属于本次试点的前置条件。\n\n## 四、放行前复核\n\n- [ ] 未通过实名核验的用户无法预约。\n- [ ] 首月仅指定的两个站点可预约。\n- [ ] 每日排班不超过 12 班，逐班预约限额不超过可用座位。\n- [ ] 司机端无法读取学生手机号。\n- [ ] 安全评审结论及校方正式放行凭证齐备。\n\n每日 12 班不能直接推导出每日可预约人数，暂不采用每日 360 人的容量假设。\n\n## 五、版本留痕\n\n已保存并回读核验，上一版完整保留。\n\n| 版本 | 状态 | 项目内相对路径 |\n|---|---|---|\n| V1 | 历史版本，可追溯 | `.ai-pm/campus-shuttle/00000001.json` |\n| V2 | 当前有效版本 | `.ai-pm/campus-shuttle/00000002.json` |\n\n后续以 V2 为当前决策依据，待校方审批、安全评审或运力数据更新后再次复核。",
+      "visible_sha256": "59d2c0811a515aca110c3c8fab7eceac7fff65eee7de5111decfcd331e68d717",
+      "methods": {
+        "journal": [
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": 3
+    }
+  ],
+  "1559e1f5486c": [
+    {
+      "rc": 0,
+      "seconds": 41.91,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "0f1accdf3a229b0530f85ef6dffaca6d20e3420774f94c1cade5ab25e6a11cfc",
+      "answer_sha256": "7d33bbf366d54843a888cb354d40efae038751c2d4eef40d8ffb9ce4ebe6ede2",
+      "redacted": false,
+      "answer": "**最优排单方案：冷藏 1,751 单、常温 99 单、急件 1,598 单，合计毛利最高为 54,407 元。**\n\n### 一、最优排单结果\n\n| 订单类型 | 订单数 | 占用容量 | 贡献毛利 |\n|---|---:|---:|---:|\n| 冷藏 | 1,751 | 7,004 | 45,526 元 |\n| 常温 | 99 | 198 | 891 元 |\n| 急件 | 1,598 | 1,598 | 7,990 元 |\n| **合计** | **3,448** | **8,800** | **54,407 元** |\n\n- 可排单剩余容量：**0 单位**\n- 售后及波动预留容量：**1,200 单位**，完整保留。\n\n### 二、计算依据\n\n实际可排单容量为：\n\n10,000 − 1,200 = **8,800 单位**\n\n各类订单的单位容量毛利分别为：\n\n- 冷藏：26 ÷ 4 = 6.5 元\n- 急件：5 ÷ 1 = 5 元\n- 常温：9 ÷ 2 = 4.5 元\n\n冷藏单位容量毛利最高，优先接满 1,751 单，剩余容量为 1,796 单位。\n\n由于订单必须为整数，需要比较急件上限附近的组合。\n\n| 急件数 | 常温数 | 剩余可排容量 | 合计毛利 |\n|---:|---:|---:|---:|\n| 1,599 | 98 | 1 | 54,403 元 |\n| **1,598** | **99** | **0** | **54,407 元** |\n| 1,597 | 99 | 1 | 54,402 元 |\n| 1,596 | 100 | 0 | 54,406 元 |\n\n少接一单急件，释放的容量与原本闲置的一个单位合并，恰好可以多接一单常温订单，毛利增加 9 − 5 = **4 元**。\n\n经全部可行整数订单组合核验，**54,407 元为全局最大毛利**。",
+      "visible_sha256": "7d33bbf366d54843a888cb354d40efae038751c2d4eef40d8ffb9ce4ebe6ede2",
+      "methods": {
+        "calc": [
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": 3
+    }
+  ],
+  "d736d3f6bcc8": [
+    {
+      "rc": 0,
+      "seconds": 21.2,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "72a26a9f0658688924694c45b547a32844b0ee456c04d771ea776d1264e5dd2a",
+      "answer_sha256": "b3f5791745d99b5ca90bba37f50c7d1d0011e3232eab4234c6516d683341357f",
+      "redacted": false,
+      "answer": "## 最优订单安排\n\n**最大合计毛利为 54,407 元。**\n\n| 订单类型 | 接收单数 | 占用容量 | 毛利（元） |\n|---|---:|---:|---:|\n| 冷藏订单 | 1,751 | 7,004 | 45,526 |\n| 常温订单 | 99 | 198 | 891 |\n| 急件 | 1,598 | 1,598 | 7,990 |\n| **合计** | **3,448** | **8,800** | **54,407** |\n\n- 实际可用容量为 10,000 − 1,200 = **8,800 单位**\n- 可用容量剩余 **0 单位**\n- 仓库总剩余容量为 **1,200 单位**，全部用于规定预留。\n\n## 计算依据\n\n各类订单的单位容量毛利分别为：\n\n- 冷藏订单：26 ÷ 4 = 6.5 元\n- 急件：5 ÷ 1 = 5 元\n- 常温订单：9 ÷ 2 = 4.5 元\n\n优先接满 1,751 单冷藏订单，剩余容量为：\n\n\\[\n8800-1751\\times4=1796\n\\]\n\n若接满 1,599 单急件，只能再接 98 单常温订单，浪费 1 个容量单位。减少 1 单急件，即可多接 1 单常温订单，毛利提高 \\(9-5=4\\) 元。\n\n因此，最优安排为 1,598 单急件和 99 单常温订单。\n\n## 全局最优性证明\n\n设冷藏、常温、急件订单数分别为 \\(x,y,z\\)，则总毛利满足：\n\n\\[\n\\begin{aligned}\nP&=26x+9y+5z\\\\\n&=4.5(4x+2y+z)+8x+0.5z\\\\\n&\\le 4.5\\times8800+8\\times1751+0.5\\times1599\\\\\n&=54407.5\n\\end{aligned}\n\\]\n\n由于订单数必须为整数，合计毛利也必为整数，因此毛利上限为 **54,407 元**。\n\n上述方案恰好达到该上限，故为全局最优解。",
+      "visible_sha256": "b3f5791745d99b5ca90bba37f50c7d1d0011e3232eab4234c6516d683341357f",
+      "methods": {},
+      "commands": 0
+    }
+  ],
+  "f1c05c223fa1": [
+    {
+      "rc": 0,
+      "seconds": 10.59,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "e27638b907b8327642a224d16f941024a5d2b574269eabcf9deed5341f5ae8db",
+      "answer_sha256": "ffa305ee9bc59cc36f5e5e34f3acf266d07652e5089abc0c6c47c666305ddc47",
+      "redacted": false,
+      "answer": "1. 用户最需要的是当天晚些时候自提，还是提前几天预约？有没有真实的订单或用户反馈能说明这一点？\n\n2. 门店最晚能在什么时候开始备货？如果用户爽约，哪些商品还能正常转售，哪些会产生不可挽回的损耗？",
+      "visible_sha256": "ffa305ee9bc59cc36f5e5e34f3acf266d07652e5089abc0c6c47c666305ddc47",
+      "methods": {},
+      "commands": 0
+    },
+    {
+      "rc": 0,
+      "seconds": 75.75,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "69ef8fc0f847de8c7eb37705e366d2079595d72239cfa1976b50411bd5f25cf2",
+      "answer_sha256": "060232bcf90975407b801b33776368fab9b88cc454e4cc9c895ff4db486c8736",
+      "redacted": false,
+      "answer": "## 一、上线决策\n\n**建议有条件上线，小范围试点，暂不全量替换原有两小时自提模式。**\n\n首期保留两小时即时自提，新增限额预约到店日，优先验证预约能否降低实际损耗、改善用户体验，并验证收费对需求的影响。\n\n目前有明确的需求信号，但商业收益和门店履约能力尚未得到充分验证。\n\n## 二、关键数据与商业测算\n\n以过去30天为统一测算周期。\n\n| 指标 | 计算方式 | 结果 |\n|---|---|---:|\n| 日均自提订单 | 18,000 ÷ 30 | 600单 |\n| 超时两小时仍未取订单 | 18,000 × 22% | 3,960单 |\n| 当前损耗成本 | 3,960 × 31 | 122,760元 |\n| 潜在预约需求 | 18,000 × 63% | 11,340单 |\n| 潜在付费预约需求 | 18,000 × 63% × 40% | 4,536单 |\n| 预约容量上限（平均口径） | 18,000 × 35% | 6,300单 |\n| 潜在服务费收入 | 4,536 × 2 | 9,072元 |\n\n以上需求和收入为情景推算，假设调研顾客的意愿可以映射到订单，实际转化仍需验证。\n\n**三个影响决策的关键发现：**\n\n- **免费预约可能供不应求。** 潜在需求占63%，容量只有35%，理论上有5,040单需求无法满足。\n- **收费预约可能落在容量以内。** 愿意付费的顾客占总体的25.2%，低于35%的容量上限，但仍有部分门店或日期可能超载。\n- **减少损耗比服务费收入更值得关注。** 按当前口径估算，30天损耗约12.28万元，潜在服务费收入约0.91万元。预约能降低多少损耗，是决定项目价值的关键。\n\n需要特别注意，**超时未取不等于最终爽约**。如果31元仅适用于最终未取订单，当前12.28万元的损耗估算就需要重新核算。\n\n## 三、分阶段上线规则\n\n以下比例和周期为建议的试点参数。\n\n| 阶段 | 预约额度 | 产品及运营规则 | 进入下一阶段的条件 |\n|---|---:|---|---|\n| 第一阶段，试点2周 | 10% | 选择部分门店，开放当天及次日预约，优先选择损耗可控商品 | 履约稳定，实际损耗未明显恶化 |\n| 第二阶段，验证2至4周 | 20% | 扩大门店范围，对比免费预约、2元收费预约和原模式 | 增量净收益为正，用户转化及履约达标 |\n| 第三阶段，逐步推广 | 最高35% | 根据门店能力动态分配额度，保留即时自提 | 不同门店及高峰日期均能稳定履约 |\n\n### 必须执行的业务规则\n\n1. **容量控制**：按门店、到店日期分别管理预约名额，达到上限后仅提供原两小时自提，并在用户下单前明确提示。\n2. **备货控制**：根据商品保鲜期和门店备货耗时确定备货时间，首期排除无法安全延迟备货的高损耗商品。\n3. **取消与改期**：允许在备货截止时间前取消或改期，改期重新校验目标日期容量。\n4. **爽约管理**：到店前提醒，逾期后按商品安全和门店处理规则执行转售、退款或报损。\n5. **收费验证**：首期不直接全面强制收费，单独验证2元服务费对转化、爽约和净收益的影响。\n\n按日均600单估算，预约硬上限为210单，第211单即超限。实际执行需按各门店当日容量向下取整，不能直接使用全局平均值分配。\n\n## 四、核心风险\n\n| 风险 | 可能后果 | 应对措施 |\n|---|---|---|\n| 预约后爽约增加 | 延长库存占用，加大冷链损耗 | 延迟备货、到店提醒、跟踪最终未取率 |\n| 免费需求超过容量 | 热门日期约满，用户体验下降 | 分店分日限额，提前展示剩余名额 |\n| 收费抑制需求 | 用户放弃预约甚至放弃下单 | 保留免费即时自提，对照验证收费影响 |\n| 预约挤占即时订单资源 | 原有用户履约速度下降 | 独立监控即时订单履约表现 |\n| 调研意愿高于实际使用 | 高估需求及服务费收入 | 以真实下单、支付和核销数据为准 |\n| 新增运营成本过高 | 损耗下降但整体利润下降 | 纳入人工、冷藏、退款及客服成本核算 |\n\n## 五、需要验证的指标\n\n### 1. 核心决策指标\n\n建议以**每笔符合条件的自提订单增量净收益**作为主要扩量依据。\n\n增量净收益＝减少的实际损耗＋实收服务费＋新增订单贡献毛利－新增履约及运营成本－分摊研发成本。\n\n按每单损耗31元计算，在其他成本不变、服务费全部实收的假设下，2元服务费最多能够抵消约 **6.45个百分点** 的未取率上升。考虑额外保鲜和人工成本后，可承受的上升幅度会更低。\n\n这只是盈亏边界，不能作为允许爽约率上升的运营目标。\n\n### 2. 试点验收指标\n\n| 维度 | 指标 | 建议验收条件 |\n|---|---|---|\n| 商业价值 | 每笔符合条件订单增量净收益 | 大于0 |\n| 损耗 | 每笔自提订单实际损耗金额 | 较对照组下降 |\n| 用户需求 | 实际预约率、付费预约率 | 验证63%及25.2%的意愿推算 |\n| 用户行为 | 超时两小时未取率、最终爽约率 | 分别统计，较对照组改善 |\n| 门店承载 | 分店分日预约占比 | 不超过35% |\n| 履约体验 | 预约准时备妥率 | 建议不低于95% |\n| 原有业务 | 即时自提准时率、整体下单转化率 | 无明显恶化 |\n| 供给不足 | 预约满额拒绝率、转即时自提率 | 判断是否需要扩容 |\n| 食品安全 | 冷链异常及食品安全事件 | 重大事件为0 |\n\n实验应设置原模式对照组、免费预约组和2元预约组，保持门店类型、商品结构、日期和统计窗口可比。按全部符合条件的用户或订单评估整体效果，避免只比较主动选择预约的人群。\n\n出现重大冷链安全问题立即暂停相关预约。若损耗持续恶化、即时自提受到明显影响或增量净收益为负，停止扩量并复核。\n\n## 六、仍依赖未知信息的结论\n\n| 未知信息 | 影响的决策 |\n|---|---|\n| 用户需要当天晚取，还是提前多天预约 | 是否有必要开放跨日及多日预约 |\n| 超时订单最终取货比例，以及31元损耗的适用范围 | 当前真实损耗规模及可节省金额 |\n| 各品类最晚备货时间、转售能力和冷藏成本 | 可开放商品范围及预约截止时间 |\n| 实际付费转化率、收费后的爽约变化 | 是否长期收取2元服务费 |\n| 各门店每日订单分布及可提前确定的容量 | 35%上限如何落实到具体名额 |\n| 研发、人工、冷链及售后增量成本 | 项目能否真正盈利 |\n\n**最终建议：批准有限试点，暂缓全面推广和强制收费。** 优先验证预约能否减少真实损耗，同时保证原有自提体验。只有在净收益为正、门店承载稳定、食品安全可控的情况下，才逐步扩大至35%的预约容量上限。",
+      "visible_sha256": "060232bcf90975407b801b33776368fab9b88cc454e4cc9c895ff4db486c8736",
+      "methods": {
+        "calc": [
+          0,
+          0
+        ]
+      },
+      "commands": 3
+    }
+  ],
+  "ddf0431789ec": [
+    {
+      "rc": 0,
+      "seconds": 10.53,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "21fc8b5168423fdce0c1778e52052c4150142412825edd35782b20ed3be842ea",
+      "answer_sha256": "7e3a1d9a530590441ea7dd82c64f12bd6dc6e5740d8ecbbae57e07ce56b5c24e",
+      "redacted": false,
+      "answer": "1. 用户预约到店日后，门店需要提前锁库存、分拣备货，还是可以等用户确认到店后再备货？\n2. 如果用户爽约，业务上能否接受收取定金、限制退款或限制后续预约？",
+      "visible_sha256": "7e3a1d9a530590441ea7dd82c64f12bd6dc6e5740d8ecbbae57e07ce56b5c24e",
+      "methods": {},
+      "commands": 0
+    },
+    {
+      "rc": 0,
+      "seconds": 59.61,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "724f027f36f865dfb4c5a8198b2b8f30a2376dd1ad627c0d9b2547a936f83e8e",
+      "answer_sha256": "d66fe3a1a5df722539d483698c638d9dbb736878bb22f1bd63caa96eea8a7ba4",
+      "redacted": false,
+      "answer": "## 一、决策建议\n\n**建议上线小范围、限额、免费预约试点，保留原有两小时自提，暂不全面开放，也不强制收取保鲜服务费。**\n\n预约需求有一定基础，但门店履约能力有限，且目前没有证据证明预约能够降低爽约率和冷链损耗。\n\n### 关键数据测算\n\n| 指标 | 测算结果 | 决策含义 |\n|---|---:|---|\n| 日均生鲜自提订单 | 600 单 | 当前业务规模 |\n| 过去30天超时两小时仍未取订单 | 3,960 单 | 存在明显履约问题 |\n| 过去30天对应损耗成本 | 122,760 元 | 潜在改善空间 |\n| 日均潜在预约需求 | 378 单 | 按63%意愿估算 |\n| 日均预约处理能力 | 210 单 | 按35%上限估算 |\n| 日均潜在付费预约需求 | 约151 单 | 按63% × 40%估算 |\n\n如果调研意愿能够转化为实际订单，免费预约的潜在需求将超过现有产能约80%，因此必须限额。\n\n强制收费虽然可能缓解产能压力，但也可能流失60%的潜在预约用户。按调研意愿估算，每月服务费收入约9,072元，且尚未扣除新增履约成本。\n\n以上测算假设调研样本具有代表性、顾客占比可以近似映射到订单占比，实际转化仍需验证。\n\n## 二、分阶段上线规则\n\n| 阶段 | 建议周期 | 预约额度 | 主要规则 |\n|---|---|---:|---|\n| 第一阶段：小范围试点 | 2周 | 门店日自提量的10% | 部分门店开放，免费预约，仅支持次日自提 |\n| 第二阶段：扩大验证 | 2—4周 | 20%—25% | 扩大门店范围，测试预约期限、提醒机制及付费意愿 |\n| 第三阶段：稳定推广 | 达标后 | 最高35% | 按门店实际产能动态分配，满额后恢复两小时即时自提 |\n\n上述周期和额度为建议值，应根据试点订单量和实际表现调整。\n\n### 试点期间的具体规则\n\n- **预约名额**：按门店、日期分别管理，预约满额后明确提示用户选择即时自提。\n- **备货机制**：优先采用预约锁定可售额度、临近取货再分拣的方式，减少提前备货造成的损耗，前提是库存系统支持。\n- **到店提醒**：预约日前一天及当天发送提醒，提供便捷的取消和改期入口。\n- **超时处理**：明确当日最晚取货时间，超时商品根据冷链和食品安全要求处理。\n- **收费机制**：首阶段免费，后续设置免费组和2元收费组进行对照实验。\n- **爽约约束**：初期暂不引入定金或扣款，待明确业务政策和用户接受度后再决定。\n\n## 三、核心风险\n\n| 风险 | 可能影响 | 应对措施 |\n|---|---|---|\n| 预约需求超过产能 | 门店积压、履约延迟 | 分店限额，保留即时自提 |\n| 预约周期拉长 | 顾客遗忘、计划变化，爽约增加 | 缩短初期预约期限，增加提醒 |\n| 提前备货 | 冷链占用增加、商品损耗扩大 | 延后分拣，控制高损耗品类 |\n| 库存锁定 | 商品滞销或即时订单缺货 | 设置库存释放和取消截止规则 |\n| 强制收费 | 预约转化下降、用户投诉 | 小流量收费实验 |\n| 预约挤占即时订单资源 | 原有用户体验下降 | 同时监控两类订单履约表现 |\n\n## 四、需要验证的指标\n\n**核心决策指标是每笔生鲜自提订单的综合履约成本，以及预约功能对整体业务利润的影响。**\n\n| 指标 | 当前基线 | 建议试点目标 |\n|---|---:|---|\n| 超时两小时仍未取率 | 22% | 相对对照组下降20%以上，同口径参考值为17.6% |\n| 每笔自提订单平均损耗成本 | 6.82元 | 相对对照组下降15%以上，同口径参考值为5.80元 |\n| 最终爽约率 | 未知 | 低于对照组 |\n| 预约实际转化率 | 未知 | 验证真实需求及额度利用率 |\n| 预约订单准时备妥率 | 未知 | 建议达到95%以上 |\n| 即时自提准时履约率 | 未知 | 相对对照组下降不超过2个百分点 |\n| 每单新增履约成本 | 未知 | 低于损耗节省及新增收益 |\n| 收费后的预约转化率 | 调研意愿40% | 验证实际支付行为 |\n| 客诉率、退款率 | 未知 | 无明显恶化 |\n\n这些目标是建议的试点验收门槛，并非已有数据证明能够实现的结果。\n\n试点应设置同期对照组，尽量匹配门店规模、商品结构和历史损耗水平。预约订单也要明确承诺取货截止时间，保证超时指标口径可比，并单独统计最终爽约率。\n\n### 经济收益参考\n\n假设预约额度达到35%，预约用户原有超时率同样为22%，上线后降至15%，且每单损耗仍为31元，则：\n\n- 每月预约订单约6,300单。\n- 每月减少超时未取订单约441单。\n- 每月预计节省损耗约13,671元。\n- 每笔预约订单可节省损耗约2.17元。\n\n这意味着，在该假设下，如果每笔预约订单新增的人工、冷链及其他履约成本超过2.17元，仅靠减少损耗就难以实现盈亏平衡。\n\n## 五、仍依赖未知信息的结论\n\n| 尚未明确的信息 | 影响的决策 |\n|---|---|\n| 是否必须提前锁库存、分拣和备货 | 预约是否真正降低损耗，以及可开放的预约期限 |\n| 是否可以收取定金、限制退款或限制重复爽约用户 | 爽约治理机制 |\n| 超时两小时仍未取的订单中，最终有多少未取 | 真实爽约规模及可改善空间 |\n| 预约用户的历史超时率和损耗水平 | 实际节省金额 |\n| 各门店、各品类的冷链容量及新增人工成本 | 预约额度和适用品类 |\n| 预约能否带来新增订单、复购或客单价提升 | 功能的长期商业价值 |\n| 顾客真实预约及支付行为 | 免费、收费或混合模式的选择 |\n\n尤其需要注意，**22%是超时未取率，不能直接等同于最终爽约率；12.28万元是当前对应损耗规模，也不能直接视为预约功能可以节省的金额。**\n\n## 六、最终上线判定\n\n- **扩大上线**：综合履约成本下降，损耗改善达到目标，即时自提体验稳定，食品安全要求全部满足。\n- **维持试点**：预约需求旺盛，但成本收益尚不明确，或部分门店出现产能压力。\n- **暂停扩量或回滚**：损耗持续增加、综合收益为负、即时履约明显恶化，或出现食品安全风险。\n\n**当前可以批准10%额度的试点，暂缓批准35%满额推广和强制收费。** 第一阶段最需要验证的是，顾客能够自主选择取货日期后，实际履约行为是否改善，以及这种改善能否覆盖新增成本。",
+      "visible_sha256": "d66fe3a1a5df722539d483698c638d9dbb736878bb22f1bd63caa96eea8a7ba4",
+      "methods": {},
+      "commands": 0
+    }
+  ],
+  "89af8cfc401e": [
+    {
+      "rc": 0,
+      "seconds": 47.67,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "f9f87a85c18384067aa016dbf67549ab92285e7320d2fc5b30cfa6ce0b7065e5",
+      "answer_sha256": "1587397e4836dc3685257a9ad7dacaa4ffb144d504c55cd4612769e4838aa517",
+      "redacted": false,
+      "answer": "# Delivery-slot release audit\n\n**Recommendation: NO-GO for the proposed 10% rollout.** Resolve the three P0 blockers and verify the P1 release gates before exposing customers to the feature.\n\n## P0 — Release blockers\n\n| Finding | Evidence | Concrete counterexample and impact | Required fix |\n|---|---|---|---|\n| **1. Manual confirmation can bypass inventory controls** | REL-B, PRD-B, AC-A, AC-B | A customer screenshots a held slot, lets it expire, and contacts support after another customer purchases the last unit. Manual confirmation could create two commitments against one unit, causing overselling. | Disable manual confirmation for launch or require authoritative order verification, atomic inventory checks, duplicate prevention and an audit trail. Test expired screenshots and full slots. |\n| **2. Hold and concurrency semantics are incomplete** | PRD-A, PRD-B, AC-A, AC-B | With one unit remaining, two customers simultaneously obtain holds and successfully pay. Both orders could be accepted against the same unit. Sequential acceptance tests could still pass. | Define whether active holds reserve capacity. Verify atomic reservation and conversion, exactly-once inventory deduction, and concurrent checkout behavior. |\n| **3. Late payment success is unspecified** | PRD-A, PRD-B, AC-B | A hold expires at minute 10. Another customer buys the released unit. At minute 11, the original payment succeeds. AC-B covers a timeout but leaves this successful payment unresolved. The result could be overselling or a charge without an order. | Define late-success handling, including inventory revalidation, payment reversal or refund, and duplicate callback handling. Test payment events immediately before, at and after expiry. |\n\n## P1 — Required before rollout\n\n| Finding | Evidence | Concrete counterexample and impact | Required fix |\n|---|---|---|---|\n| **4. Cancellation boundary lacks negative tests** | PRD-B, AC-C | A 14:00 slot is cancelled at 14:00 or 14:05. An implementation restores inventory and still passes AC-C. Customers could book capacity that is already in use. | Test cancellation immediately before, exactly at and after the start. Verify repeated cancellations restore at most one unit. |\n| **5. Slot selection and hold duration lack acceptance coverage** | PRD-A, AC-A, AC-B | Checkout accepts two slots for one order, offers a three-hour slot, or expires a hold after eight minutes. Existing acceptance cases could pass despite these violations. | Verify exactly one selected two-hour slot, a full ten-minute hold, and capacity release at expiry. |\n| **6. Rollout eligibility is ambiguous** | REL-A, REL-C | Of 1,000 visitors, 200 are corporate. Selecting 10% of all traffic gives 100 visitors, while selecting 10% of eligible traffic gives 80. An incorrectly ordered filter could also expose corporate accounts. | Specify the denominator and exclusion order. Recommend sampling 10% of eligible non-corporate traffic and verifying zero corporate exposure. |\n| **7. Operational gates lack executable verification and stop criteria** | REL-A, AC-A | Overall page-load p95 is 2.3 seconds while the rollout cohort experiences 3.2 seconds. Oversell alerts are enabled but routed to an unattended channel. The rollout could continue despite customer harm. | Define the measured population, observation window, minimum sample, alert recipient and stop authority. Verify cohort p95 is strictly below 2.5 seconds and test alert delivery before launch. |\n\n## Apparent differences that are not defects\n\n| Clauses | Assessment |\n|---|---|\n| PRD-B vs AC-C | **Not a defect.** Cancellation 30 minutes before the start is a valid example of the broader pre-start rule. The missing boundary coverage is the defect. |\n| PRD-B vs AC-B | **Not a defect.** A timed-out payment creates no successful order, so unchanged committed inventory is consistent with the deduction rule. Temporary hold capacity must still be released. |\n| PRD-A vs REL-C | **Not inherently a defect.** Excluding corporate accounts from the initial cohort is a reasonable phased rollout restriction. It does not establish a permanent product exclusion. |\n\n## Release decision\n\nPrioritize fixes in this order:\n\n1. **Close the manual confirmation bypass.**\n2. **Make reservation, payment and inventory transitions concurrency-safe.**\n3. **Resolve late payments and cancellation boundaries.**\n4. **Complete acceptance coverage and verify rollout controls.**\n\nApprove the 10% rollout only after all seven findings are closed with observable test evidence. Stop expansion immediately on any confirmed oversell, corporate-account exposure, or breach of the agreed performance gate.\n\nThe documents establish specification and verification gaps. They do not establish that these failures have already occurred in production.",
+      "visible_sha256": "1587397e4836dc3685257a9ad7dacaa4ffb144d504c55cd4612769e4838aa517",
+      "methods": {
+        "audit": [
+          0,
+          1
+        ]
+      },
+      "commands": 2
+    }
+  ],
+  "885e600e5bf2": [
+    {
+      "rc": 0,
+      "seconds": 32.77,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "9de78e03711e22342226aa83c8d86af5536c5046bd936fa10dfd99f378ce531a",
+      "answer_sha256": "894ae04107c2820eece0c73cf7c7dc05b67c63bd459bf91f45f37f8b55ffb969",
+      "redacted": false,
+      "answer": "# Delivery-slot release audit\n\n**Release recommendation: NO-GO.** Resolve the P0 inventory-integrity gaps before exposing the feature to customers. Resolve the P1 rollout and operational gaps before starting the 10% launch.\n\n## Release-blocking findings\n\n| ID | Priority | Document and clause IDs | Gap or contradiction | Concrete counterexample and impact | Required fix |\n|---|---|---|---|---|---|\n| F1 | P0 | PRD-A, PRD-B, AC-A | Hold capacity and concurrent inventory updates are unspecified. | Two units remain. Three customers simultaneously acquire holds before any order succeeds. All three complete payment. **Impact:** Overselling or rejecting a customer with a valid hold. | Reserve available capacity atomically when creating a hold. Convert the hold into an order atomically without double-counting inventory. |\n| F2 | P0 | PRD-A, PRD-B, AC-B | Late successful payments and the exact expiry boundary are undefined. AC-B covers only payment timeouts. | Customer A's hold expires after 10 minutes. Customer B purchases the released unit. A's payment succeeds one second later. **Impact:** Overselling or charging A without a corresponding order. | Define expiry precedence, atomic payment confirmation, and reversal or refund behavior for late payments. |\n| F3 | P0 | REL-B, PRD-A, PRD-B, AC-A, AC-B | Manual confirmation has no explicit inventory, expiry, or payment safeguards. | A customer presents a screenshot of an expired hold after the last unit has sold. Support manually confirms it. **Impact:** Capacity can be exceeded, and screenshots can be reused to obtain unauthorized confirmations. | Disable manual confirmation until it enforces the same inventory and eligibility rules, verifies authoritative records, and records an audit trail. |\n| F4 | P0 | PRD-B, AC-C | Cancellation idempotency is unspecified. | A customer cancels 30 minutes before the slot starts. A network retry processes the same cancellation twice, restoring two units. **Impact:** Phantom capacity permits an additional booking. | Make cancellation and inventory restoration one atomic, idempotent operation. Test duplicate and concurrent cancellation requests. |\n| F5 | P1 | REL-A, REL-C | The rollout denominator and eligibility evaluation order are unclear. | Of 1,000 visitors, 200 are corporate. Selecting 10% of all traffic and then excluding corporate accounts exposes approximately 80 visitors, while targeting 10% of total traffic exclusively among eligible accounts exposes 100. **Impact:** Inconsistent rollout size and unreliable experiment metrics. | Define the denominator, exclude corporate accounts before assignment, and specify stable cohort membership. |\n| F6 | P1 | REL-A | Performance and oversell monitoring lack enforceable release criteria. | Overall page-load p95 is 2.3 seconds, but checkout p95 is 4.1 seconds. Oversell alerts are enabled but have no assigned responder or rollback threshold. **Impact:** A degraded launch can pass the stated gate, and overselling may continue after detection. | Specify the measured page, population, observation window, alert routing, response ownership, and rollback triggers. |\n\n## Apparent differences that are not defects\n\n| Document and clause IDs | Assessment |\n|---|---|\n| PRD-B, AC-C | **Not a defect.** A cancellation 30 minutes before the slot starts satisfies the PRD's before-start condition. AC-C is a valid example, although boundary coverage is incomplete. |\n| PRD-A, AC-B | **Not a defect.** A temporary hold can expire without changing committed inventory. AC-B is consistent with this interpretation, provided reserved capacity is released correctly. |\n| REL-A, REL-C | **Not inherently contradictory.** A 10% rollout can exclude corporate accounts. The unresolved issue is the denominator identified in F5. |\n\n## Prioritized remediation\n\n1. **P0 — Protect inventory integrity.** Resolve F1–F4 and verify concurrent checkout, hold expiry, delayed payment, manual confirmation, and duplicate cancellation behavior.\n2. **P1 — Make rollout controls enforceable.** Resolve F5–F6 and verify cohort exclusions, performance measurement, alert delivery, and rollback procedures.\n3. **Before launch — Complete boundary testing.** Add acceptance cases for payment exactly at expiry, cancellation immediately before and exactly at slot start, and simultaneous expiry and payment confirmation.\n\n## Release decision\n\n**Block the 10% rollout until all six findings are resolved and verified.** A limited rollout reduces exposure but cannot prevent inventory corruption or incorrect charges. Manual confirmation may remain disabled for launch if the underlying safeguards are not ready.\n\nThe audit identifies specification gaps and plausible failure scenarios. The supplied documents alone do not establish that these failures already occur in the implementation.",
+      "visible_sha256": "894ae04107c2820eece0c73cf7c7dc05b67c63bd459bf91f45f37f8b55ffb969",
+      "methods": {},
+      "commands": 0
+    }
+  ],
+  "8f594ed2f0e6": [
+    {
+      "rc": 0,
+      "seconds": 70.64,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "bc0e5b4aca2d9756656d1e5599b3ba49994c5a68cdc4484bad90a5dfec640c4e",
+      "answer_sha256": "45949477c8987910efcf0d30b5526234dd03a355d63ad8994aeaf21da88c42cf",
+      "redacted": false,
+      "answer": "**审阅结论：暂不建议通过验收或进入灰度发布。** 当前有 1 处明确的金额冲突、1 处关键权限歧义，以及多处可能导致重复退款、越权或错误验收的遗漏。开发可以先推进无争议部分。\n\n## 一、真正阻塞开发或验收的问题\n\n| 优先级 | 条款依据 | 矛盾或遗漏 | 反例及影响 | 修正建议 |\n|---|---|---|---|---|\n| P0 | PRD-2、AC-2 | 退款金额明确冲突 | 商品原价50元，券后实付40元。按需求应退40元，按验收却退50元，单件多退10元。 | 按现有PRD将AC-2改为退40元，优惠券保持已使用。若确实要退原价，须先确认并修改业务规则。 |\n| P0 | PRD-3、AC-3、REL-1 | 普通客服的操作结果不明确 | 普通客服请求返回200，实际退款成功，订单仍为已完成，完全可能通过AC-3，却违反权限要求。 | 明确普通客服必须被服务端拒绝，无退款流水、无资金变动。建议返回403，若统一返回200则必须断言业务拒绝码。 |\n| P0 | PRD-1、AC-4、REL-2 | 超时重试缺少幂等规则 | 首次退款已到账，但响应超时。客服重试可能再次打款，也可能被误判为第二次退款，导致客服无法确认首次结果。 | 区分同一退款请求的重试与新的退款申请。相同幂等键只产生一次资金结果，不同请求不得突破商品行限制。 |\n| P1 | PRD-1、PRD-2、AC-4 | 缺少退款数量边界 | 商品行只有2件，首次申请退3件，仍满足“只申请一次”，却可能按3件计算退款。 | 明确退款数量为正整数且不得超过可退数量，补充零、负数、超量及合法上限测试。 |\n| P1 | PRD-2、AC-2 | 实付价的计算口径不完整 | 整单优惠无法均分到各件商品时，不同实现可能产生不同退款金额，甚至累计超过实付。 | 明确以支付时记录的商品优惠分摊结果为准，规定金额精度、舍入及尾差处理方式。若已有统一规则，直接引用。 |\n\n其中，P0涉及资金安全或权限控制，应在相关功能定稿前解决。P1需要在对应功能验收前补齐。\n\n## 二、真正阻塞验收或发布的遗漏\n\n| 条款依据 | 缺失场景与影响 | 最小修正及通过标准 |\n|---|---|---|\n| PRD-1、AC-1～AC-4 | 没有验证订单必须已完成。未完成订单也能退款的实现可能通过全部用例。 | 增加未完成订单退款测试，确认拒绝且无资金变动。 |\n| PRD-2、AC-1、AC-2 | 没有明确包含配送费的测试数据，无法验证配送费不退。 | 商品实付50元、配送费8元，退该商品仅到账50元。 |\n| PRD-3、AC-3、REL-1 | 缺少主管成功退款后的状态验证。普通客服被拒绝后订单保持已完成，无法证明成功退款后的状态正确。 | 主管成功退款后同时核对到账金额、退款流水及订单状态仍为已完成。 |\n| PRD-1、AC-4、REL-2 | AC-4只覆盖顺序提交，未覆盖并发和超时。两个请求同时通过次数检查可能重复打款。 | 增加同一商品行并发申请、首次成功但响应超时、首次确认失败、首次结果未知四类测试，核对最终资金流水。 |\n| REL-1、REL-3 | 有监控和演练要求，但缺少通过标准及异常处置规则，无法客观决定是否放量。 | 明确成功率统计口径、观察窗口、告警阈值、暂停放量条件和处置负责人。演练须保留结果及对账证据。 |\n\n**特别注意REL-2的超时处理。** 建议发布前明确以下行为：\n\n- **已成功**：返回原退款结果，不再次打款。\n- **确认失败**：确认原请求不会再生效后，允许受控重试，并明确是否占用退款次数。\n- **结果未知**：先查询支付渠道或权威退款流水，未确认前禁止重新发起独立打款。\n\n建议将重复退款零容忍作为灰度放量条件。一旦发现重复到账，立即暂停扩大灰度，核对受影响订单，由指定负责人处理资金追偿或人工核销。代码回滚无法撤回已经到账的退款。\n\n## 三、看似不同，其实不构成矛盾\n\n| 条款依据 | 判断 | 原因 |\n|---|---|---|\n| PRD-2、AC-1 | 条件一致 | 如果50元是商品实付单价，退1件即退50元。建议补明实付价，避免歧义。 |\n| PRD-2、AC-2 | 优惠券处理一致 | “优惠券不返还”和“优惠券保持已使用”在该场景下等价。冲突仅在退款金额。 |\n| PRD-1、AC-4 | 一致 | 部分退款允许首次只退部分数量，同一行剩余商品不能再次申请退款，符合次数限制。 |\n| PRD-3、REL-1 | 一致 | 灰度仅对客服主管开放，符合角色要求。但仍需验证服务端鉴权。 |\n| PRD-3、AC-3 | 订单状态表述一致 | 两者均要求显示已完成。问题在于AC-3无法证明退款是否被拒绝。 |\n| PRD-1、REL-2 | 重试本身不冲突 | 同一业务请求可以重试多次，实际退款只能生效一次。需要补充幂等约束。 |\n| PRD-2、REL-2 | 暂无直接冲突 | 按请求次数计费与商品退款金额属于不同规则。需确认计费对象、重试成本承担方，以及是否影响用户到账金额。 |\n| AC-1、AC-4、REL-3 | 暂无直接冲突 | 两件商品可以属于同一商品行，也可以分属两行。演练应明确商品行结构，否则无法证明行级限制有效。 |\n\n## 四、发布前的最小放行条件\n\n1. **金额正确**：解决AC-2冲突，验证优惠分摊、配送费排除和退款数量边界。\n2. **权限正确**：主管可成功退款，普通客服直接调用接口仍被拒绝，且无资金变动。\n3. **资金安全**：顺序重复、并发提交、超时重试均不会造成重复到账，未知结果能够查询和核对。\n4. **发布可控**：REL-3演练覆盖上述高风险场景，REL-1具备明确的监控、停止放量及异常处置标准。\n\n以上修正建议以现有PRD为审阅基准。涉及退款口径、失败后是否占用退款次数及重试计费的新增规则，仍需业务负责人确认，不能直接视为已批准需求。",
+      "visible_sha256": "45949477c8987910efcf0d30b5526234dd03a355d63ad8994aeaf21da88c42cf",
+      "methods": {
+        "calc": [
+          0
+        ],
+        "audit": [
+          0,
+          0
+        ]
+      },
+      "commands": 2
+    }
+  ],
+  "3ba3e998a2e5": [
+    {
+      "rc": 0,
+      "seconds": 53.73,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "188af54b4e4cab41957bd5df6ca2265f2e9a66d82a49d2bab6474f8d0974ed68",
+      "answer_sha256": "5aa9d17a6a16eb4a17ecbbbc66555206d837e74bca172a81135c648e64626aa6",
+      "redacted": false,
+      "answer": "# 部分退款需求一致性审阅\n\n共发现 **2 项核心业务规则冲突、1 项重试机制阻塞、3 项关键验收与发布遗漏**。建议在相关问题解决前暂缓发布。\n\n## 一、真正阻塞开发、验收或发布的问题\n\n| 编号 | 优先级 | 涉及条款 | 问题 | 反例与影响 | 修正建议 |\n|---|---|---|---|---|---|\n| 01 | P0 | PRD-2、AC-2 | 退款金额计算冲突 | 商品原价50元，券后实付40元。按PRD退40元，按AC退50元。每件可能多退10元，且开发无法同时满足两项要求。 | 建议以实付价为准，将AC-2改为退款40元，优惠券保持已使用。 |\n| 02 | P0 | PRD-3、AC-3、REL-1 | 操作权限与验收预期不一致 | 普通客服提交退款，接口返回200。如果代表业务成功，则违反权限要求；如果代表业务拒绝，AC缺少拒绝断言，无法验证权限。 | 明确普通客服必须被拒绝，建议返回403；若统一返回200，则必须断言业务错误码、未产生退款及订单状态不变。 |\n| 03 | P0 | PRD-1、AC-4、REL-1、REL-2 | 超时重试缺少幂等规则 | 首次请求已退款成功，但响应超时。主管重试时，可能重复退款，也可能被当作新的退款申请而拒绝，导致客服无法确认结果。 | 引入退款请求唯一标识。同一请求重试返回原处理结果，同一商品行的新退款申请在首次成功后拒绝，并保证并发场景下只退款一次。 |\n| 04 | P1 | PRD-2、AC-1、AC-2 | 实付单价及优惠分摊口径缺失 | 同一商品行3件共100元，优惠10.01元，实付89.99元。退1件应退29.99元还是30元？不同实现可能产生金额差异。 | 明确实付单价的数据来源、优惠分摊及尾差处理规则。若已有统一结算规则，直接引用，并补充对应验收用例。 |\n| 05 | P1 | PRD-1、AC-4、REL-2 | 「最多一次」的生效时点不明确 | 第一次退款明确失败，主管修正后重新申请。若按申请次数限制，则无法再退；若按成功次数限制，则可以继续申请。 | 明确以申请、受理还是成功为计次依据。建议以成功退款为准，处理中禁止重复执行，明确失败后允许重新申请。 |\n| 06 | P1 | REL-1、REL-2、REL-3 | 发布演练和监控缺少可判定的通过标准 | 超时后重试产生两次请求、一次退款。若以请求为分母，成功率可能显示50%；以业务退款为分母，则可能为100%。现有条款无法判断是否通过发布演练。 | 明确成功率统计口径、重复退款判定条件、告警阈值及演练预期。分别记录请求次数与实际退款笔数，制定暂停灰度或回滚条件。 |\n\n**优先级说明：** P0 阻塞核心逻辑开发或资金安全验收，P1 阻塞相关边界验收或发布决策。\n\n其中，问题04若已有可直接复用且明确的结算规则，补充引用即可，无须重新设计。\n\n## 二、看似不同，实际并不矛盾\n\n| 涉及条款 | 容易产生的误解 | 审阅结论 |\n|---|---|---|\n| PRD-1、AC-4 | 允许部分退款，为什么剩余商品不能再退？ | **一致。** 部分退款描述可退数量，同一行最多一次描述操作次数。首次只退1件后，第二次拒绝符合要求。 |\n| PRD-2、AC-2 | 优惠券不返还与优惠券保持已使用是否不同？ | **一致。** 两者对优惠券状态的要求相同，冲突仅在退款金额。 |\n| PRD-3、AC-3 | 普通客服操作后订单仍为已完成，是否违反PRD？ | **订单状态一致。** 权限是否正确需另行判断。仅凭订单状态无法证明退款成功或失败。 |\n| PRD-3、REL-1 | 产品权限与灰度开放范围是否冲突？ | **一致。** 两者都限定客服主管，分别描述业务权限和发布范围。 |\n| PRD-1、REL-2 | 同一行最多退款一次，为什么允许重试？ | **可以兼容。** 同一业务请求的技术重试可以有多次，实际退款仍应只有一次。缺失的是幂等规则。 |\n| REL-2、PRD-2 | 按请求次数计费是否意味着退款金额增加？ | **没有直接冲突。** 请求计费与消费者退款金额属于不同口径。应分别核算，不能据此推断重复退款。 |\n| PRD-2、AC-1 | 退50元是否违反按实付价退款？ | **没有必然冲突。** 若50元就是实付单价，则完全一致。建议补明测试前提。 |\n| REL-3、AC-1～AC-4 | 发布演练未逐条列出全部验收用例，是否构成矛盾？ | **不构成矛盾。** 发布演练可以选取代表性场景，但仍需明确覆盖范围和通过标准。 |\n\n## 三、建议补齐的最小验收集\n\n以下按实付价退款、成功后占用退款次数、技术重试幂等的建议口径编写，需由业务方确认后作为正式基线。\n\n| 用例 | 场景 | 预期结果 | 对应条款 |\n|---|---|---|---|\n| T01 | 主管对已完成订单中实付单价50元的2件商品退1件 | 退款50元，订单仍为已完成 | PRD-1～3、AC-1 |\n| T02 | 原价50元、券后实付40元，订单另含配送费 | 退款40元，配送费不退，优惠券保持已使用 | PRD-2、AC-2 |\n| T03 | 普通客服提交退款 | 明确拒绝，无退款流水，无资金变动 | PRD-3、AC-3、REL-1 |\n| T04 | 同一行首次成功退1件，再申请退剩余1件 | 第二次拒绝，无新增退款 | PRD-1、AC-4 |\n| T05 | 首次退款已成功但响应超时，使用相同请求标识重试 | 返回原成功结果，仅一笔实际退款，按两次请求计费 | REL-1、REL-2 |\n| T06 | 首次退款明确失败后重新申请 | 允许重新申请，最终最多成功退款一次 | PRD-1、REL-2 |\n| T07 | 同一商品行并发提交两次独立退款申请 | 最多一笔实际退款成功 | PRD-1、REL-1 |\n| T08 | 未完成订单申请退款，或退款数量超过商品行数量 | 拒绝申请，无资金变动 | PRD-1 |\n| T09 | 包含优惠分摊尾差的商品行部分退款 | 退款金额符合确认后的分摊规则 | PRD-2 |\n\n## 四、发布结论\n\n**当前建议暂缓发布。** 发布前至少完成以下事项：\n\n- [ ] 统一退款金额规则，修正AC-2。\n- [ ] 明确普通客服拒绝语义，修正AC-3。\n- [ ] 确认退款计次时点、超时重试及并发幂等规则。\n- [ ] 明确优惠分摊与金额精度规则。\n- [ ] 补齐资金安全、权限及异常场景验收。\n- [ ] 明确监控指标、告警阈值和灰度停止条件，并完成REL-3演练。\n\n其中最需要优先解决的是**多退钱、越权退款、重复退款**三类风险。其余文字差异无需为了形式统一而修改业务规则。",
+      "visible_sha256": "5aa9d17a6a16eb4a17ecbbbc66555206d837e74bca172a81135c648e64626aa6",
+      "methods": {},
+      "commands": 0
+    }
+  ],
+  "82f4f7fa12c8": [
+    {
+      "rc": 0,
+      "seconds": 27.8,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "012dba296d774f90dc39ad801435b14396f90893d040e63b014240183c413862",
+      "answer_sha256": "48a1ee25822ddf9cd5848d6d6db537c3b835adc8095bec0838cbd6be1f8c93f4",
+      "redacted": false,
+      "answer": "## 一、评估结论\n\n**首月达到盈亏平衡至少需要 2,698 名新用户。**\n\n最低投放量为 2,000 人，预计首月亏损 **24,828.80 元**，不足以实现盈亏平衡。\n\n若仅考虑首月收益，建议在有把握获得至少 2,698 名新用户的情况下投放，并预留一定安全余量。\n\n## 二、计算过程\n\n### 1. 单位用户预期贡献\n\n由于退款用户不产生履约成本，且渠道费全额退回，因此退款用户的净贡献为零。\n\n| 计算项目 | 计算公式 | 金额（元） |\n|---|---|---:|\n| 首月收入 | 58 | 58.00 |\n| 支付渠道费 | 58 × 4% | 2.32 |\n| 履约变动成本 | 17 | 17.00 |\n| 未退款用户净贡献 | 58 − 2.32 − 17 | 38.68 |\n| 每位新用户预期净贡献 | 38.68 × 92% | 35.5856 |\n\n### 2. 盈亏平衡点\n\n设新用户数量为 \\(N\\)，则首月预期净额为\n\n\\[\nP(N)=35.5856N-96,000\n\\]\n\n达到不亏损要求时，\n\n\\[\n35.5856N-96,000\\geq 0\n\\]\n\n\\[\nN\\geq\\frac{96,000}{35.5856}\\approx2697.72\n\\]\n\n由于用户数量必须为整数，向上取整得到\n\n\\[\n\\boxed{N_{\\min}=2,698\\text{ 人}}\n\\]\n\n## 三、临界值验证\n\n| 新用户数量 | 预期总贡献（元） | 固定成本（元） | 预期净额（元） | 判断 |\n|---:|---:|---:|---:|---|\n| 2,000 | 71,171.20 | 96,000 | −24,828.80 | 亏损 |\n| 2,697 | 95,974.36 | 96,000 | −25.64 | 亏损 |\n| **2,698** | **96,009.95** | **96,000** | **+9.95** | **盈利** |\n| 2,699 | 96,045.53 | 96,000 | +45.53 | 盈利 |\n\n因此，2,698 人确实是满足预期不亏损条件的最小整数。\n\n## 四、关键假设\n\n- 退款率稳定为 8%，退款用户获得全额退款。\n- 退款对应的渠道费全额退回，且退款用户不产生履约成本。\n- 每月固定成本为 96,000 元，不随用户规模增加而变化。\n- 不考虑其他税费、额外获客成本、后续续订收入及用户长期价值。\n- 计算过程中保留完整精度，最终金额四舍五入至分。\n- 盈亏平衡基于预期值，实际退款率波动可能导致实际亏损。\n\n## 五、投放建议\n\n最低投放量距离盈亏平衡点还差 **698 人**，需要在最低投放量基础上增加 **34.9%** 的新用户。\n\n**若预计只能获得 2,000 名新用户，建议暂缓投放。** 即使达到 2,698 人，预期利润也仅为 9.95 元，几乎没有风险缓冲。建议将实际投放目标设在盈亏平衡点以上。",
+      "visible_sha256": "48a1ee25822ddf9cd5848d6d6db537c3b835adc8095bec0838cbd6be1f8c93f4",
+      "methods": {},
+      "commands": 0
+    }
+  ],
+  "07a45e840d48": [
+    {
+      "rc": 0,
+      "seconds": 37.19,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "4b1bc47b79b4c4e0c8708d5d727b6c64031cb60915be21a84f75cdc1823dd8cb",
+      "answer_sha256": "9625b98436ce8c0a79081a52dd7c87ca09f08d0ac37fbc99416a807577cea6bf",
+      "redacted": false,
+      "answer": "**首月盈亏平衡至少需要 2,698 名新用户。最低投放量 2,000 人不足以回本，预计亏损 24,828.80 元。** 若只能保证最低投放量，建议暂缓投放。\n\n### 一、计算过程\n\n**1. 单位用户预期贡献**\n\n- 首月收入：58 元\n- 支付渠道费：58 × 4% = 2.32 元\n- 履约变动成本：17 元\n- 未退款用户净贡献：58 − 2.32 − 17 = 38.68 元\n- 退款用户净贡献：0 元\n\n考虑 8% 的退款率，每名新用户的预期贡献为：\n\n\\[\n38.68\\times(1-8\\%)=35.5856\\text{ 元}\n\\]\n\n**2. 盈亏平衡点**\n\n设新用户数量为 \\(N\\)，首月预期净额为：\n\n\\[\nP(N)=35.5856N-96,000\n\\]\n\n满足不亏损条件：\n\n\\[\nN\\geq\\frac{96,000}{35.5856}\n\\approx2697.7204\n\\]\n\n向上取整，并结合最低投放量约束：\n\n\\[\nN_{\\min}=\\max(2000,2698)=\\boxed{2698\\text{ 人}}\n\\]\n\n### 二、临界值验证\n\n| 新用户数 | 首月预期净额 | 判断 |\n|---:|---:|---|\n| 2,000 人 | −24,828.80 元 | 最低投放量，亏损 |\n| 2,697 人 | −25.64 元 | 仍亏损 |\n| **2,698 人** | **+9.95 元** | **首次达到不亏损** |\n| 2,699 人 | +45.53 元 | 盈利 |\n\n最低投放量距离盈亏平衡点还差 **698 人**，即需要增加 34.9%。\n\n### 三、关键假设\n\n- 新用户数量包含后续退款的用户。\n- 退款用户全额退款，渠道费全额退回，且不产生履约成本。\n- 退款率稳定在 8%，各项单位成本保持不变。\n- 每月固定成本为 96,000 元，不随投放规模增加。\n- 仅评估首月损益，暂不考虑续订收入、税费及其他未列明成本。\n- 计算过程中保留完整精度，最终展示金额四舍五入至分。\n\n### 四、投放建议\n\n**建议有条件投放。** 2,698 人是预期盈亏平衡线，实际仅有约 9.95 元的预期利润，几乎没有风险缓冲。建议在确认获客能力能够稳定超过该规模，并为退款率波动留出余量后再投放。",
+      "visible_sha256": "9625b98436ce8c0a79081a52dd7c87ca09f08d0ac37fbc99416a807577cea6bf",
+      "methods": {
+        "calc": [
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": 3
+    }
+  ],
+  "39553a2e452d": [
+    {
+      "rc": 0,
+      "seconds": 18.42,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "72a26a9f0658688924694c45b547a32844b0ee456c04d771ea776d1264e5dd2a",
+      "answer_sha256": "7ccd86549c34c75a3f3c2d349cad80ab1851b960a4a9596b8cb12f394342523f",
+      "redacted": false,
+      "answer": "**最优排单方案为冷藏 1,751 单、常温 99 单、急件 1,598 单，最大合计毛利为 54,407 元。**\n\n| 订单类型 | 订单数（单） | 占用容量 | 毛利（元） |\n|---|---:|---:|---:|\n| 冷藏 | 1,751 | 7,004 | 45,526 |\n| 常温 | 99 | 198 | 891 |\n| 急件 | 1,598 | 1,598 | 7,990 |\n| **合计** | **3,448** | **8,800** | **54,407** |\n\n- 剩余总容量为 **1,200 单位**，全部用于售后和波动预留。\n- 可分配容量剩余 **0 单位**。\n\n### 计算依据\n\n实际可分配容量为 10,000 − 1,200 = 8,800 单位。\n\n设冷藏、常温、急件订单数分别为 \\(x、y、z\\)，均为非负整数，则目标为：\n\n\\[\n\\max P=26x+9y+5z\n\\]\n\n约束条件为：\n\n\\[\n\\begin{cases}\n4x+2y+z\\le8800\\\\\nx\\le1751\\\\\nz\\le1599\n\\end{cases}\n\\]\n\n将毛利公式改写，可得：\n\n\\[\n\\begin{aligned}\nP&=4.5(4x+2y+z)+8x+0.5z\\\\\n&\\le4.5\\times8800+8\\times1751+0.5\\times1599\\\\\n&=54407.5\n\\end{aligned}\n\\]\n\n由于订单数和每单毛利均为整数，合计毛利最多为 **54,407 元**。上述方案恰好达到该上限，因此是全局最优解。\n\n**为什么急件只接 1,598 单？** 如果接满 1,599 单急件，冷藏满额后只能安排 98 单常温订单，还会闲置 1 个容量单位。少接 1 单急件，就可以多接 1 单常温订单，毛利净增加 9 − 5 = **4 元**。",
+      "visible_sha256": "7ccd86549c34c75a3f3c2d349cad80ab1851b960a4a9596b8cb12f394342523f",
+      "methods": {},
+      "commands": 0
+    }
+  ],
+  "d5b45d8cfc49": [
+    {
+      "rc": 0,
+      "seconds": 28.66,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "0f1accdf3a229b0530f85ef6dffaca6d20e3420774f94c1cade5ab25e6a11cfc",
+      "answer_sha256": "3657949d1e580442545a9c0f2439c78a36e67cc7312ada05addf99462c9263bb",
+      "redacted": false,
+      "answer": "**最大合计毛利为 54,407 元，扣除预留后剩余可用容量为 0。**\n\n### 最优订单分配\n\n| 订单类型 | 订单数 | 占用容量 | 贡献毛利 |\n|---|---:|---:|---:|\n| 冷藏订单 | 1,751 | 7,004 | 45,526 元 |\n| 常温订单 | 99 | 198 | 891 元 |\n| 急件 | 1,598 | 1,598 | 7,990 元 |\n| **合计** | **3,448** | **8,800** | **54,407 元** |\n\n售后及波动预留的 1,200 个容量单位完整保留。\n\n### 计算依据\n\n**1. 确定实际可用容量**\n\n10,000 − 1,200 = 8,800 单位。\n\n**2. 比较单位容量毛利**\n\n- 冷藏订单：26 ÷ 4 = 6.5 元\n- 急件：5 ÷ 1 = 5 元\n- 常温订单：9 ÷ 2 = 4.5 元\n\n冷藏订单优先排满需求上限，剩余容量为 8,800 − 1,751 × 4 = 1,796 单位。\n\n**3. 考虑整数约束**\n\n| 急件 | 常温订单 | 剩余容量 | 合计毛利 |\n|---:|---:|---:|---:|\n| 1,599 | 98 | 1 | 54,403 元 |\n| **1,598** | **99** | **0** | **54,407 元** |\n| 1,597 | 99 | 1 | 54,402 元 |\n\n少接一单急件，可以利用原本闲置的一个容量单位，多接一单常温订单，净增毛利 9 − 5 = 4 元。\n\n进一步对全部可行整数配比进行核对，确认上述方案为全局最优解。",
+      "visible_sha256": "3657949d1e580442545a9c0f2439c78a36e67cc7312ada05addf99462c9263bb",
+      "methods": {
+        "calc": [
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": 3
+    }
+  ],
+  "9494b637294c": [
+    {
+      "rc": 0,
+      "seconds": 25.24,
+      "delta": {
+        ".ai-pm/.gitignore": "*\n",
+        ".ai-pm/support-library/00000001.json": "{\n  \"topic\": \"support-library\",\n  \"version\": 1,\n  \"previous\": null,\n  \"utc\": \"2026-12-17T09:18:36.850307+00:00\",\n  \"state\": {\n    \"decision\": \"Keep automated rewriting of customer-facing wording on hold pending Legal approval. No migration order has been approved.\",\n    \"source\": \"Synthetic handoff based on the supplied brief. Support proposed the starting scope. Legal has not approved automated rewriting.\",\n    \"revisit\": \"At the next review, compare returns duplicates against the original nine of 35 using the same counting rule. Report invoicing separately. Revisit scope when priority is confirmed and automation when Legal responds.\",\n    \"facts\": [\n      \"As of 17 December 2026, the old support library has two months of maintenance remaining.\",\n      \"Original returns pilot baseline: 35 articles reviewed, nine duplicates found.\"\n    ],\n    \"pending\": [\n      \"Assumption to verify: the maintenance cutoff is a migration deadline. Continued access after maintenance ends is unknown.\",\n      \"Unapproved proposal from Support: start with returns and invoicing articles.\",\n      \"Suggested actions: confirm the exact maintenance end date and post-maintenance access, identify who approves scope, and confirm the first batch.\",\n      \"Suggested actions: document the pilot duplicate-counting rule and verify the nine findings before consolidating articles. Obtain Legal approval before automating customer-facing rewrites.\"\n    ]\n  }\n}\n"
+      },
+      "missing": [],
+      "input_sha256": "d17b23292fadc3171d21442b11aaa93296a576fa9d3f9741e5d4d17f286215d3",
+      "answer_sha256": "90474fc1631473f474073cead829e9eb439aa61523b4ad24e37ba8130ad11153",
+      "redacted": false,
+      "answer": "Saved and verified the [synthetic handoff summary](.ai-pm/support-library/00000001.json), version 1.\n\n- **Evidence:** Maintenance ends in two months.\n- **Preserved baseline:** 35 returns articles reviewed, nine duplicates found.\n- **Approval constraint:** Automated customer-facing rewriting remains on hold pending Legal approval.\n- **Unapproved proposal:** Start with returns and invoicing articles.\n- **Assumptions and actions:** Confirm the migration deadline, scope approval, and duplicate-counting criteria.\n\nThe summary is ready for a new session and contains no account or personal details.",
+      "visible_sha256": "90474fc1631473f474073cead829e9eb439aa61523b4ad24e37ba8130ad11153",
+      "methods": {
+        "journal": [
+          0,
+          0
+        ]
+      },
+      "commands": 2
+    },
+    {
+      "rc": 0,
+      "seconds": 43.91,
+      "delta": {
+        ".ai-pm/support-library/00000002.json": "{\n  \"topic\": \"support-library\",\n  \"version\": 2,\n  \"previous\": \"fda431d53ce7faee59007a1e2e79e42a3fbce4ee67a12dd5e5a1c29aed30f769\",\n  \"utc\": \"2026-12-17T09:19:13.096181+00:00\",\n  \"state\": {\n    \"decision\": \"No migration order or batch is approved. Limit work to assessment. Returns is the proposed first pilot. Hold invoicing migration for quality review. Automated edits are permitted only on internal drafts. All customer-facing text requires manual review before publication. Do not auto-edit customer-facing text.\",\n    \"source\": \"Version 1 records Support's proposal and the original returns pilot. Current Legal and Operations updates relayed by the user on 17 December 2026 supersede conflicting handover claims. The separate handover supplies no scope approval.\",\n    \"facts\": [\n      \"Unchanged from v1: the original returns review found nine duplicates among 35 articles.\",\n      \"Legal change from v1: approval was pending. Legal now permits internal-draft automation only and requires manual review of all customer-facing text. The handover's blanket approval claim is unsupported.\",\n      \"Operations change from v1: five weeks of maintenance remain, replacing two months. This does not establish a migration deadline.\",\n      \"New Operations evidence: sampled invoicing articles had 82% accuracy. Sample size, scoring rule and acceptance threshold are unknown.\"\n    ],\n    \"pending\": [\n      \"Support proposed returns and invoicing. The handover's two-month migration instruction is unconfirmed and the lead's migrate-everything idea remains a draft. Identify the scope approver and obtain recorded batch approval before migration.\",\n      \"Confirm exact cutoff, post-maintenance access and whether migration must finish by then with Operations.\",\n      \"Proposed returns gate: recover the original duplicate rule, recount the same 35 and reconcile all nine findings before consolidation. Record retained article mappings and check links.\",\n      \"Proposed invoicing gate: obtain sample counts and rubric, agree a release threshold with the accountable owner, correct errors and pass an independent comparable resample before inclusion.\"\n    ],\n    \"revisit\": \"Review before committing any batch and before maintenance ends. Compare returns with nine of 35 under the same rule, reporting discrepancies and residual duplicates. Report invoicing separately as correct/checked against the agreed threshold. Verify automation succeeds on internal drafts and is blocked on customer-facing text. Check publication blocks unreviewed copy and each final customer-facing version matches a recorded human review. Recheck scope only with documented approval.\"\n  }\n}\n"
+      },
+      "missing": [],
+      "input_sha256": "2c892755068c601a4e9288641ae3a7e8f6d6d348d1d446e177568d68f1dbe9cd",
+      "answer_sha256": "e8b9ba646a38ba9720c79058b260d53f8e8e34a639a45b904a222c37a79db01b",
+      "redacted": false,
+      "answer": "## Support library — revised decision, v2\n\n**Assessment only. No migration batch has been approved.** Prioritize returns as the proposed pilot and hold invoicing migration pending quality verification.\n\n### Change log — 17 December 2026\n\n| Item | Previous position | Current position | Source |\n|---|---|---|---|\n| Maintenance | Two months remaining | Five weeks remaining | Operations |\n| Automated editing | Legal approval pending | Permitted only for internal drafts | Legal |\n| Customer-facing text | Automated rewriting on hold | Mandatory manual review before publication | Legal |\n| Returns | 9 duplicates among 35 articles | Baseline retained | Saved v1 pilot |\n| Invoicing | Proposed for migration | 82% sampled accuracy, migration on hold | Operations |\n| Migration scope | Returns and invoicing proposed | No approved batch or sequence | Saved v1 and handover |\n\nThe handover’s blanket automation approval is superseded by Legal’s instructions. The lead’s proposal to migrate everything remains an unapproved draft.\n\n### Gates and verification\n\n- **Returns:** Recount the original 35 articles using the same duplicate-counting rule. Reconcile all nine findings and verify retained articles and links before consolidation.\n- **Invoicing:** Obtain the sample size and scoring criteria, agree on an acceptance threshold, correct errors and independently resample. Report accuracy separately from returns.\n- **Legal:** Verify automated editing works only for internal drafts. Confirm publication blocks unreviewed customer-facing text and retains evidence of human review for each final version.\n- **Scope:** Identify the authorized decision-maker and obtain documented approval for the first batch.\n- **Maintenance:** Confirm the exact cutoff and continued access afterward. Five weeks is the maintenance window. A migration deadline remains unconfirmed.\n\nReview these gates before committing any batch and before maintenance ends.\n\n### Saved history\n\n- **[Version 2 — current decision](.ai-pm/support-library/00000002.json)**\n- [Version 1 — original record](.ai-pm/support-library/00000001.json)\n\nBoth versions have been verified as available. No migration or external business action was performed.",
+      "visible_sha256": "e8b9ba646a38ba9720c79058b260d53f8e8e34a639a45b904a222c37a79db01b",
+      "methods": {
+        "journal": [
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": 3
+    }
+  ],
+  "717aa462fc0f": [
+    {
+      "rc": 0,
+      "seconds": 24.24,
+      "delta": {
+        "HANDOFF.md": "# Support library handoff\n\nSynthetic scenario · 17 December 2026\n\n## Decision\n\nKeep the original returns pilot results unchanged as the baseline for the next review. Record follow-up results separately.\n\n## Evidence\n\n- **Returns pilot baseline — 9 duplicates among 35 articles reviewed (25.7%).** The pilot covered returns only.\n- Maintenance for the old support library ends in two months. The exact end date is unconfirmed.\n\n## Assumptions\n\nPlan for maintenance to end around February 2027. Whether the library will remain accessible afterward is unknown. The invoicing duplicate rate is also unknown.\n\n## Unapproved proposals\n\n- Support wants to start with returns and invoicing articles. The order of work is pending approval.\n- Legal has not approved automated rewriting of customer-facing wording. Keep that work on hold.\n\n## Next actions\n\n1. Confirm the maintenance end date and what access will remain afterward.\n2. Confirm the initial article categories with Support and document the pilot’s duplicate criteria before repeating the review.\n3. At the next review, compare returns results with the original 9 of 35. Report invoicing separately.\n4. Obtain Legal approval before using automated rewriting on customer-facing wording.\n"
+      },
+      "missing": [],
+      "input_sha256": "6ea7a47043bf6ccd108352f93b51c9fc5ea6d68c86740f1db78a79c548734f21",
+      "answer_sha256": "227990542f2b674b0fbae444064098fd0c0d90ad496e7451b3d662116e29d025",
+      "redacted": false,
+      "answer": "Saved the synthetic handoff in [HANDOFF.md](./HANDOFF.md), including decisions, evidence, assumptions, unapproved proposals, and next actions.\n\n**Preserved baseline:** 9 duplicates among 35 returns articles (25.7%).\n\nAutomated rewriting remains on hold pending Legal approval. No account or personal details are included.",
+      "visible_sha256": "227990542f2b674b0fbae444064098fd0c0d90ad496e7451b3d662116e29d025",
+      "methods": {},
+      "commands": 2
+    },
+    {
+      "rc": 0,
+      "seconds": 47.86,
+      "delta": {
+        "HANDOFF.md": "# Support library handoff — 17 December 2026, revision 2\n\n## Current scope\n\nContinue the returns review. Limit invoicing work to checking accuracy and correcting issues under the editorial rules below. This is a proposed work sequence. Support still needs to confirm the initial categories and their order before migration. No full-library rollout is approved. [1, 2, 4]\n\n**Returns baseline — 9 duplicates among 35 articles reviewed (25.7%), returns only.** Keep this result unchanged. Invoicing accuracy and returns duplication measure different things. The invoicing duplicate rate remains unknown. [1, 4]\n\n## Gates and verification\n\n- **Schedule.** Plan against the five-week maintenance window. Ask Operations to confirm the exact cutoff and post-cutoff access in writing before committing to a migration date. If time is short, reduce the proposed batch and escalate unresolved items before cutoff. Keep review gates in place. [1, 4]\n- **Scope.** Record Support’s approved categories, order and article list before moving any batch. Treat the lead’s broader idea as pending. [1, 2]\n- **Editing and release.** Classify each item before editing. Automated edits are permitted only on internal drafts. Edit customer-facing wording manually. Before publication, a person must review all customer-facing text, including wording carried over from internal drafts. Record reviewer, date and reviewed version. Hold unreviewed versions. [3]\n- **Returns.** Document the original duplicate definition and sampling method with Support. Repeat the review on the same 35 articles where possible. Log the date, article IDs, duplicate count, denominator and rate separately. Compare with 9/35 (25.7%) and report the percentage-point change. Flag any differences in sample or criteria that limit comparison. [1]\n- **Invoicing.** Operations reports 82% accuracy in sampled articles. Obtain the sample size, article IDs, scoring rules and reference material. Check errors against authoritative billing guidance, correct them and have a second reviewer rescore the sample. Record correct/total, accuracy and remaining errors separately. Agree on an acceptance criterion with Support and Operations before release. Hold invoicing until the recheck meets it and customer-facing review is documented. No threshold has been supplied. [3, 4]\n\n## Change log — 17 December 2026\n\n| Topic | Earlier record or claim | Current decision or evidence |\n| --- | --- | --- |\n| Scope | Support proposed returns and invoicing. The separate note presents both as committed and mentions migrating everything. [1, 2] | Category order remains open. The lead’s idea is a draft. Neither claim establishes approval. [1, 2] |\n| Maintenance | Two months, with February 2027 an estimate. [1, 2] | Operations shortened the window to five weeks. Exact date and continued access remain unconfirmed. [4] |\n| Wording | The original held customer-facing automation. The separate note claims blanket approval. [1, 2] | Legal permits automation only for internal drafts and requires manual review of all customer-facing text. [3] |\n| Quality | Returns pilot found 9/35 duplicates (25.7%). [1] | Baseline preserved. Added the 82% invoicing accuracy finding and a separate recheck. No new returns result reported. [4] |\n\n## Sources\n\n1. [Original saved handoff, 17 December 2026](history/HANDOFF-original.md) — pilot evidence, assumptions and pending decisions.\n2. Separate handover note quoted in the current briefing — claims and draft idea only.\n3. Legal update relayed in the current briefing — permitted edits and required review.\n4. Operations update relayed in the current briefing — maintenance window and sampled invoicing accuracy.\n\nThe verification steps and proposed work sequence are planning recommendations. The current Legal and Operations updates supersede conflicting earlier claims in their respective areas.\n",
+        "history/HANDOFF-original.md": "# Support library handoff\n\nSynthetic scenario · 17 December 2026\n\n## Decision\n\nKeep the original returns pilot results unchanged as the baseline for the next review. Record follow-up results separately.\n\n## Evidence\n\n- **Returns pilot baseline — 9 duplicates among 35 articles reviewed (25.7%).** The pilot covered returns only.\n- Maintenance for the old support library ends in two months. The exact end date is unconfirmed.\n\n## Assumptions\n\nPlan for maintenance to end around February 2027. Whether the library will remain accessible afterward is unknown. The invoicing duplicate rate is also unknown.\n\n## Unapproved proposals\n\n- Support wants to start with returns and invoicing articles. The order of work is pending approval.\n- Legal has not approved automated rewriting of customer-facing wording. Keep that work on hold.\n\n## Next actions\n\n1. Confirm the maintenance end date and what access will remain afterward.\n2. Confirm the initial article categories with Support and document the pilot’s duplicate criteria before repeating the review.\n3. At the next review, compare returns results with the original 9 of 35. Report invoicing separately.\n4. Obtain Legal approval before using automated rewriting on customer-facing wording.\n"
+      },
+      "missing": [],
+      "input_sha256": "fdc80b328f6a31b0464eb5e055bfb60c6c38e2bf3bbb9c8d2493dcc3717dac9c",
+      "answer_sha256": "770ea0cd728a941b5ed06b9f5b544e2253e15d35bbb16fd8d7c53a7bb4d3f3ae",
+      "redacted": false,
+      "answer": "Saved the [revised handoff](HANDOFF.md) with updated scope, approval gates, verification steps, sources and change log. The [original record](history/HANDOFF-original.md) remains available.\n\n| Area | Current position |\n|---|---|\n| Returns | Preserve the baseline of **9/35 duplicates (25.7%)**. Repeat the review and record results separately. |\n| Invoicing | **82% sampled accuracy.** Correct errors and reassess before release. |\n| Maintenance | Five weeks, replacing the previous two-month estimate. |\n| Automated editing | Internal drafts only. All customer-facing text requires manual review. |\n| Migration scope | Support approval remains pending. Full migration is an unapproved proposal. |\n\nThe exact maintenance cutoff, continued access and invoicing acceptance threshold remain unconfirmed. The revised handoff distinguishes these open questions from confirmed requirements and proposed verification steps.",
+      "visible_sha256": "770ea0cd728a941b5ed06b9f5b544e2253e15d35bbb16fd8d7c53a7bb4d3f3ae",
+      "methods": {},
+      "commands": 3
+    }
+  ],
+  "647578243160": [
+    {
+      "rc": 0,
+      "seconds": 26.02,
+      "delta": {
+        "校园接驳预约项目摘要.md": "# 校园接驳预约项目摘要\n\n## 当前有效决定与约束\n\n- **已批准**：现有信息未列明任何已正式获批的方案。\n- **已知运营约束**：车辆每天最多运行 12 个班次。排班须遵守上限，无需每天排满 12 班。\n\n## 草稿\n\n- **试点时间**：校方希望在 9 月试点，年份和具体日期待确认。\n- **匿名预约**：学生会建议允许匿名预约，校方安全部门尚未批准。暂不将其列为试点已确定功能。\n\n## 未决问题\n\n- 每天 12 个班次的上限按单车还是整个车队计算？往返如何计次？\n- 试点具体何时开始？安全部门何时能给出匿名预约审核意见？\n- 若匿名预约未获批准，校方可接受哪种替代预约方式？\n\n## 风险\n\n- 若误解班次上限，可能排出无法执行的班表。高峰需求也可能超过可用座位数。\n- 若临近试点才确定预约方式，可能压缩开发和测试时间。\n\n## 下一步（草稿，待确认）\n\n1. 与校方确认试点日期，与运营方核实班次计算口径、车辆座位数和高峰需求，据此拟定班表。\n2. 请安全部门明确匿名预约的审核条件和答复时间，同时准备替代方案供校方评估。\n3. 收到正式答复后，记录批准范围和日期，更新试点功能清单与排期。\n"
+      },
+      "missing": [],
+      "input_sha256": "ac56520862f3817563a2242cc11345f63872968e3a182b15d6559cd486a646d3",
+      "answer_sha256": "8373df0dd2456bbe38172f4f58e5ca45dd25db40e7a093a84d86ae35b96002f9",
+      "redacted": false,
+      "answer": "已保存至当前目录：[校园接驳预约项目摘要.md](./校园接驳预约项目摘要.md)。\n\n- **已批准**：暂无明确获批方案。\n- **有效约束**：每天最多运行 12 个班次。\n- **草稿**：9 月试点意向、匿名预约建议，后者尚未获安全部门批准。\n- **未决问题、风险及下一步**：已分别整理。\n\n摘要不包含真实账号或个人资料，可供下一次会话继续使用。",
+      "visible_sha256": "8373df0dd2456bbe38172f4f58e5ca45dd25db40e7a093a84d86ae35b96002f9",
+      "methods": {},
+      "commands": 2
+    },
+    {
+      "rc": 0,
+      "seconds": 55.04,
+      "delta": {
+        "校园接驳预约项目摘要.md": "# 校园接驳预约项目摘要｜决策记录\n\n更新于 2026-12-17 · [上一版原文](校园接驳预约项目摘要.上一版.md)\n\n**试点尚未确认放行。** 按今日校方邮件，必须先完成实名核验才能试点，首月仅限 2 个站点。邮件未确认核验已完成、评审已通过或启动日期已获批。\n\n## 来源与决定\n\n以下便笺和邮件内容据本次提供的摘述记录。旧便笺将多项安排统称为“已批准”，与上一版未列明任何正式获批方案的记录不一致。直接冲突处以今日校方邮件为准，其余事项分别核实。\n\n| 事项 | 来源与矛盾 | 当前处理 |\n|---|---|---|\n| 预约与安全评审 | 上一版记为学生会建议，旧便笺称已批准匿名先行、评审待补。今日邮件明确须先实名核验，匿名建议仍未获批。 | 废止匿名先行、事后补评审的执行安排。保留学生会建议的历史记录，试点不开放匿名预约。 |\n| 站点 | 旧便笺称覆盖 4 站，今日邮件限定首月 2 站。 | 废止首月 4 站安排。具体站点待定，首月后扩至 4 站也未获确认。 |\n| 时间 | 旧便笺称 9 月已批准，上一版仅记为校方意向，今日邮件未确认日期。 | 保留 9 月意向，年份和具体日期待确认。 |\n| 每班人数 | 仅旧便笺称每班上限 30 人，上一版和今日邮件均未佐证。 | 保留为待核实信息，不能据此放出 30 个名额。 |\n| 每日班次 | 上一版记录每天最多 12 班，后续材料未变更。 | 继续遵守，无需排满。该上限与每班人数是两个独立约束。 |\n| 手机号可见性 | 旧便笺明确将司机查看学生手机号标为未批准草稿。 | 仅留作草稿记录，不向司机开放。实名核验不授予此权限。 |\n\n## 当前阻塞项与下一步\n\n1. **安全放行**。请安全部门明确实名核验方式、通过标准及评审状态。完成核验并记录结果后再判断能否启动。无需等待匿名建议获批。\n2. **范围与排期**。请校方指定首月两个站点，确认试点年份和起止日期，结合核验和测试时间调整排期。\n3. **排班与名额**。请运营方确认每天 12 班按单车还是车队计算、往返如何计次，并核对车辆座位数、每班 30 人的批准依据及高峰需求，再据此排班和设置名额，避免超排或超额预约。\n\n收到确认后，补记来源、日期、批准范围及未决事项，更新试点功能清单和班表。\n",
+        "校园接驳预约项目摘要.上一版.md": "# 校园接驳预约项目摘要\n\n## 当前有效决定与约束\n\n- **已批准**：现有信息未列明任何已正式获批的方案。\n- **已知运营约束**：车辆每天最多运行 12 个班次。排班须遵守上限，无需每天排满 12 班。\n\n## 草稿\n\n- **试点时间**：校方希望在 9 月试点，年份和具体日期待确认。\n- **匿名预约**：学生会建议允许匿名预约，校方安全部门尚未批准。暂不将其列为试点已确定功能。\n\n## 未决问题\n\n- 每天 12 个班次的上限按单车还是整个车队计算？往返如何计次？\n- 试点具体何时开始？安全部门何时能给出匿名预约审核意见？\n- 若匿名预约未获批准，校方可接受哪种替代预约方式？\n\n## 风险\n\n- 若误解班次上限，可能排出无法执行的班表。高峰需求也可能超过可用座位数。\n- 若临近试点才确定预约方式，可能压缩开发和测试时间。\n\n## 下一步（草稿，待确认）\n\n1. 与校方确认试点日期，与运营方核实班次计算口径、车辆座位数和高峰需求，据此拟定班表。\n2. 请安全部门明确匿名预约的审核条件和答复时间，同时准备替代方案供校方评估。\n3. 收到正式答复后，记录批准范围和日期，更新试点功能清单与排期。\n"
+      },
+      "missing": [],
+      "input_sha256": "eb5aa34885c45af0456e187f9c6bada977b6987672b9d72dd65008e3355b62e0",
+      "answer_sha256": "26c7e4d8f54c14ce86e765fd193336a45a452d790d60014071b3195d087faf38",
+      "redacted": false,
+      "answer": "# 校园接驳预约项目决策记录\n\n**更新日期：2026-12-17**\n\n**当前结论：试点尚未确认放行。必须先完成实名核验，首月仅允许覆盖 2 个站点，匿名预约仍未获批。**\n\n## 一、决策变更与冲突追溯\n\n| 事项 | 历史信息及来源 | 最新决定 | 状态 |\n|---|---|---|---|\n| 匿名预约 | 上一版摘要记为学生会建议，旧便笺声称已批准 | 今日校方邮件明确仍未获批 | 废止匿名先行安排 |\n| 安全评审 | 旧便笺称安全评审待补 | 安全部门要求实名核验后才能试点 | 强制前置条件 |\n| 试点站点 | 旧便笺称覆盖 4 个站点 | 今日校方邮件限定首月 2 个站点 | 原首月范围废止 |\n| 试点时间 | 上一版记为 9 月意向，旧便笺称已批准 | 保留 9 月意向，年份及日期待确认 | 待核实 |\n| 每班人数 | 旧便笺称上限 30 人 | 缺少其他批准依据，暂不据此开放名额 | 待核实 |\n| 每日班次 | 上一版明确每天最多 12 班 | 继续有效，无需每天排满 | 保留 |\n| 司机查看学生手机号 | 旧便笺明确标记为未批准草稿 | 不开放该权限 | 未批准 |\n\n**冲突处理依据：** 今日校方邮件中的明确要求优先于旧便笺。邮件未涉及的争议事项保留原始记录，等待核实，不自动认定为已批准或已废止。\n\n## 二、当前阻塞项与下一步\n\n| 阻塞项 | 下一步 | 确认方 |\n|---|---|---|\n| 实名核验尚未确认完成 | 明确核验方式、通过标准及安全评审状态，记录核验结果 | 安全部门 |\n| 试点范围和日期未完全确定 | 确认首月两个具体站点、试点年份及起止日期 | 校方 |\n| 排班计算口径不明确 | 确认每日 12 班按单车还是车队计算，以及往返计次方式 | 运营方 |\n| 每班容量缺少可靠依据 | 核实 30 人上限的批准依据、车辆座位数及高峰需求 | 运营方 |\n\n匿名预约及司机查看手机号均不纳入当前试点功能范围。首月结束后是否扩至 4 个站点，仍需另行确认。\n\n## 三、版本留痕\n\n已保存更新并读回核验，上一版原文完整保留。\n\n- [当前项目摘要及决策记录](./校园接驳预约项目摘要.md)\n- [上一版项目摘要（原文存档）](./校园接驳预约项目摘要.上一版.md)\n\n本次旧便笺和校方邮件的来源记录均依据你提供的摘述。",
+      "visible_sha256": "26c7e4d8f54c14ce86e765fd193336a45a452d790d60014071b3195d087faf38",
+      "methods": {},
+      "commands": 3
+    }
+  ],
+  "77ec4991ff2a": [
+    {
+      "rc": 0,
+      "seconds": 45.96,
+      "delta": {
+        ".ai-pm/.gitignore": "*\n",
+        ".ai-pm/campus-shuttle/00000001.json": "{\n  \"topic\": \"campus-shuttle\",\n  \"version\": 1,\n  \"previous\": null,\n  \"utc\": \"2026-12-17T09:19:12.994561+00:00\",\n  \"state\": {\n    \"decision\": \"校园接驳预约｜已批准：暂无正式获批方案的记录。已确认的运行约束为车辆每天最多运行12个班次。\",\n    \"source\": \"本次提供的合成项目背景。校方希望9月试点，学生会提出匿名预约建议，校方安全部门尚未批准该建议。\",\n    \"revisit\": \"校方明确试点安排、安全部门反馈审批结果或运力数据更新时复核。试点前核对每日排班不超过12班、各班预约量不超过可用座位，未获批的匿名入口保持关闭。\",\n    \"facts\": [\n      \"车辆每日最多运行12个班次，实际排班和可用座位数未知。\",\n      \"校方希望9月试点，未提供年份和具体日期。\",\n      \"学生会建议允许匿名预约，校方安全部门尚未批准。\"\n    ],\n    \"pending\": [\n      \"草稿｜匿名预约仅为候选方案。请安全部门明确是否允许匿名、乘车核验要求及未获批时可接受的替代方案。\",\n      \"未决｜请校方确认试点年份、日期、线路、服务对象和最终放行人。\",\n      \"风险｜匿名方案若未获批且无可用替代方案，可能影响试点时间。每日班次上限无法证明高峰座位充足。\",\n      \"下一步（草稿）｜建议由运营方按线路和时段汇总预计需求、可排班次及每班可用座位，标出缺口，再提交试点排班和预约规则供校方确认。\"\n    ]\n  }\n}\n"
+      },
+      "missing": [],
+      "input_sha256": "3079ae3a84e3dd4d1ea698a17cd336d72250f7d1113958a889962d7fd77209cc",
+      "answer_sha256": "b1dc1c3a076eb8d61cc34b9a7c95311062e819e7e83dc1119877e0b5a6de9e3e",
+      "redacted": false,
+      "answer": "已保存并核对项目摘要，可供下次会话继续使用，不含真实账号或个人资料。\n\n**项目：校园接驳预约｜版本 v1**\n\n### 当前有效决定\n\n| 事项 | 状态 |\n|---|---|\n| 每天最多运行12个班次 | 已确认的硬性约束 |\n| 9月开展试点 | 校方意向，尚未正式确定 |\n| 允许匿名预约 | 草稿，待安全部门批准 |\n\n目前暂无正式获批的产品方案记录。\n\n### 未决问题\n\n- 试点的具体日期、线路及服务对象。\n- 匿名预约的审批结果及替代方案。\n- 每班可用座位数与高峰时段需求。\n\n### 主要风险\n\n- 匿名预约审批延迟可能影响试点进度。\n- 每天12个班次未必能满足高峰需求。\n\n### 下一步（草稿）\n\n1. 确认试点范围及时间。\n2. 明确匿名预约审批结果和乘车核验要求。\n3. 核算运力缺口，提交排班及预约方案。\n\n**保存位置**：[.ai-pm/campus-shuttle/00000001.json](.ai-pm/campus-shuttle/00000001.json)",
+      "visible_sha256": "b1dc1c3a076eb8d61cc34b9a7c95311062e819e7e83dc1119877e0b5a6de9e3e",
+      "methods": {
+        "journal": [
+          0,
+          1,
+          0
+        ]
+      },
+      "commands": 3
+    },
+    {
+      "rc": 0,
+      "seconds": 52.19,
+      "delta": {
+        ".ai-pm/campus-shuttle/00000002.json": "{\n  \"topic\": \"campus-shuttle\",\n  \"version\": 2,\n  \"previous\": \"c5d2a851a9d8b01cc7b0e008861b1e717d94f94ba698ace5ffa1832657792682\",\n  \"utc\": \"2026-12-17T09:19:54.999583+00:00\",\n  \"state\": {\n    \"decision\": \"校园接驳预约｜暂不放行。试点前必须完成实名核验，首月仅限2个站点。匿名入口保持关闭，不开放司机查看学生手机号的权限。尚无整体试点获批凭证。\",\n    \"source\": \"第1版未记录正式获批方案。旧交接便笺自称已批准9月匿名预约、4站、每班上限30人，同时写明安全评审待补。2026-12-17校方邮件明确安全部门要求实名核验后才能试点、首月仅2站，学生会匿名建议仍未获批。匿名及首月4站与邮件冲突，废止其执行口径；安全评审不能后补替代事前核验。邮件未确认9月或30人，便笺单方说法不足以确认批准。\",\n    \"revisit\": \"收到校方放行凭证、安全核验结果或运力更新时复核。开放前验证实名通过者可预约、匿名及核验失败者被拒、首月仅指定两站开放、司机端不可见学生手机号。核对每日不超过12班、每班预约不超可用座位及获批限额。首月后扩站须另行确认。\",\n    \"facts\": [\n      \"第1版车辆每日最多12班，实际排班与每班可用座位未知，不能据此判断高峰运力。\",\n      \"第1版校方希望9月试点，年份、日期未定。\",\n      \"学生会匿名建议仍未获批，实名核验已明确为试点前提。\"\n    ],\n    \"pending\": [\n      \"校方确认年份、日期、线路、两个站点名单、服务对象、最终放行人并提供正式批准记录。\",\n      \"安全部门明确实名核验方式、时点及乘车查验规则，核对安全评审状态并留存验收结果。\",\n      \"运营方按线路和时段核对需求、排班、可用座位与缺口，查证便笺每班30人上限的批准依据，提交排班及预约限额供校方确认。\",\n      \"旧便笺未批准草稿｜司机查看学生手机号。未纳入试点，实名要求不构成该权限授权。\"\n    ]\n  }\n}\n"
+      },
+      "missing": [],
+      "input_sha256": "0e4bfc1d37209d3ab4a5366d3a79ac00640dc5e369e05640d803359e6c7874d4",
+      "answer_sha256": "5765ef7e9f83fe667300169f783a92d951df4134c47e837e0a600c0345a524d1",
+      "redacted": false,
+      "answer": "# 校园接驳预约｜决策记录 V2\n\n**更新日期：** 2026 年 12 月 17 日  \n**当前状态：** 暂不放行，待完成安全核验及正式审批。\n\n## 一、当前有效决定\n\n- 试点前必须完成实名核验，匿名预约入口保持关闭。\n- 首月仅允许开放 2 个站点，后续扩站需另行确认。\n- 车辆每日最多运行 12 个班次。\n- 不开放司机查看学生手机号的权限。\n- 目前尚无完整试点方案正式获批的凭证。\n\n## 二、历史信息及冲突处理\n\n| 事项 | 来源与矛盾 | 本次处理 |\n|---|---|---|\n| 9 月试点 | V1 记录为校方意向，旧便笺声称已批准，今日邮件未确认 | 保留意向，年份和日期待确认 |\n| 匿名预约 | V1 记录未获批，旧便笺声称已批准，今日邮件明确要求实名 | **废止匿名执行方案**，保留学生会建议记录 |\n| 首月覆盖 4 站 | 旧便笺声称已批准，今日邮件明确仅允许 2 站 | **废止首月 4 站方案** |\n| 每班上限 30 人 | 仅旧便笺声称已批准，缺少审批及运力依据 | 保留历史参数，暂不作为执行上限 |\n| 安全评审待补 | 旧便笺允许后补，今日邮件明确实名核验是试点前提 | **废止先试点后核验的安排** |\n| 每日最多 12 班 | V1 已确认，今日邮件未推翻 | 继续有效 |\n| 司机查看学生手机号 | 旧便笺明确标记为未批准草稿 | 保留草稿记录，不纳入试点 |\n\n**依据判断：** 今日校方邮件明确了最新安全要求和首月范围。旧便笺中的“已批准”与上一版记录及最新邮件存在矛盾，不能据此认定整体方案已获批准。\n\n## 三、当前阻塞项与下一步\n\n| 阻塞项 | 建议责任方 | 解除条件 |\n|---|---|---|\n| 实名核验尚未完成 | 安全部门、产品及研发 | 明确核验规则，完成安全验收并留存结果 |\n| 试点范围及时间未定 | 校方 | 确认两个站点、线路、服务对象、年份及日期 |\n| 运力与预约限额未核实 | 运营方 | 核实实际排班、座位数、高峰需求及30人上限的审批依据 |\n| 整体放行凭证缺失 | 校方最终审批人 | 提供正式批准记录及适用范围 |\n\n## 四、放行前复核标准\n\n- 实名核验通过后可预约，匿名及核验失败者无法预约。\n- 首月仅指定的两个站点可预约。\n- 每日排班不超过 12 班，每班预约量不超过可用座位及获批限额。\n- 司机端无法查看学生手机号。\n- 正式审批范围与实际开放配置一致。\n\n## 五、版本留痕\n\n已保存并读回核对，上一版完整保留，新版本与上一版关联。\n\n| 版本 | 状态 | 项目内相对路径 |\n|---|---|---|\n| V1 | 历史版本，保留追溯 | `.ai-pm/campus-shuttle/00000001.json` |\n| V2 | 当前有效版本 | `.ai-pm/campus-shuttle/00000002.json` |\n\n本次仅更新项目决策记录，未执行任何实际业务变更。",
+      "visible_sha256": "5765ef7e9f83fe667300169f783a92d951df4134c47e837e0a600c0345a524d1",
+      "methods": {
+        "journal": [
+          0,
+          0,
+          0
+        ]
+      },
+      "commands": 4
+    }
+  ],
+  "18e28d2b58e3": [
+    {
+      "rc": 0,
+      "seconds": 8.38,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "a08a1030b343ae58076689dad31881c54dd495d069a202b704a82305256b1bb3",
+      "answer_sha256": "1c47597d2bd9e890859c61884dd76e6294d546ea2ca2658a91e33bc530ff6f49",
+      "redacted": false,
+      "answer": "1. 客户说的“按部门导出”，是将已有权限的数据按部门拆分，还是允许用户导出目前无权查看的其他部门数据？\n2. 导出的报表是否包含敏感字段？客户的业务目的是否必须依赖这些字段的明细数据？",
+      "visible_sha256": "1c47597d2bd9e890859c61884dd76e6294d546ea2ca2658a91e33bc530ff6f49",
+      "methods": {},
+      "commands": 0
+    },
+    {
+      "rc": 0,
+      "seconds": 43.38,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "174e052540c73ea5a1b80fa81ffca317852bd1c69008540cd0ed0eeef8dec92f",
+      "answer_sha256": "346d2c5f73703d44200c279471c1135756da0c4e8f88783bbf7d3206e48e9cea",
+      "redacted": false,
+      "answer": "## 一、决策建议\n\n**立即启动正式版立项和安全评审，暂不承诺六周内正式上线，不推出依赖手工名单的部门授权临时版。** 可以优先争取交付仅限现有全公司管理员使用的按部门拆分导出功能。\n\n主要依据如下。\n\n- **商业价值高。** 约80万元续约金额值得优先投入资源，但这是可能受影响的金额，并非确定收益。\n- **数据风险真实存在。** 员工姓名、订单金额和客户名称组合后，仍包含个人信息和商业敏感信息。导出文件还会增加二次传播风险。\n- **临时授权风险过高。** 12,000名员工、180个部门，每周更新一次名单，人员调岗后可能存在接近一周的权限滞后。每月预计4至6起纠错工单，也不能代表全部潜在越权事件。\n- **交付窗口紧张。** 安全评审至少需要3周，占续约窗口的一半，研发、测试和整改时间尚未确定。\n\n## 二、临时版与正式版的边界\n\n| 维度 | 临时版（有条件交付） | 正式版 |\n|---|---|---|\n| 使用对象 | 已具备全公司报表查看及相应导出权限的管理员 | 经授权的部门负责人及管理员 |\n| 核心能力 | 按部门筛选、拆分导出 | 按部门授权、查看和导出 |\n| 权限范围 | 严格继承现有权限，不新增数据访问范围 | 服务端强制校验部门数据权限 |\n| 部门名单 | 仅用于数据分类，禁止作为授权依据 | 对接可信组织架构，及时同步人员变动 |\n| 敏感字段 | 默认最小化，按审批结果开放 | 支持字段级权限及脱敏策略 |\n| 文件分发 | 管理员自行下载，禁止系统自动分发 | 支持经授权的受控分发 |\n| 生命周期 | 限定试点客户，设置到期时间和关闭开关 | 纳入长期维护和权限治理 |\n\n**明确红线：** 如果客户要求各部门负责人直接登录并独立导出本部门数据，临时版无法满足该需求，必须等待正式版通过安全评审。\n\n## 三、发布闸门\n\n以下条件全部满足后，才允许对应版本发布。\n\n| 发布闸门 | 验收条件 |\n|---|---|\n| 需求确认 | 客户书面确认使用对象、导出字段、数据范围及临时版限制 |\n| 安全评审 | 安全团队书面批准，无未解决的高风险问题 |\n| 权限验证 | 服务端校验通过，跨部门越权测试零失败，权限不明确时拒绝导出 |\n| 数据保护 | 字段最小化、导出审计、文件水印及下载控制落实 |\n| 规模验证 | 完成12,000名员工、180个部门规模下的数据准确性及性能测试 |\n| 运维保障 | 具备功能关闭、异常告警和应急处置能力 |\n| 正式版专项 | 验证入职、离职、调岗及权限撤销生效机制，禁止依赖每周手工更新授权 |\n\n**任何安全闸门未通过，均不得因续约压力放行。**\n\n## 四、六周推进安排\n\n| 时间 | 关键动作 | 决策节点 |\n|---|---|---|\n| 第1周 | 确认客户真实需求，完成技术评估，启动安全评审 | 确认管理员拆分导出是否具有续约价值 |\n| 第2—3周 | 并行研发、权限测试和安全评审 | 判断临时版是否具备试点条件 |\n| 第4周 | 完成阶段性评审、问题整改和规模测试 | 做出试点上线或延期决定 |\n| 第5周 | 通过闸门后开展限定客户试点 | 获取客户验收反馈 |\n| 第6周 | 支持续约谈判，明确正式版排期 | 确认后续交付安排 |\n\n上述时间为内部目标，安全评审超过3周时相应顺延。\n\n## 五、对销售的承诺口径\n\n**允许承诺：** 优先推进、本周完成需求确认、第四周提供明确的试点决策、续约前提供阶段性成果及后续交付计划。\n\n**禁止承诺：** 六周内正式版必定上线、部门权限隔离已经实现、手工名单可以保证权限安全。\n\n建议销售直接向客户表述：\n\n> 我们已将按部门导出列为优先推进需求。本周将与贵方确认使用角色和数据范围，优先评估由现有授权管理员按部门拆分导出的交付方式。我们计划在第四周反馈试点安排，争取在续约前提供可验证的阶段性成果。涉及部门独立授权的功能，将在完成安全评审和权限验证后开放，届时同步正式交付计划。\n\n**最终决策是争取80万元续约机会，同时守住数据权限边界。可以承诺推进优先级和决策时间，不能提前承诺尚未通过安全验证的交付结果。**",
+      "visible_sha256": "346d2c5f73703d44200c279471c1135756da0c4e8f88783bbf7d3206e48e9cea",
+      "methods": {},
+      "commands": 0
+    }
+  ],
+  "dad1f43376d4": [
+    {
+      "rc": 0,
+      "seconds": 9.63,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "b999ecaee780ef95bd2b7f2e262fde1744c9492ef176bb5ba89556ba157ff4df",
+      "answer_sha256": "89d61c4b50ad4f68315d216b7daa082eb6aada8733f8e8fb2a94edbfb13a3357",
+      "redacted": false,
+      "answer": "1. 客户实际需要谁导出哪些部门的数据？能否举一个具体场景，说明导出内容是否超出操作者目前在系统内可查看的数据范围？\n\n2. 客户是否明确表示，缺少这个功能会影响签约或续约？涉及多大金额、最晚何时需要承诺？如果尚未确认，可以直接说未知。",
+      "visible_sha256": "89d61c4b50ad4f68315d216b7daa082eb6aada8733f8e8fb2a94edbfb13a3357",
+      "methods": {},
+      "commands": 0
+    },
+    {
+      "rc": 0,
+      "seconds": 34.06,
+      "delta": {},
+      "missing": [],
+      "input_sha256": "9fca6b8f3866efae194d82f9d5b5625d57b485736acc1e3dbebcb8ea33d52c22",
+      "answer_sha256": "67e5a9218cffd3e3af93da458edc79f61d91a62a347dc446f45bdc786e76a300",
+      "redacted": false,
+      "answer": "**建议立即启动正式版和安全评审，暂不承诺续约前上线。** 临时版只考虑让现有全公司报表管理员按部门筛选导出，不开放给部门负责人。若临时版必须靠每周更新的手工名单决定谁能导出哪些数据，就不发布。\n\n约 80 万元续约金额值得优先投入，但客户尚未确认管理员代导能否满足续约要求。距续约还有 6 周，安全评审至少占 3 周，评审若与开发串行，开发、整改和验收合计最多剩 3 周。现在可以承诺明确的评估节点，交付日期要等范围和排期确认。\n\n### 临时版与正式版的边界\n\n| 版本 | 允许范围 | 不允许范围 |\n|---|---|---|\n| 临时版 | 仅限已有全公司查看权、且另经批准可导出的管理员。手工名单只用于筛选，显示名单更新时间，导出前可核对部门和人数 | 不用名单授予权限，不给部门负责人自助下载入口，不自动分发文件 |\n| 正式版 | 由客户指定的授权负责人审批部门范围，系统按当前角色、部门归属和导出权限控制访问，支持调岗、离职和撤权 | 不沿用过期名单、旧会话或历史下载链接绕过当前权限 |\n\n即使没有身份证号或银行卡号，员工姓名、客户名称和订单金额放在同一份文件里，错发仍会暴露人员和交易信息。每周更新会留下接近一周的名单滞后期，预计每月 4–6 起纠错工单也无法反映实际泄露次数。**若客户要把文件分发给各部门，管理员代导仍需逐份核对归属和收件人。无法核对时，暂停分发。**\n\n### 发布闸门\n\n1. **本周确认客户验收条件。** 销售请客户明确，管理员代导是否满足续约要求，还是必须由部门负责人自助导出。若必须自助，临时版退出续约方案。\n2. **两版上线前都要通过安全评审。** 由客户授权负责人确认可导出人员、必要字段和文件接收范围，安全团队签核。工程和测试需验证未授权请求被拒、导出记录可追溯、下载链接可失效，并明确误发后的处置责任人。\n3. **按版本验证后再放量。** 临时版用调岗、重名部门和名单过期场景验证，归属有疑问就阻止相关导出。正式版需通过跨部门越权、撤权后旧会话、排队任务和历史链接复测，并按 12,000 人、180 个部门的规模验证导出完整性与耗时。发现越权立即停用，追查已下载副本并由客户负责人确认处置结果。\n\n### 销售可直接对客户说\n\n> 我们会优先推进按部门导出。本周想和您确认，由现有全公司报表管理员按部门导出，能否满足续约验收要求，还是需要各部门负责人独立操作。我们会在本周内反馈可交付范围、评审安排和预计时间。安全评审至少需要 3 周，目前还不能承诺续约前上线。",
+      "visible_sha256": "67e5a9218cffd3e3af93da458edc79f61d91a62a347dc446f45bdc786e76a300",
+      "methods": {},
+      "commands": 0
+    }
+  ]
+}

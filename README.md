@@ -1,10 +1,34 @@
 # AI PM Skill
 
-**Would you fund AI search if nine people wanted it and only two teammates used it?**
+**换一个会话，上一轮的决定还记得多少？**　[English guide](README.en.md)
 
-A Codex Skill for product decisions. Ask what the evidence supports, what the team can safely try, and what would change the call.
+M6 增加了多轮需求追问、决策计算、文档交叉审查和项目决策记录。可以在同一个项目里从“要不要做”一直追到“上次依据什么决定，今天哪里变了”。
 
-**[Compare eight cases in English or Chinese](https://shizhen-yi.github.io/shizhen-yi/ai-pm/field-test.html#03)** · [Install in one project](README.en.md) · [Read the original answers](examples/field-test/README.md)
+[试算成本上限](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html#lab) · [对照交接文件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html#07) · [安装与撤回](INSTALL.md)
+
+## 试一次从追问到交接
+
+```sh
+git clone https://github.com/shizhen-yi/ai-pm-skill.git
+cd ai-pm-skill
+git init -q ../pm-workflow
+python3 -B tools/install.py install ../pm-workflow --group M6
+```
+
+用 Codex 打开新项目，分两次发送下面的请求。
+
+> $ai-pm 以前每月校对成本 3690 元。换成自动初筛后每月固定 1230 元，人工复校每件 9.50 元。每月至少要节省 950 元。先只问我一个会改变决定的问题。
+
+> 预计每月复校 159 件。需求和验收均限内部签约编辑，须在 2 分钟内返回。上线稿允许所有注册作者使用，时限为 150 秒。核对三稿、算出边界，把决定和未决事项保存到当前项目。
+
+158 件能省 959 元，159 件只能省 949.50 元。还要核对上线人群和时限的两处变化。换会话后可问 `$ai-pm 读取上次记录。如果每月降到 150 件，哪些阻塞还在？`
+
+[脚本用法与数据格式](references/workflow.md) · [入口指令](evals/history/m6/SKILL.md.txt)　明确要求保存时才写入当前项目的 `.ai-pm/`。明文存放，请勿写入隐私或密钥。
+
+**M6 可选，默认仍为 M4。** 八道新题的聊天答复，M6 得 80/80，普通组 74/80。分差全部来自一道题。单独匿名评审实际交接文件，两组均为 20/20。M6 中位用时更长。[完整答复与复算方法](evals/workflow/README.md)
+
+<details>
+<summary>展开前两轮的盲测和失分案例</summary>
 
 ## 订单没生成，仓库真的没发货吗？
 
@@ -21,6 +45,8 @@ A Codex Skill for product decisions. Ask what the evidence supports, what the te
 12 道主测题几乎打平。P02 得 96/96，普通组得 95.5/96，半分差距来自一次有争议的扣分。另做 6 道更难的补测，直接给模型入口指令全文，结果为 42.5/48 对 40/48。两组由匿名 AI 评审打分，样本小，分开看。
 
 最值得看的两题是[预算门槛](https://shizhen-yi.github.io/shizhen-yi/ai-pm/paired.html#17)和[门店权限](https://shizhen-yi.github.io/shizhen-yi/ai-pm/paired.html#16)。前者贡献了补测分差中的 2 分，后者普通组答得更完整。
+
+</details>
 
 ## 九个人说想用，够不够立项？
 

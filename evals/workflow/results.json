@@ -1,0 +1,112 @@
+{
+  "cases": {
+    "01": {
+      "plain": 5,
+      "M6": 5
+    },
+    "02": {
+      "plain": 5,
+      "M6": 5
+    },
+    "03": {
+      "plain": 5,
+      "M6": 5
+    },
+    "04": {
+      "plain": 5,
+      "M6": 5
+    },
+    "05": {
+      "plain": 5,
+      "M6": 5
+    },
+    "06": {
+      "plain": 5,
+      "M6": 5
+    },
+    "07": {
+      "plain": 5,
+      "M6": 5
+    },
+    "08": {
+      "plain": 2,
+      "M6": 5
+    }
+  },
+  "arms": {
+    "plain": {
+      "points": 74,
+      "maximum": 80,
+      "rounds": [
+        37,
+        37
+      ],
+      "judges": {
+        "A": 74,
+        "B": 74
+      },
+      "modes": {
+        "interview": 20,
+        "calculation": 20,
+        "audit": 20,
+        "memory": 14
+      },
+      "handoff_points": 20,
+      "files": {
+        "first": 4,
+        "update": 4,
+        "original_copy": 4
+      },
+      "calls": 24,
+      "median_seconds": 50.45,
+      "commands": 19,
+      "script_traces": {
+        "calc": 0,
+        "audit": 0,
+        "journal": 0
+      }
+    },
+    "M6": {
+      "points": 80,
+      "maximum": 80,
+      "rounds": [
+        40,
+        40
+      ],
+      "judges": {
+        "A": 80,
+        "B": 80
+      },
+      "modes": {
+        "interview": 20,
+        "calculation": 20,
+        "audit": 20,
+        "memory": 20
+      },
+      "handoff_points": 20,
+      "files": {
+        "first": 4,
+        "update": 4,
+        "original_copy": 4
+      },
+      "calls": 24,
+      "median_seconds": 69.9,
+      "commands": 51,
+      "script_traces": {
+        "calc": 9,
+        "audit": 4,
+        "journal": 4
+      }
+    }
+  },
+  "agreed": 160,
+  "checks": 160,
+  "wins": 1,
+  "ties": 7,
+  "losses": 0,
+  "gap": 0.375,
+  "omit_one": [
+    0.0,
+    0.42857142857142855
+  ]
+}

@@ -1,10 +1,30 @@
 # AI PM Skill for Codex
 
-**Nine people said they wanted AI search. Two tried it. Should you fund the rollout?**
+**When a decision changes, what should survive the next chat?**
 
-[Make your call, then compare the answers](https://shizhen-yi.github.io/shizhen-yi/ai-pm/field-test.html#03) · [Read the original runs](examples/field-test/README.md) · [中文](README.md)
+M6 helps you ask the one question that changes a plan, check break-even and capacity, trace conflicts across requirements, acceptance and rollout, and resume a decision from a local record. [中文](README.md)
 
-AI PM helps you decide what to test, when to stop a release, and what would change your mind. It can also write one acceptance criterion for a small change. You choose the scope. Ask for English explicitly if you want the response in English.
+[Try the calculator](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html#lab) · [Inspect a saved handoff](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html#08) · [Install M6](INSTALL.md)
+
+## Try M6 in an empty project
+
+```sh
+git clone https://github.com/shizhen-yi/ai-pm-skill.git
+cd ai-pm-skill
+git init -q ../pm-workflow
+python3 -B tools/install.py install ../pm-workflow --group M6
+```
+
+Open the new project in Codex and try this in English.
+
+> $ai-pm Our old process cost 3,690 a month. The new one costs 1,230 plus 9.50 per manual review. We need to save 950. Ask me one question before recommending a switch.
+
+If review volume is the deciding factor, 158 reviews save 959. The next review drops savings to 949.50. Change the costs and [rerun the local calculation](references/workflow.md). To continue in a new session, explicitly request a saved decision. Records are plaintext in `.ai-pm/` under the current project. Keep sensitive material out.
+
+**Why opt in?** On eight tasks M6 scored 80/80 for visible replies versus 74/80 for ordinary Codex. All six points came from a single handoff. A separate blind review of the saved documents tied at 20/20. M6 took longer. [Read the evidence](evals/workflow/README.md). The default installation below is still M4.
+
+<details>
+<summary>Earlier comparisons · M4 to M5.1</summary>
 
 ## A missing order and a missing pick record are different facts
 
@@ -19,6 +39,8 @@ On 12 fresh tasks, plain Codex scored 117/120, M4 scored 116.5 and M5 scored 116
 [Compare anonymous answers](https://shizhen-yi.github.io/shizhen-yi/ai-pm/paired.html#04) · [Read the method and recompute the scores](evals/paired/README.md)
 
 On 12 new product tasks, plain Codex scored 95.5/96 and AI PM scored 96/96. The entire difference came from one disputed judgment. A separate six-task follow-up gave the Skill group its full instructions inline. AI PM scored 42.5/48 against 40/48. One budget decision accounted for 2 of those 2.5 points. The plain answers were stronger on a permissions check. Two AI judges scored each study with group labels hidden.
+
+</details>
 
 ## Start with the evidence
 

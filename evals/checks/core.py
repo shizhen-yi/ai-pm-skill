@@ -186,7 +186,14 @@ M3_ENTRY = E / 'history/fe7d472/SKILL.md.txt'
 CURRENT = 'M4'
 # Optional snapshots share nine immutable files with the default.
 VARIANTS = {"M5": E / "history/m5", "M5.1": E / "history/m5.1"}
+VARIANTS["M6"] = E / "history/m6"
 AVAILABLE = (CURRENT, *VARIANTS)
+EXTRAS = ["scripts/calc.py", "scripts/audit.py", "scripts/journal.py", "references/workflow.md"]
+
+
+def runtime_files(group):
+    return FILES + EXTRAS if group == "M6" else FILES
+
 
 def runtime_path(name, group):
     if group == 'M1':
@@ -229,7 +236,7 @@ def check():
     for version, folder in VARIANTS.items():
         alternate = data(folder / 'candidate.lock.json')
         need(alternate['version'] == version and alternate['files'] == {
-            f: digest(runtime_path(f, version).read_bytes()) for f in FILES
+            f: digest(runtime_path(f, version).read_bytes()) for f in runtime_files(version)
         }, version + ' runtime drift')
     from .blind import checks_for
     rules={i:checks_for(get_case(i)[1]) for i in IDS}
