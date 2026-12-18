@@ -1,10 +1,14 @@
 # AI PM Skill
 
-**换一个会话，上一轮的决定还记得多少？**　[English guide](README.en.md)
+**多复校一件稿子，AI 初筛还值得做吗？**　[English guide](README.en.md)
 
 M6 增加了多轮需求追问、决策计算、文档交叉审查和项目决策记录。可以在同一个项目里从“要不要做”一直追到“上次依据什么决定，今天哪里变了”。
 
-[试算成本上限](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html#lab) · [对照交接文件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html#07) · [安装与撤回](INSTALL.md)
+[试算 158 件和 159 件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab) · [对照交接文件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#07) · [安装与撤回](INSTALL.md)
+
+[![每月 158 件复校节省 959 元。到 159 件只节省 949.50 元，低于 950 元目标。](docs/boundary-zh.svg)](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab)
+
+把节省目标从 950 元改成 949.50 元，看看哪条结论变了。试算留在浏览器里，不调用模型。
 
 [五日交班模拟](https://shizhen-yi.github.io/shizhen-yi/ai-pm/continuity.html#d3)里，周三撤回的是发送许可，周四才更换预约。普通组、M4、M6 的 30 份记录都一次通过字段检查。周五的六份交接都没写清上线后的检查时点。[查原件与复算](evals/continuity/README.md)
 

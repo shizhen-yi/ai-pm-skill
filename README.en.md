@@ -1,10 +1,14 @@
 # AI PM Skill for Codex
 
-**When a decision changes, what should survive the next chat?**
+**Would one more manual review put an AI pilot below its savings target?**
 
 M6 helps you ask the one question that changes a plan, check break-even and capacity, trace conflicts across requirements, acceptance and rollout, and resume a decision from a local record. [中文](README.md)
 
-[Try the calculator](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html#lab) · [Inspect a saved handoff](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html#08) · [Install M6](INSTALL.md)
+[Compare 158 and 159 reviews](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [Inspect a saved handoff](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#08) · [Install M6](INSTALL.md)
+
+[![At 158 reviews the sample saves 959 currency units. At 159 it saves 949.50, below the 950-unit target.](docs/boundary-en.svg)](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab)
+
+Change the minimum saving from 950 to 949.50. Which recommendation changes? The calculator runs locally.
 
 [Five handoffs](https://shizhen-yi.github.io/shizhen-yi/ai-pm/continuity.html#d3) follow a booking through a message recall and a replacement. All 30 files passed on the first try across plain, M4 and M6. All six final notes left the timing of post-launch checks unclear. [Inspect the evidence and replay](evals/continuity/README.md)
 
