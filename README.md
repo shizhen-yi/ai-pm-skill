@@ -1,6 +1,6 @@
 # AI PM Skill
 
-**多复校一件稿子，AI 初筛还值得做吗？**　[English guide](README.en.md)
+**多复校一件稿子，AI 初筛还值得做吗？**　[Try 158 vs 159 reviews in English](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [English README](README.en.md)
 
 M6 增加了多轮需求追问、决策计算、文档交叉审查和项目决策记录。可以在同一个项目里从“要不要做”一直追到“上次依据什么决定，今天哪里变了”。
 
