@@ -21,7 +21,7 @@ In the same chat, without selecting the skill again, send this follow-up.
 | 159 | 949.50 | −0.50 | Fix audience and deadline |
 | 158 | 959.00 | +9.00 | Same two fixes |
 
-The budget flips because `3690 − 1230 − 159 × 9.50 = 949.50` and a single review costs 9.50. The draft still needs to say **staff editors only** and **within 120 seconds**. Ask where each number came from if the model recommends launching. For a deterministic check, [run the same case from the repository root](../../README.en.md#see-what-one-fewer-review-changes).
+The budget flips because `3690 − 1230 − 159 × 9.50 = 949.50` and a single review costs 9.50. The draft still needs to say **staff editors only** and **within 120 seconds**. Ask where each number came from if the model recommends launching. To [check it locally](../../README.en.md), run `python3 -I -B tools/try_review.py` from the repository root, then repeat with `--reviews 158`.
 
 ## Did the full skill reach the model endpoint?
 
