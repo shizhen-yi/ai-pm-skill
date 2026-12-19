@@ -9,6 +9,13 @@ managers, or another project.
 `.agents/skills/ai-pm`。它不接受外部运行包路径，也不会修改全局 Codex 配置、
 包管理器或其他项目。
 
+To test a decision without installing anything, use the [offline comparison](docs/review.md).
+If a generic Skill manager has already placed files at the destination, use a
+separate project for this installer. It cannot manage or remove those copies.
+
+只想试跑一次，可以直接[离线复核](docs/review.md)。如果已用通用 Skill
+管理器复制过文件，请另选空项目试装。这个安装器不会接管或删除其他工具复制的文件。
+
 ## Check and pack / 检查与导出
 
 Use Python 3.9+ at the repository root.
@@ -71,9 +78,17 @@ manifest, a changed file, an empty pre-existing target, or a symlink in any
 path component stops the command without overwriting anything. Running the
 same command again is safe when every recorded file is unchanged.
 
+On macOS only, the installer accepts the system aliases `/tmp` and `/var` after
+checking that they lead directly to `/private/tmp` and `/private/var`.
+It still checks the remaining path for links. A relative sibling project
+such as `../pm-workflow` is supported.
+
 目标项目必须已经存在且不是符号链接。缺少 `.agents/skills/ai-pm` 时会创建。
 如果目标已有同名目录但没有本工具清单、文件被改过、已有空目录或任一路径段
-出现符号链接，命令会停止，不覆盖任何内容。文件未变化时重复执行是幂等的。
+出现符号链接，命令会停止，不覆盖任何内容。文件未变化时可重复执行。
+
+macOS 上会先核实 `/tmp` 和 `/var` 分别指向系统的 `/private/tmp` 和
+`/private/var`。仍会检查其余路径中的符号链接，支持 `../pm-workflow` 这样的同级目录。
 
 查看状态：
 

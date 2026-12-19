@@ -10,6 +10,21 @@ M6 helps you ask the one question that changes a plan, check break-even and capa
 
 Change the minimum saving from 950 to 949.50. Which recommendation changes? The calculator runs locally.
 
+## See what one fewer review changes
+
+From the repository root, run the same case twice with Python 3.9+. No Codex setup, account or Python packages are needed.
+
+```sh
+python3 -I -B tools/try_review.py
+python3 -I -B tools/try_review.py --reviews 158
+```
+
+At 159 reviews, savings fall short by 0.50. At 158, savings exceed the target by 9.00. **The release draft still needs work.** It opens access to all registered authors and allows 150 seconds where the requirements specify 120. The report points to each source line.
+
+[Edit a sample input](examples/review-input.json) · [Use your own figures and requirements](docs/review.md) · [中文运行示例](README.md)
+
+This exercise uses the M6 calculator and document checker without calling a model. For agent instructions, the default installer selects M4. Choose M6 explicitly to include the workflow tools. The Skill instructions are primarily in Chinese. Ask for replies in English.
+
 [Five handoffs](https://shizhen-yi.github.io/shizhen-yi/ai-pm/continuity.html#d3) follow a booking through a message recall and a replacement. All 30 files passed on the first try across plain, M4 and M6. All six final notes left the timing of post-launch checks unclear. [Inspect the evidence and replay](evals/continuity/README.md)
 
 ## Try M6 in an empty project
@@ -24,11 +39,13 @@ python3 -B tools/install.py install ../pm-workflow --group M6
 python3 -B tools/install.py status ../pm-workflow
 ```
 
-Open the new project in Codex and try this in English.
+Open the new project in Codex. Send the following requests in two turns.
 
-> $ai-pm Our old process cost 3,690 a month. The new one costs 1,230 plus 9.50 per manual review. We need to save 950. Ask me one question before recommending a switch.
+> $ai-pm Our old process cost 3,690 a month. The new one costs 1,230 plus 9.50 per manual review. We need to save 950. Ask me one question before recommending a switch. Reply in English.
 
-If review volume is the deciding factor, 158 reviews save 959. The next review drops savings to 949.50. Change the costs and [rerun the local calculation](references/workflow.md). To continue in a new session, explicitly request a saved decision. Records are plaintext in `.ai-pm/` under the current project. Keep sensitive material out.
+> We expect 159 manual reviews. The requirements and acceptance notes limit access to staff editors with a two-minute deadline. The rollout draft includes all registered authors and allows 150 seconds. Check the three documents and calculate the review limit. Leave me a draft without saving anything.
+
+At 158 reviews the pilot saves 959. The next review drops savings to 949.50. Change the costs and [rerun the local calculation](references/workflow.md). To continue in a new session, explicitly request a saved decision. Records are plaintext in `.ai-pm/` under the current project. Keep sensitive material out.
 
 **Why opt in?** On eight tasks M6 scored 80/80 for visible replies versus 74/80 for ordinary Codex. All six points came from a single handoff. A separate blind review of the saved documents tied at 20/20. M6 took longer. [Read the evidence](evals/workflow/README.md). The default installation below is still M4.
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 from typing import NoReturn
 from pathlib import Path
@@ -24,6 +25,14 @@ ALLOWED_DIRS = {
     ".agents/skills/ai-pm/agents",
     ".agents/skills/ai-pm/references",
     ".agents/skills/ai-pm/scripts",
+}
+
+# macOS exposes these two directories through system symlinks.  They are the
+# only symlinked path prefixes that may be translated; every later component
+# remains subject to the normal lexical symlink checks below.
+SYSTEM_PREFIXES = {
+    Path("/tmp"): Path("/private/tmp"),
+    Path("/var"): Path("/private/var"),
 }
 
 
@@ -55,8 +64,41 @@ def check_path_segments(path: Path) -> None:
             fail(f"symlink path component is not allowed: {current}")
 
 
+def normalize_system_prefix(path: Path) -> Path:
+    """Translate only macOS's two exact system-prefix symlinks.
+
+    Do not resolve the complete user path: doing so could silently turn a
+    project or an intermediate component symlink into an allowed destination.
+    The link target is checked textually and must be exactly the documented
+    absolute target (or its exact ``private/...`` spelling used by macOS).
+    """
+    if sys.platform != "darwin":
+        return path
+    for logical, physical in SYSTEM_PREFIXES.items():
+        if path != logical and logical not in path.parents:
+            continue
+        if not logical.is_symlink():
+            continue
+        try:
+            target = os.readlink(logical)
+        except OSError:
+            continue
+        expected_relative = f"private/{logical.name}"
+        if target not in (str(physical), expected_relative):
+            continue
+        suffix = path.relative_to(logical)
+        # Allow sibling projects but never step above the translated prefix.
+        depth = 0
+        for part in suffix.parts:
+            depth += -1 if part == ".." else 1
+            if depth < 0:
+                fail("parent path component crosses a system alias")
+        return physical / suffix
+    return path
+
+
 def absolute_project(value: str) -> Path:
-    path = Path(value).expanduser().absolute()
+    path = normalize_system_prefix(Path(value).expanduser().absolute())
     if not path.exists() or not path.is_dir():
         fail(f"project directory does not exist: {path}")
     check_path_segments(path)

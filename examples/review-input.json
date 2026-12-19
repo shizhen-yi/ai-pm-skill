@@ -1,0 +1,10 @@
+{
+  "baseline": "3690",
+  "fixed_cost": "1230",
+  "per_unit": "9.50",
+  "target": "950",
+  "reviews": 159,
+  "prd": "REQ-1 audience: staff editors\nREQ-1 deadline: 2 min",
+  "acceptance": "REQ-1 audience: staff editors\nREQ-1 deadline: 120 s",
+  "release": "REQ-1 audience: all registered authors\nREQ-1 deadline: 150 s"
+}
