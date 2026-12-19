@@ -14,11 +14,14 @@ M6 增加了多轮需求追问、决策计算、文档交叉审查和项目决�
 
 ## 试一次从追问到交接
 
+请使用仓库内的 `tools/install.py`。它只复制选定的运行文件，写入安装清单，撤回前会检查文件有没有改动。通用的 `skills add` 可能连测试数据一起复制，也不会生成这份清单。请避免把两种方式装到同一目录。
+
 ```sh
 git clone https://github.com/shizhen-yi/ai-pm-skill.git
 cd ai-pm-skill
 git init -q ../pm-workflow
 python3 -B tools/install.py install ../pm-workflow --group M6
+python3 -B tools/install.py status ../pm-workflow
 ```
 
 用 Codex 打开新项目，分两次发送下面的请求。

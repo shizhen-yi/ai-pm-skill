@@ -14,11 +14,14 @@ Change the minimum saving from 950 to 949.50. Which recommendation changes? The 
 
 ## Try M6 in an empty project
 
+Use `tools/install.py` for this workflow. It copies the selected runtime, records a manifest and checks for edits before removal. A generic `skills add` can copy test fixtures too and skips this manifest. Keep the two installs in separate directories.
+
 ```sh
 git clone https://github.com/shizhen-yi/ai-pm-skill.git
 cd ai-pm-skill
 git init -q ../pm-workflow
 python3 -B tools/install.py install ../pm-workflow --group M6
+python3 -B tools/install.py status ../pm-workflow
 ```
 
 Open the new project in Codex and try this in English.
