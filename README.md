@@ -21,7 +21,7 @@ python3 -I -B tools/try_review.py --lang zh --reviews 158
 
 159 件时差 0.50 元，158 件时高出目标 9 元。**费用达标，仍有两处要核对。** 上线稿把人群从内部编辑扩大到所有注册作者，还把 120 秒放宽到了 150 秒。结果会列出三份材料对应的行号。
 
-[查看示例数据](examples/review-input.json) · [换成自己的数字和要求](docs/review.md) · [English walkthrough](README.en.md)
+[查看示例数据](examples/review-input.json) · [换成自己的数字和要求](docs/review.md) · [用 Open WebUI 试两轮](examples/open-webui/README.zh.md) · [English walkthrough](README.en.md)
 
 这两条命令直接调用 M6 的计算和文档比对脚本。要在 Codex 里使用 Skill，安装器默认选择 M4，加入 `--group M6` 才会安装工作流工具。
 

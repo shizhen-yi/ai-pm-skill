@@ -21,7 +21,7 @@ python3 -I -B tools/try_review.py --reviews 158
 
 At 159 reviews, savings fall short by 0.50. At 158, savings exceed the target by 9.00. **The release draft still needs work.** It opens access to all registered authors and allows 150 seconds where the requirements specify 120. The report points to each source line.
 
-[Edit a sample input](examples/review-input.json) · [Use your own figures and requirements](docs/review.md) · [中文运行示例](README.md)
+[Edit a sample input](examples/review-input.json) · [Use your own figures and requirements](docs/review.md) · [Try two turns in Open WebUI](examples/open-webui/README.md) · [中文运行示例](README.md)
 
 This exercise uses the M6 calculator and document checker without calling a model. For agent instructions, the default installer selects M4. Choose M6 explicitly to include the workflow tools. The Skill instructions are primarily in Chinese. Ask for replies in English.
 
