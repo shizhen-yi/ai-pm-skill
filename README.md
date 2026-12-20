@@ -1,14 +1,14 @@
 # AI PM Skill
 
-**多复校一件稿子，AI 初筛还值得做吗？**　[Try 158 vs 159 reviews in English](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [English README](README.en.md)
+**复校 159 件，离节省目标差 0.50 元。158 件就达标了，能上线吗？**　[Try 158 vs 159 reviews in English](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [English README](README.en.md)
 
 M6 增加了多轮需求追问、决策计算、文档交叉审查和项目决策记录。可以在同一个项目里从“要不要做”一直追到“上次依据什么决定，今天哪里变了”。
 
-[试算 158 件和 159 件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab) · [对照交接文件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#07) · [安装与撤回](INSTALL.md)
+[试算 158 件和 159 件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab) · [下载离线试算和脚本](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v1) · [对照交接文件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#07) · [安装与撤回](INSTALL.md)
 
 [![每月 158 件复校节省 959 元。到 159 件只节省 949.50 元，低于 950 元目标。](docs/boundary-zh.svg)](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab)
 
-把节省目标从 950 元改成 949.50 元，看看哪条结论变了。试算留在浏览器里，不调用模型。
+把每件复校费改成 **12.50 元**，上限随之变成 **120 件**。可以对照 121 件，也可以填自己的复校量。[保存输入，用 Python 核对三份文档](https://github.com/shizhen-yi/ai-pm-skill/blob/main/docs/review.md#用自己的数据复核)。数字只在浏览器里计算，点击保存才会生成本地文件。
 
 ## 少复核一件，就能上线了吗？
 

@@ -7,6 +7,11 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
     />
+    <noscript>
+      <style>
+        nav a, button, main > header, #qualify, #matrix, #reader, #lab > :not(noscript), footer { display: none; }
+      </style>
+    </noscript>
     <title>Decision log · AI PM M6</title>
     <style>
       * {
@@ -303,25 +308,91 @@
           serif;
         color: var(--ink);
       }
-      output {
-        display: block;
-        background: #173c42;
-        color: #f2faf6;
-        padding: 22px;
-        margin: 8px 0;
-        font-weight: 500;
-        font-size: 19px;
-      }
-      output strong {
-        font:
-          600 36px Georgia,
-          serif;
-        color: #f9d29e;
-        padding-right: 9px;
-      }
       #lab-title {
         flex: 1;
         min-width: min(100%, 210px);
+        margin-bottom: 0;
+      }
+      #lab input[aria-invalid] { border: 2px solid var(--rust); }
+      .volume, #boundary-actions, .handoff {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 14px;
+      }
+      .volume {
+        border-top: 1px solid var(--edge);
+        padding: 14px 0;
+        margin-top: 6px;
+        justify-content: space-between;
+      }
+      .volume label {
+        display: flex;
+        gap: 8px;
+        color: var(--ink);
+        align-items: center;
+        font-weight: 650;
+      }
+      #reviews {
+        margin: 0;
+        width: 8em;
+        max-width: 50%;
+      }
+      #boundary-actions[hidden], #out:empty, #file-status:empty { display: none; }
+      #boundary-actions { gap: 8px; }
+      #boundary-actions button {
+        border-color: var(--accent);
+        color: var(--accent);
+        font-weight: 650;
+      }
+      #boundary-actions button[aria-pressed="true"] {
+        background: var(--accent);
+        color: white;
+      }
+      #boundary-result, #out {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 6px 18px;
+        font-variant-numeric: tabular-nums;
+      }
+      #boundary-result {
+        background: #133e43;
+        color: white;
+        border-left: 6px solid #75bcad;
+        margin: 0;
+        padding: 16px 18px;
+        line-height: 1.4;
+      }
+      #boundary-result strong { font: 600 24px Georgia, "Songti SC", serif; }
+      #boundary-result[data-state="short"] { border-left-color: #c25538; }
+      #boundary-result[data-state="short"] strong { color: #ffc69d; }
+      #boundary-result[data-state="invalid"] {
+        background: #f8ebe4;
+        border-left-color: var(--rust);
+        color: var(--rust);
+      }
+      #out {
+        background: #e8efea;
+        color: var(--ink);
+        padding: 10px 18px;
+        font-weight: 600;
+      }
+      #formula, #file-note, #file-status { margin: 10px 0; }
+      #next-step { margin: 24px 0 5px; }
+      #budget-feedback { display: inline-block; padding: 6px 0; }
+      #budget-feedback[hidden] { display: none; }
+      #save-input { border-color: var(--ink); font-weight: 600; }
+      #save-input:disabled { cursor: default; opacity: 0.55; }
+      .handoff a { padding: 9px 0; }
+      @media (max-width: 500px) {
+        #lab .equation { gap: 0 10px; }
+        .volume label { width: 100%; justify-content: space-between; }
+        #boundary-actions { width: 100%; }
+        #boundary-actions button { flex: 1; }
+        #boundary-result, #out { padding: 12px; }
+        #boundary-result strong { font-size: 22px; }
       }
       @media (max-width: 800px) {
         header,
@@ -402,14 +473,45 @@
         <div class="pair" id="pair"></div>
       </section>
       <section id="lab">
+        <noscript>
+          <h1>Would one more review break the budget?</h1>
+          <p>159 reviews save <strong>949.50</strong> a month, 0.50 below the 950 target.
+            At 158 reviews the saving is <strong>959.00</strong>, 9.00 above target.</p>
+          <p>3,690 − 1,230 − 159 × 9.50 = 949.50</p>
+          <p><a href="https://github.com/shizhen-yi/ai-pm-skill/blob/main/README.en.md">Recalculate with Python</a>
+            or enable JavaScript to change the figures here.</p>
+          <div lang="zh">
+            <h2>多复校一件，还能达标吗？</h2>
+            <p>每月复校 159 件节省 <strong>949.50 元</strong>，比目标少 0.50 元。复校 158 件节省
+              <strong>959.00 元</strong>，比目标多 9 元。</p>
+            <p>可以<a href="https://github.com/shizhen-yi/ai-pm-skill/blob/main/README.md">用 Python 复算</a>，或启用 JavaScript 在这里修改数字。</p>
+          </div>
+        </noscript>
         <div class="bar">
           <h2 id="lab-title"></h2>
           <button id="reset"></button>
         </div>
         <p id="explain"></p>
         <div class="equation" id="fields"></div>
-        <output id="out" aria-live="polite"></output>
+        <div class="volume">
+          <label><span id="volume-label"></span>
+            <input id="reviews" inputmode="numeric" value="159" autocomplete="off" />
+          </label>
+          <div id="boundary-actions" role="group">
+            <button type="button"></button><button type="button"></button>
+          </div>
+        </div>
+        <p id="boundary-result" aria-live="polite" aria-atomic="true"></p>
+        <output id="out"></output>
         <div id="formula" class="quiet"></div>
+        <h3 id="next-step"></h3>
+        <p id="check-docs"></p>
+        <div class="handoff">
+          <button type="button" id="save-input" aria-describedby="file-note" disabled></button>
+          <a id="runner" href="https://github.com/shizhen-yi/ai-pm-skill/blob/main/docs/review.md" rel="noreferrer"></a>
+        </div>
+        <div id="file-note" class="quiet"></div>
+        <p id="file-status" role="status"></p>
       </section>
       <footer>
         <p id="foot"></p>
@@ -430,10 +532,21 @@
           return e;
         };
         const put = (id, t) => ($(id).textContent = t);
-        let zh = navigator.language.startsWith("zh"),
+        const requestedLanguage = new URLSearchParams(location.search).get("lang");
+        let zh = requestedLanguage === "zh" || (requestedLanguage !== "en" && navigator.language.startsWith("zh")),
           round = 1,
           open = false;
-        let key = cases.find((q) => q.id === location.hash.slice(1))?.id || (zh ? "07" : "08");
+        const requestedCase = new URLSearchParams(location.search).get("case");
+        let key = cases.find((q) => q.id === location.hash.slice(1))?.id ||
+          cases.find((q) => q.id === requestedCase)?.id || (zh ? "07" : "08");
+        function updateLink(hash) {
+          if (!location.protocol.startsWith("http")) return;
+          const url = new URL(location.href);
+          url.searchParams.set("lang", zh ? "zh" : "en");
+          url.searchParams.set("case", key);
+          url.hash = hash;
+          history.replaceState(null, "", url);
+        }
         const L = (c, e) => (zh ? c : e);
         const names = [
           "Pickup appointments",
@@ -472,9 +585,7 @@
           round = 1;
           open = false;
           render();
-          try {
-            history.replaceState(null, "", "#" + key);
-          } catch {}
+          updateLink(key);
         }
         function frame() {
           document.documentElement.lang = zh ? "zh-CN" : "en";
@@ -670,98 +781,133 @@
             }),
           );
         }
+__BUDGET__
         const initial = ["3690", "1230", "9.50", "950"];
+        const amounts = initial.map((value, i) => {
+          const label = el("label"), span = el("span"), input = el("input");
+          span.id = "field" + i;
+          input.id = "v" + i;
+          input.inputMode = "decimal";
+          input.autocomplete = "off";
+          input.value = value;
+          input.oninput = calc;
+          label.append(span, input);
+          $("fields").append(label);
+          return input;
+        });
+        const reviews = $("reviews");
+        const actions = $("boundary-actions");
+        const compare = [...actions.querySelectorAll("button")];
+        const money = (cents) => {
+          const n = cents < 0n ? -cents : cents;
+          return (cents < 0n ? "-" : "") + n / 100n + "." + String(n % 100n).padStart(2, "0");
+        };
         function calc() {
-          const inputs = [...document.querySelectorAll("input")].map((e) => e.value.trim()),
-            o = $("out");
-          if (!inputs.every((t) => /^\d{1,10}(\.\d{1,2})?$/.test(t))) {
-            o.textContent = L(
-              "请输入非负金额，最多两位小数。",
-              "Use nonnegative amounts with up to two decimal places.",
-            );
-            return;
+          const b = reviewBudget(amounts.map((x) => x.value.trim()), reviews.value.trim());
+          const result = $("boundary-result"), out = $("out");
+          for (const field of [...amounts, reviews]) {
+            if (b.error === field.id) field.setAttribute("aria-invalid", "true");
+            else field.removeAttribute("aria-invalid");
           }
-          const [old, fixed, rate, target] = inputs.map((t) => {
-            const [a, b = ""] = t.split(".");
-            return BigInt(a) * 100n + BigInt((b + "00").slice(0, 2));
-          });
-          const room = old - fixed - target;
-          const money = (x) =>
-            (x < 0n ? "-" : "") +
-            String((x < 0n ? -x : x) / 100n) +
-            "." +
-            String((x < 0n ? -x : x) % 100n).padStart(2, "0");
-          if (room < 0n) {
-            o.textContent = L(
-              "即使没有复校，仍差 " + money(-room) + " 元。",
-              "Even at zero reviews the shortfall is " + money(-room) + ".",
-            );
-            return;
+          $("save-input").disabled = Boolean(b.error);
+          $("file-status").textContent = "";
+          actions.hidden = b.limit == null;
+          for (const [i, button] of compare.entries()) {
+            if (actions.hidden) {
+              delete button.dataset.count;
+              button.textContent = "";
+              press(button, false);
+              continue;
+            }
+            const n = b.limit + BigInt(i);
+            button.dataset.count = String(n);
+            button.textContent = i
+              ? L("多一件 " + n, "One over · " + n)
+              : L("上限 " + n, "Limit · " + n);
+            press(button, n === b.reviews);
           }
-          if (!rate) {
-            o.textContent = L(
-              "单次成本为零，此项不限制件数。",
-              "Zero unit cost. No upper bound from this expense.",
-            );
-            return;
+          if (b.error) {
+            result.dataset.state = "invalid";
+            result.textContent = b.error === "reviews"
+              ? L("复校量请填非负整数，最多 20 位。", "Enter a whole number of reviews, 0 or more, up to 20 digits.")
+              : L("请填写非负金额，整数最多 10 位，小数最多 2 位。", "Use nonnegative amounts with up to 10 whole digits and two decimal places.");
+            out.textContent = "";
+            return null;
           }
-          const n = room / rate;
-          const v = old - fixed - n * rate;
-          o.replaceChildren(
-            el("strong", String(n)),
-            el(
-              "span",
-              L(
-                "件是上限，可省 " + money(v) + " 元。再多一件只省 " + money(v - rate) + " 元。",
-                "reviews at most. Save " +
-                  money(v) +
-                  " at the limit, or " +
-                  money(v - rate) +
-                  " with one more.",
-              ),
-            ),
+          const count = String(b.reviews);
+          const savings = b.saving < 0n
+            ? L("比原方案多花 " + money(-b.saving) + " 元", "cost " + money(-b.saving) + " more than before")
+            : L("月省 " + money(b.saving) + " 元", "save " + money(b.saving) + " / mo");
+          const delta = b.margin < 0n
+            ? L("还差 " + money(-b.margin) + " 元", money(-b.margin) + " short of target")
+            : b.margin === 0n
+              ? L("刚好达标，差额 0.00 元", "Exactly on target · 0.00 gap")
+              : L("高出目标 " + money(b.margin) + " 元", money(b.margin) + " above target");
+          result.dataset.state = b.margin < 0n ? "short" : "met";
+          result.replaceChildren(
+            el("span", L(count + " 件复校，" + savings, count + (b.reviews === 1n ? " review" : " reviews") + " · " + savings)),
+            el("strong", delta),
           );
+          if (!b.feasible) {
+            out.textContent = L("即使没有复校，仍差 " + money(-b.room) + " 元。请核对固定成本。",
+              "Even at zero reviews the shortfall is " + money(-b.room) + ". Check fixed costs.");
+          } else if (b.limit === null) {
+            out.textContent = L("单件复校免费，复校量不影响节省额。", "Zero unit cost. Any number of reviews gives the same saving.");
+          } else {
+            const show = (n, amt) => L(n + " 件" + (amt < 0n ? "多花 " : "省 ") + money(amt < 0n ? -amt : amt) + " 元",
+              n + (n === 1n ? " review" : " reviews") + (amt < 0n ? " · extra cost " : " · save ") + money(amt < 0n ? -amt : amt));
+            out.replaceChildren(el("span", show(b.limit, b.atLimit)), el("span", show(b.limit + 1n, b.next)));
+          }
+          return b;
         }
+        for (const button of compare) {
+          button.onclick = () => {
+            reviews.value = button.dataset.count;
+            calc();
+          };
+        }
+        reviews.oninput = calc;
+        $("save-input").onclick = () => {
+          const b = calc();
+          if (!b) return;
+          const file = new Blob([reviewInput(b)], { type: "application/json" });
+          const link = el("a");
+          link.download = "review-input.json";
+          link.href = URL.createObjectURL(file);
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+          $("file-status").textContent = L("下载已请求。文件中含有这次填写的数字，请保存在本机。",
+            "Download requested. Keep this file local. It includes your figures.");
+        };
         function labels() {
           put("jump", L("试算上限 ↓", "Try the math ↓"));
           put("lab-title", L("每月最多能复校几件？", "How many reviews fit the budget?"));
-          put(
-            "explain",
-            L(
-              "把稿件初筛交给模型，仍有部分需要人工复校。试着改动一项成本，看何时达不到节省目标。",
-              "A first pass by a model still leaves some items for a person to review. Adjust any amount to see where the savings disappear.",
-            ),
-          );
+          put("explain", L("AI 初筛后还有多少稿件需要人工复校？填入实际件数，或比较上限和多一件的差别。",
+            "AI screens the drafts. Enter how many still need a human, then try one over the limit."));
           put("reset", L("重置", "Reset"));
           const names = L(
             ["原月成本（元）", "新固定成本（元）", "每件复校费（元）", "至少节省（元）"],
             ["Old monthly cost", "New fixed cost", "Cost per review", "Minimum saving"],
           );
           names.forEach((t, i) => put("field" + i, t));
-          put(
-            "formula",
-            L(
-              "上限取（原月成本 − 新固定成本 − 节省目标）÷ 每件复校费的整数部分。本地试算，不留存输入。",
-              "Floor of (old cost − fixed cost − savings goal) ÷ unit cost. Calculated locally, without saving inputs.",
-            ),
-          );
+          put("volume-label", L("每月复校量", "Reviews per month"));
+          actions.setAttribute("aria-label", L("试算临界值", "Compare counts at the limit"));
+          put("formula", L("月节省额 = 原月成本 − 新固定成本 − 复校量 × 单价。费用达标不代表可以省略必要的复校。",
+            "Monthly saving = old cost − fixed cost − reviews × unit cost. Keep required human checks in place."));
+          put("next-step", L("费用达标，就能上线吗？", "What else could block release?"));
+          put("check-docs", L("示例上线稿把内部编辑改成所有注册作者，还把 120 秒放宽到了 150 秒。用本地脚本找出两处差异。",
+            "The sample draft opens access to all registered authors instead of staff editors and allows 150 seconds instead of 120. Find both changes with the offline script."));
+          put("file-note", L("文件包含上面五个数字和三段虚构文档。仅在本机生成，请勿公开上传。",
+            "The file contains your five numbers and three fictional drafts. Generated locally. Keep it private."));
+          put("save-input", L("保存复核输入 JSON", "Save review input · JSON"));
+          put("runner", L("用 Python 核对三份文档 ↗", "Check all three drafts with Python ↗"));
           calc();
         }
-        initial.forEach((v, i) => {
-          const label = el("label"),
-            span = el("span"),
-            e = el("input");
-          span.id = "field" + i;
-          e.id = "v" + i;
-          e.inputMode = "decimal";
-          e.value = v;
-          e.autocomplete = "off";
-          e.oninput = calc;
-          label.append(span, e);
-          $("fields").append(label);
-        });
         $("reset").onclick = () => {
-          initial.forEach((v, i) => ($("v" + i).value = v));
+          initial.forEach((v, i) => (amounts[i].value = v));
+          reviews.value = "159";
           calc();
         };
         $("select").onchange = (e) => choose(e.target.value);
@@ -781,6 +927,7 @@
         };
         $("lang").onclick = () => {
           zh = !zh;
+          updateLink(location.hash);
           frame();
         };
         frame();

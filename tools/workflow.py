@@ -6,6 +6,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from textwrap import indent
 from statistics import mean, median
 import sys
 
@@ -228,6 +229,9 @@ def html(cases, rows, results):
     raw = raw.replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026")
     template = Path(__file__).with_suffix(".html.in").read_text(encoding="utf-8")
     require(template.count("__STUDY__") == 1, "data slot")
+    require(template.count("__BUDGET__") == 1, "budget slot")
+    budget = Path(__file__).with_name("review_budget.js").read_text(encoding="utf-8")
+    template = template.replace("__BUDGET__", indent(budget.rstrip(), " " * 8))
     return template.replace("__STUDY__", raw).encode("utf-8")
 
 

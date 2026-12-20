@@ -1,13 +1,21 @@
 # Check savings and compare three drafts
 
-Copy [the fictional input](../examples/review-input.json) to a local file outside the repository. From the repository root, run the first command for a summary or the second for a machine-readable result. The examples below assume a POSIX shell and Python 3.9+.
+[Download the offline reader and scripts](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v1) and open START.md in the extracted folder, or use the full repository.
+
+Try the [budget calculator](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab). Set cost per review to 12.50 and select **One over · 121**. You will see 947.50 saved, 2.50 below target. Choose **Save review input · JSON**. The file includes your five numbers plus three fictional excerpts. Keep it private. Leave required reviews in place when exploring costs.
+
+Save the file as `review-input.json` one folder above the repository. From the repository root, run the first command. For the second, change only the count. The budget now passes, but the release still disagrees with the requirements about access and timing. The examples below assume a POSIX shell and Python 3.9+.
 
 ```sh
-python3 -I -B tools/try_review.py --input "../my review.json"
-python3 -I -B tools/try_review.py --input "../my review.json" --reviews 158 --json
+python3 -I -B tools/try_review.py --input "../review-input.json"
+python3 -I -B tools/try_review.py --input "../review-input.json" --reviews 120 --json
 ```
 
+The browser takes up to 10 whole digits and two decimal places per amount. Larger values or finer precision require the local runner. From a full source checkout, generate an offline calculator with the same controls by running `python3 -I -B tools/workflow.py --html ../workflow-review.html` with a new output path. Open the file and choose **Try the math**.
+
 ## Try three edits
+
+Start again from [the original fictional input](../examples/review-input.json), with a unit cost of 9.50.
 
 1. Start with the sample at 159 reviews. The monthly saving is 3,690 − 1,230 − 159 × 9.50, or 949.50. The 950 target is out of reach at that volume.
 2. Use `--reviews 158`. It overrides the count for one run. The saving rises to 959.00. The audience and deadline still differ in the release draft, so the combined result stays `review`.
@@ -34,12 +42,20 @@ This runner reads local data. It never installs a Skill, writes a journal, conta
 
 ## 用自己的数据复核
 
-把[虚构样例](../examples/review-input.json)复制到仓库外，文件名可用 `我的复核.json`。在仓库根目录运行下列命令。
+[下载离线试算和脚本](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v1)，解压后从 `START.md` 开始，也可以用完整仓库。
+
+打开[预算试算](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab)，把每件复校费改成 12.50 元，点“多一件 121”。月省 947.50 元，差 2.50 元。点“保存复核输入 JSON”，把文件存到仓库上一级目录，保留文件名 `review-input.json`。文件含五个输入数字和三段虚构文档，请勿公开上传。
+
+在仓库根目录运行第一条命令。第二条只把复校量改为 120 件，费用达标，开放人群和时限仍有差异。实际执行时应保留必要的复校。
 
 ```sh
-python3 -I -B tools/try_review.py --lang zh --input "../我的复核.json"
-python3 -I -B tools/try_review.py --lang zh --input "../我的复核.json" --reviews 158
+python3 -I -B tools/try_review.py --lang zh --input "../review-input.json"
+python3 -I -B tools/try_review.py --lang zh --input "../review-input.json" --reviews 120
 ```
+
+网页金额的整数部分最多 10 位，小数最多 2 位。需要更高精度请使用脚本。在完整源码仓库中运行 `python3 -I -B tools/workflow.py --html ../workflow-review.html` 可生成离线试算页，输出路径须为新文件。打开后点“试算上限”。
+
+以下沿用[原始样例](../examples/review-input.json)，单价为 9.50 元。
 
 - 同一周期、同一币种下，`baseline` 是旧方案总成本，`fixed_cost` 是新方案固定成本，`per_unit` 是每件复核成本，`target` 是最低节省额。四项都用非负十进制字符串，整数部分最多 20 位，小数最多 12 位。`reviews` 用不超过 20 位的非负整数。
 - `prd`、`acceptance`、`release` 分别对应需求、验收和上线稿。每行只放一个字段，用 `\n` 分行，例如 `REQ-1 时限: 2 分钟` 和 `REQ-1 时限: 120 秒` 视为相同。三个文档使用一致的编号和字段名。结果中的行号指输入文本，仍需回到原稿检查遗漏的限定词。

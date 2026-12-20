@@ -1,14 +1,14 @@
 # AI PM Skill for Codex
 
-**Would one more manual review put an AI pilot below its savings target?**
+**159 reviews miss the savings target by 0.50. At 158 the budget works. Would you ship?**
 
 M6 helps you ask the one question that changes a plan, check break-even and capacity, trace conflicts across requirements, acceptance and rollout, and resume a decision from a local record. [中文](README.md)
 
-[Compare 158 and 159 reviews](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [Inspect a saved handoff](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#08) · [Install M6](INSTALL.md)
+[Compare 158 and 159 reviews](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [Get the offline reader and scripts](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v1) · [Inspect a saved handoff](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#08) · [Install M6](INSTALL.md)
 
 [![At 158 reviews the sample saves 959 currency units. At 159 it saves 949.50, below the 950-unit target.](docs/boundary-en.svg)](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab)
 
-Change the minimum saving from 950 to 949.50. Which recommendation changes? The calculator runs locally.
+Change the cost per review to **12.50**. The limit moves to **120**. Compare that with 121, or type your own count. [Save the inputs and check three drafts with Python](docs/review.md). The numbers stay in your browser until you save a local file.
 
 ## See what one fewer review changes
 
