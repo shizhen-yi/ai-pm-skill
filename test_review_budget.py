@@ -81,3 +81,56 @@ process.stdout.write(JSON.stringify(rows));
         rows = self.compute(cases)
         self.assertEqual(len(cases), len(rows))
         self.assertTrue(all(set(x) == {"error"} for x in rows))
+
+    def reopen(self, texts):
+        script = CORE.read_text(encoding="utf-8") + """
+const inputs = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+const rows = inputs.map((text) => {
+  const data = openReview(text);
+  if (data === null) return null;
+  return reviewInput(reviewBudget(data.costs, data.count), data.audience, data.seconds);
+});
+process.stdout.write(JSON.stringify(rows));
+"""
+        output = subprocess.run(
+            ["node", "-e", script], check=True, input=json.dumps(texts),
+            encoding="utf-8", capture_output=True,
+        )
+        return json.loads(output.stdout)
+
+    def test_reopen_all_release_terms_and_preserve_counts(self):
+        docs = []
+        for n in (0, 159, 2**53 + 1, 10**20 - 1):
+            for who in ("staff editors", "all registered authors"):
+                for seconds in (120, 150):
+                    draft = f"REQ-1 audience: {who}\nREQ-1 deadline: {seconds} s"
+                    docs.append(dict(SAMPLE, reviews=n, release=draft))
+        files = [json.dumps(d, sort_keys=True, indent=2) for d in docs]
+        self.assertEqual([json.loads(raw) for raw in self.reopen(files)], docs)
+
+    def test_reopen_unordered_json_with_escapes(self):
+        text = json.dumps(dict(reversed(list(SAMPLE.items()))))
+        escaped = "\ufeff " + text.replace("reviews", "re\\u0076iews").replace("editors", "\\u0065ditors")
+        self.assertEqual(json.loads(self.reopen([escaped])[0]), SAMPLE)
+
+    def test_reopen_rejects_unrecognized_or_ambiguous_files(self):
+        raw = json.dumps(SAMPLE)
+        invalid = [
+            "", "[]", "[{}]", "null", raw + raw, raw[:-1] + ",}", raw[:-1],
+            raw.replace("159", "1.59e2"), raw.replace("159", "0159"),
+            raw.replace("159", "159.0"), raw.replace("159", "-0"),
+            raw.replace("159", "159\n0"), raw.replace('"reviews"', '"target"'),
+            raw[:-1] + ', "re\\u0076iews": 0}',
+            raw.replace('"target": "950"', '"re\\u0076iews": 0'),
+            raw.replace("159", "159,"), raw + " " * 8192,
+            raw.replace('"950"', '"\\x39\\x35\\x30"'),
+        ]
+        invalid.extend(json.dumps(dict(SAMPLE, **change)) for change in [
+            {"reviews": "159"}, {"reviews": False}, {"reviews": -1}, {"reviews": 10**20},
+            {"baseline": 3690}, {"target": "1.001"}, {"fixed_cost": "0\n"},
+            {"per_unit": "12345678901"}, {"release": SAMPLE["release"] + "\n"},
+            {"prd": "different scope"}, {"acceptance": {"deadline": "2 min"}},
+            {"id": "unexpected"}, {"__proto__": {}}, {"target": None},
+        ])
+        invalid.extend(json.dumps({k: v for k, v in SAMPLE.items() if k != drop}) for drop in SAMPLE)
+        self.assertEqual(self.reopen(invalid), [None] * len(invalid))

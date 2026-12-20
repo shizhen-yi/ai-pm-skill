@@ -1,6 +1,16 @@
 # Check savings and compare three drafts
 
-[Download the offline reader and scripts](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v1) and open START.md in the extracted folder, or use the full repository.
+[Download the offline reader and scripts](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v2) and open START.md in the extracted folder, or use the full repository.
+
+## Reopen your draft
+
+1. Open [Before you sign off](https://shizhen-yi.github.io/shizhen-yi/ai-pm/sign-off.html?lang=en) or `Sign-Off.html` in the extracted kit. Change **Who gets access?** to **Staff editors only**. Leave the time limit at 150 seconds. Make your call, then save the JSON.
+2. Open the [calculator](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) or `AI-PM-Review.html` in the kit. Choose **Open review JSON**. The 158 drafts save 959.00. Only the response time differs.
+3. Select 120 seconds and save a new file. All three checks now pass. At 159 drafts the monthly savings miss the target by 0.50. A person still decides whether to ship.
+
+The reader opens UTF-8 JSON up to 8 KiB from these two exercises, including earlier budget exports. All five numbers must fit the browser limits. Only the fictional requirements and four combinations of the two release terms are supported. The page does not send your file or decisions anywhere. A rejected file leaves the form untouched. **Reset** returns to 159 reviews, all registered authors and 150 seconds. For other document text or finer precision, use the Python runner.
+
+## Try the budget example
 
 Try the [budget calculator](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab). Set cost per review to 12.50 and select **One over · 121**. You will see 947.50 saved, 2.50 below target. Choose **Save review input · JSON**. The file includes your five numbers plus three fictional excerpts. Keep it private. Leave required reviews in place when exploring costs.
 
@@ -40,9 +50,17 @@ The process exits with 0 when it computes a result, including `review`. Invalid 
 
 This runner reads local data. It never installs a Skill, writes a journal, contacts a service or approves a release. The report includes source values and may contain sensitive text. Keep the file and results local.
 
+## 接着核对刚才的发布稿
+
+1. 打开[签字练习](https://shizhen-yi.github.io/shizhen-yi/ai-pm/sign-off.html?lang=zh)或离线包中的 `Sign-Off.html`。把权限改为仅限本社编辑，保持 150 秒。做出决定，保存 JSON。
+2. 打开[预算页](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab)或包中的 `AI-PM-Review.html`。选择「打开复核 JSON」。158 篇省 959 元，只有时限和要求不一致。
+3. 把时限改为 120 秒，再次保存，三项都通过。若改为 159 篇，离节省目标还差 0.50 元。是否上线仍由人决定。
+
+只读取两种练习导出的 UTF-8 JSON，最大 8 KiB，兼容旧版预算页导出。仅支持页面金额范围和这组虚构文档的四种发布条款组合。页面不发送文件或判断。文件不符合要求时保留当前输入。「重置」回到 159 篇、所有注册作者、150 秒。自定义文本或更高精度请用 Python 脚本。
+
 ## 用自己的数据复核
 
-[下载离线试算和脚本](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v1)，解压后从 `START.md` 开始，也可以用完整仓库。
+[下载离线试算和脚本](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v2)，解压后从 `START.md` 开始，也可以用完整仓库。
 
 打开[预算试算](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab)，把每件复校费改成 12.50 元，点“多一件 121”。月省 947.50 元，差 2.50 元。点“保存复核输入 JSON”，把文件存到仓库上一级目录，保留文件名 `review-input.json`。文件含五个输入数字和三段虚构文档，请勿公开上传。
 

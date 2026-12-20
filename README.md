@@ -4,7 +4,9 @@
 
 M6 增加了多轮需求追问、决策计算、文档交叉审查和项目决策记录。可以在同一个项目里从“要不要做”一直追到“上次依据什么决定，今天哪里变了”。
 
-[试算 158 件和 159 件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab) · [下载离线试算和脚本](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v1) · [对照交接文件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#07) · [安装与撤回](INSTALL.md)
+[试算 158 件和 159 件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab) · [下载离线试算和脚本](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v2) · [对照交接文件](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#07) · [安装与撤回](INSTALL.md)
+
+[试签一份发布稿](https://shizhen-yi.github.io/shizhen-yi/ai-pm/sign-off.html?lang=zh)。把权限改为仅限本社编辑，保留原时限，点击签字或暂缓，保存 JSON。回到试算页选「打开复核 JSON」。现在还差哪一项？钱数和改动只在本机处理。
 
 [![每月 158 件复校节省 959 元。到 159 件只节省 949.50 元，低于 950 元目标。](docs/boundary-zh.svg)](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=zh#lab)
 

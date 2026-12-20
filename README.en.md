@@ -4,7 +4,9 @@
 
 M6 helps you ask the one question that changes a plan, check break-even and capacity, trace conflicts across requirements, acceptance and rollout, and resume a decision from a local record. [中文](README.md)
 
-[Compare 158 and 159 reviews](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [Get the offline reader and scripts](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v1) · [Inspect a saved handoff](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#08) · [Install M6](INSTALL.md)
+[Compare 158 and 159 reviews](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab) · [Get the offline reader and scripts](https://github.com/shizhen-yi/ai-pm-skill/releases/tag/review-lab-v2) · [Inspect a saved handoff](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#08) · [Install M6](INSTALL.md)
+
+[Review a release draft](https://shizhen-yi.github.io/shizhen-yi/ai-pm/sign-off.html?lang=en). Change who gets access, leave the response time alone and save the JSON. Choose **Open review JSON** in the calculator. Can you find the one condition that still fails? Your figures and edits stay on your device.
 
 [![At 158 reviews the sample saves 959 currency units. At 159 it saves 949.50, below the 950-unit target.](docs/boundary-en.svg)](https://shizhen-yi.github.io/shizhen-yi/ai-pm/workflow.html?lang=en#lab)
 

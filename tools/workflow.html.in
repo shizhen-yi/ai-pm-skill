@@ -313,6 +313,25 @@
         min-width: min(100%, 210px);
         margin-bottom: 0;
       }
+      #review-file[hidden] { display: none; }
+      .open-local { margin: 10px 0; }
+      #open-input { color: var(--accent); border-color: var(--accent); font-weight: 650; }
+      #file-status[data-state="invalid"], [data-match="false"] { color: var(--rust); }
+      #file-status[data-state="loaded"], [data-match="true"] { color: var(--accent); }
+      #review-terms {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(232px, 100%), 1fr));
+        gap: 14px 20px;
+        margin: 14px 0;
+        padding: 16px 0;
+        border-block: 1px solid var(--edge);
+      }
+      #review-terms label { display: block; min-width: 0; color: var(--ink); font-weight: 650; }
+      #review-terms select { width: 100%; margin: 6px 0; font-size: 16px; font-weight: 400; }
+      #review-terms small { display: block; font-size: 14px; font-weight: 400; color: var(--slate); }
+      #review-terms strong { display: block; margin-top: 2px; }
+      #check-docs { margin: 12px 0; font-weight: 650; }
+      #import-note { flex: 1 1 240px; }
       #lab input[aria-invalid] { border: 2px solid var(--rust); }
       .volume, #boundary-actions, .handoff {
         display: flex;
@@ -491,6 +510,12 @@
           <h2 id="lab-title"></h2>
           <button id="reset"></button>
         </div>
+        <div class="handoff open-local">
+          <input type="file" id="review-file" hidden accept=".json,application/json" />
+          <button id="open-input" type="button" aria-describedby="import-note"></button>
+          <span id="import-note" class="quiet"></span>
+        </div>
+        <p id="file-status" role="status" aria-atomic="true"></p>
         <p id="explain"></p>
         <div class="equation" id="fields"></div>
         <div class="volume">
@@ -505,13 +530,31 @@
         <output id="out"></output>
         <div id="formula" class="quiet"></div>
         <h3 id="next-step"></h3>
-        <p id="check-docs"></p>
+        <div id="review-terms">
+          <div>
+            <label for="access" id="access-label"></label>
+            <select id="access" aria-describedby="access-rule access-match">
+              <option value="all"></option>
+              <option value="staff"></option>
+            </select>
+            <small id="access-rule"></small><strong id="access-match"></strong>
+          </div>
+          <div>
+            <label for="seconds" id="time-label"></label>
+            <select id="seconds" aria-describedby="time-rule time-match">
+              <option value="150"></option>
+              <option value="120"></option>
+            </select>
+            <small id="time-rule"></small><strong id="time-match"></strong>
+          </div>
+        </div>
+        <p id="check-docs" role="status"></p>
         <div class="handoff">
           <button type="button" id="save-input" aria-describedby="file-note" disabled></button>
           <a id="runner" href="https://github.com/shizhen-yi/ai-pm-skill/blob/main/docs/review.md" rel="noreferrer"></a>
         </div>
         <div id="file-note" class="quiet"></div>
-        <p id="file-status" role="status"></p>
+        <p id="save-status" role="status"></p>
       </section>
       <footer>
         <p id="foot"></p>
@@ -790,7 +833,7 @@ __BUDGET__
           input.inputMode = "decimal";
           input.autocomplete = "off";
           input.value = value;
-          input.oninput = calc;
+          input.oninput = edited;
           label.append(span, input);
           $("fields").append(label);
           return input;
@@ -802,6 +845,75 @@ __BUDGET__
           const n = cents < 0n ? -cents : cents;
           return (cents < 0n ? "-" : "") + n / 100n + "." + String(n % 100n).padStart(2, "0");
         };
+        const audience = $("access"), seconds = $("seconds");
+        const picker = $("review-file");
+        let revision = 0, notice = "";
+        function showNotice(state) {
+          notice = state;
+          const lines = {
+            reading: L("正在本机读取文件…", "Reading on this device…"),
+            loaded: L("已读取文件。", "File opened. ") + $("check-docs").textContent,
+            invalid: L("未打开文件，当前内容已保留。请选择本练习或签字练习保存的 JSON，最大 8 KiB。",
+              "Could not open this file. Your work is unchanged. Choose a JSON file saved by either exercise (8 KiB max)."),
+          };
+          $("file-status").dataset.state = state;
+          put("file-status", lines[state] || "");
+        }
+
+        function draftChecks(b) {
+          const access = audience.value === "staff", timing = seconds.value === "120";
+          for (const [id, ok] of [["access-match", access], ["time-match", timing]]) {
+            $(id).dataset.match = String(ok);
+            put(id, ok ? L("符合", "Matches") : L("有差异", "Differs"));
+          }
+          const differences = Number(!access) + Number(!timing);
+          const terms = [
+            L("发布稿两项都与需求一致。", "Both release terms match."),
+            L("发布稿还有一项与需求不一致。", "One release term differs."),
+            L("发布稿有两项与需求不一致。", "Both release terms differ."),
+          ];
+          const cost = b.error ? L("请先核对预算输入。", "Check the budget inputs. ")
+            : b.margin < 0n ? L("预算未达标。", "Below the savings target. ")
+            : L("预算达标。", "Savings target met. ");
+          put("check-docs", cost + terms[differences]);
+        }
+
+        // A later edit, reset or file selection always wins over a pending read.
+        function edited() {
+          revision++;
+          showNotice("");
+          return calc();
+        }
+        $("open-input").onclick = () => picker.click();
+        picker.onchange = async () => {
+          const file = picker.files[0];
+          if (!file) return;
+          picker.value = "";
+          const request = ++revision;
+          showNotice("reading");
+          let data = null;
+          try {
+            if (file.size <= REVIEW_LIMIT_BYTES) {
+              const raw = await file.arrayBuffer();
+              data = openReview(new TextDecoder("utf-8", { fatal: true }).decode(raw));
+            }
+          } catch {
+            // Never print a filename or unknown document text.
+          }
+          if (request !== revision) return;
+          if (!data) {
+            showNotice("invalid");
+            return;
+          }
+          data.costs.forEach((value, i) => (amounts[i].value = value));
+          reviews.value = data.count;
+          audience.value = data.audience;
+          seconds.value = data.seconds;
+          calc();
+          showNotice("loaded");
+        };
+        audience.onchange = seconds.onchange = edited;
+
         function calc() {
           const b = reviewBudget(amounts.map((x) => x.value.trim()), reviews.value.trim());
           const result = $("boundary-result"), out = $("out");
@@ -810,7 +922,8 @@ __BUDGET__
             else field.removeAttribute("aria-invalid");
           }
           $("save-input").disabled = Boolean(b.error);
-          $("file-status").textContent = "";
+          $("save-status").textContent = "";
+          draftChecks(b);
           actions.hidden = b.limit == null;
           for (const [i, button] of compare.entries()) {
             if (actions.hidden) {
@@ -863,14 +976,14 @@ __BUDGET__
         for (const button of compare) {
           button.onclick = () => {
             reviews.value = button.dataset.count;
-            calc();
+            edited();
           };
         }
-        reviews.oninput = calc;
+        reviews.oninput = edited;
         $("save-input").onclick = () => {
-          const b = calc();
+          const b = edited();
           if (!b) return;
-          const file = new Blob([reviewInput(b)], { type: "application/json" });
+          const file = new Blob([reviewInput(b, audience.value, seconds.value)], { type: "application/json" });
           const link = el("a");
           link.download = "review-input.json";
           link.href = URL.createObjectURL(file);
@@ -878,8 +991,7 @@ __BUDGET__
           link.click();
           link.remove();
           setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-          $("file-status").textContent = L("下载已请求。文件中含有这次填写的数字，请保存在本机。",
-            "Download requested. Keep this file local. It includes your figures.");
+          put("save-status", L("下载已请求，文件含有你填写的数字，请保存在本机。", "Download requested. Keep this file local. It includes your figures."));
         };
         function labels() {
           put("jump", L("试算上限 ↓", "Try the math ↓"));
@@ -896,19 +1008,29 @@ __BUDGET__
           actions.setAttribute("aria-label", L("试算临界值", "Compare counts at the limit"));
           put("formula", L("月节省额 = 原月成本 − 新固定成本 − 复校量 × 单价。费用达标不代表可以省略必要的复校。",
             "Monthly saving = old cost − fixed cost − reviews × unit cost. Keep required human checks in place."));
-          put("next-step", L("费用达标，就能上线吗？", "What else could block release?"));
-          put("check-docs", L("示例上线稿把内部编辑改成所有注册作者，还把 120 秒放宽到了 150 秒。用本地脚本找出两处差异。",
-            "The sample draft opens access to all registered authors instead of staff editors and allows 150 seconds instead of 120. Find both changes with the offline script."));
+          put("open-input", L("打开复核 JSON", "Open review JSON"));
+          put("import-note", L("只在本机读取。可打开这里或签字练习中保存的文件。", "Reopen a file saved here or in Before you sign off. It stays on this device."));
+          put("next-step", L("核对发布稿", "Check the release draft"));
+          put("access-label", L("使用权限", "Who has access?"));
+          put("time-label", L("最长等待时间", "Response time limit"));
+          audience.options[0].textContent = L("所有注册作者", "All registered authors");
+          audience.options[1].textContent = L("仅限本社编辑", "Staff editors only");
+          for (const option of seconds.options) option.textContent = option.value + L(" 秒", " seconds");
+          put("access-rule", L("需求与验收均限本社编辑。", "Both documents require staff editors only."));
+          put("time-rule", L("需求为两分钟，验收为 120 秒。", "Two minutes in the requirements, 120 seconds in the acceptance notes."));
           put("file-note", L("文件包含上面五个数字和三段虚构文档。仅在本机生成，请勿公开上传。",
             "The file contains your five numbers and three fictional drafts. Generated locally. Keep it private."));
           put("save-input", L("保存复核输入 JSON", "Save review input · JSON"));
           put("runner", L("用 Python 核对三份文档 ↗", "Check all three drafts with Python ↗"));
           calc();
+          showNotice(notice);
         }
         $("reset").onclick = () => {
           initial.forEach((v, i) => (amounts[i].value = v));
           reviews.value = "159";
-          calc();
+          audience.value = "all";
+          seconds.value = "150";
+          edited();
         };
         $("select").onchange = (e) => choose(e.target.value);
         $("r1").onclick = () => {
